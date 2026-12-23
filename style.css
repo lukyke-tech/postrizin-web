@@ -48,11 +48,10 @@ nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--c);c
 .btn{background:var(--ac);color:var(--act)}.btn:hover{background:var(--ac);filter:brightness(1.12)}
 .hero{background:var(--hero);color:var(--hc)}.hero h1 span{color:var(--h2)}.hero .btn.y,.ph .btn.y{background:var(--cta);color:var(--ctat)}.hero .btn.o{color:var(--hc);box-shadow:inset 0 0 0 1.5px currentColor}.ph{background:var(--hero);color:var(--hc)}
 .hero img{border-color:#fff}.grp>button:hover,.grp>button[aria-expanded=true]{background:var(--l);color:var(--ink)}.ic:hover{background:var(--l);color:var(--ink)}.logo small{color:inherit}footer{background:var(--ft)}
-.dark,[data-v="1"],[data-v="2"]{color-scheme:dark;--ink:#f0f5f2;--ht:#f0f5f2;--dayt:#f0f5f2;--er:#ff9a9a;--hc:#fff}
-[data-v="1"]{--bg:#05080f;--hb:#05080f;--c:#0e1626;--l:#1a2740;--line:#22304a;--mut:#a9b5c9;--ac:#4ade80;--act:#05130a;--g:#4ade80;--day:#1f3a4a;--nt:#1a2740;--hero:linear-gradient(110deg,#0a1222,#15294d);--h2:#4ade80;--cta:#4ade80;--ctat:#05130a;--ft:#0a1222}
-[data-v="2"]{--bg:#070b08;--hb:#070b08;--c:#121a14;--l:#1e2b21;--line:#28382c;--mut:#aabbaf;--ac:#7bd651;--act:#0a1406;--g:#7bd651;--day:#263f27;--nt:#1e2b21;--hero:linear-gradient(110deg,#0b130d,#1d3a1f);--h2:#7bd651;--cta:#7bd651;--ctat:#0a1406;--ft:#0d150f}
-[data-v="3"]{--ink:#101a35;--ht:#101a35;--mut:#4d5873;--line:#d7deeb;--bg:#f4f6fa;--l:#e8eef8;--g:#1a2a5e;--ac:#1a2a5e;--act:#fff;--day:#dce6f7;--dayt:#1a2a5e;--nt:#e2f5e6;--hero:#1a2a5e;--hc:#fff;--h2:#7ee29b;--cta:#7ee29b;--ctat:#0b1a30;--ft:#101a3c}
-[data-v="4"]{--ink:#161a17;--ht:#161a17;--mut:#58615b;--line:#e0e4e1;--bg:#fff;--l:#edf6ea;--g:#2f7d2b;--ac:#2f7d2b;--act:#fff;--day:#dff0d9;--dayt:#1d4f1b;--nt:#f3f4f2;--hero:#eef1ee;--hc:#161a17;--h2:#2f7d2b;--cta:#2f7d2b;--ctat:#fff;--ft:#161a17}
+:root{--ink:#16201a;--ht:#16201a;--mut:#536158;--line:#d9e6d6;--bg:#fff;--l:#eaf5e6;--g:#2f7d2b;--d:#1f5a1c;--ac:#2f7d2b;--act:#fff;--day:#dcefd6;--dayt:#1d4f1b;--nt:#eaf5e6;--ft:#1f5a1c;}
+[data-v="1"]{--hero:linear-gradient(180deg,#fff,#e3f2de);--hc:#16201a;--h2:#2f7d2b;--cta:#2f7d2b;--ctat:#fff}
+[data-v="2"]{--hero:linear-gradient(110deg,#256b22,#348a2f);--hc:#fff;--h2:#d3f3c6;--cta:#fff;--ctat:#1f5a1c}
+[data-v="2"] .btn.y:hover{box-shadow:0 6px 20px #0000003d}
 .btn,.card,.lnk,.ic,.grp>button,.grp li a,.cal button,.mon button,.men img,footer a{transition:background-color .18s,color .18s,border-color .18s,box-shadow .18s,transform .18s,filter .18s}
 .btn .ar{transition:transform .18s;font-size:19px}.lnk .ar{transition:transform .18s;font-size:18px;margin-left:4px}
 .team{position:relative}.team>.ar{position:absolute;right:18px;top:22px;font-size:21px;color:var(--ac);opacity:.55;transition:transform .18s,opacity .18s}

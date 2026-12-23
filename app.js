@@ -8,7 +8,7 @@ document.querySelector('footer').innerHTML=`<div class="w"><div><h3>Sportovní k
 const B=[...document.querySelectorAll('.grp>button')],shut=()=>B.forEach(b=>b.setAttribute('aria-expanded',false));
 B.forEach(b=>b.onclick=e=>{e.stopPropagation();const o=b.getAttribute('aria-expanded')=='true';shut();b.setAttribute('aria-expanded',!o)});
 document.onclick=shut;document.onkeydown=e=>{if(e.key=='Escape')shut()};
-const nb=!!$('fm');document.body.insertAdjacentHTML('afterbegin',`<div class="vb"><div class="w">Barvy: ${['Tmavá modrá','Tmavá zelená','Modrá podle dresů','Bílá'].map((x,i)=>`<a href="${nb?'nabor':'navrh'}-${i+1}.html"${V==i+1?' aria-current="page"':''}>${i+1}. ${x}</a>`).join('')}</div></div>`);
+const nb=!!$('fm');document.body.insertAdjacentHTML('afterbegin',`<div class="vb"><div class="w">Barvy: ${['Více bílé','Více zelené'].map((x,i)=>`<a href="${nb?'nabor':'navrh'}-${i+1}.html"${V==i+1?' aria-current="page"':''}>${i+1}. ${x}</a>`).join('')}</div></div>`);
 $('mb').onclick=()=>$('mb').setAttribute('aria-expanded',$('nav').classList.toggle('on'));
 $('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classList.remove('on');$('mb').setAttribute('aria-expanded',false)}});
 const T=[['Mini přípravka','2020 a mladší','Martin Ivan','St 17:00, Čt 17:30, Ne 15:30'],['Mladší přípravka B','2018 a 2019','Zdeněk Potůček','Út 17:00, Čt 17:00, Ne 16:30'],['Mladší přípravka A','2018 a 2019','Adam Kroupa','Út 18:00, Čt 18:30, Ne 17:00'],['Starší přípravka','2016 a 2017','Adam Kroupa','Út 18:00, Čt 18:30, Ne 17:00']];
