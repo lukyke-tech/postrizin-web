@@ -1,99 +1,13 @@
 <!DOCTYPE html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>SK Postřižín, návrh úvodu</title>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>SK Postřižín, návrh webu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.5.0/dist/tabler-icons.min.css">
-<style>
-:root{color-scheme:light;--g:#17603a;--d:#0d3a23;--l:#e7f3eb;--y:#ffd23f;--ink:#13261b;--mut:#4b6053;--line:#cfe0d5}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
-a{color:inherit}h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
-h1,h2{font-stretch:115%;font-weight:800;line-height:1.05;color:var(--d);text-wrap:balance}
-h1{font-size:clamp(36px,5vw,64px)}h2{font-size:clamp(27px,3vw,38px)}h3{font-size:20px;line-height:1.25}
-.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
-.sec{padding-block:clamp(40px,5vw,72px)}
-.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:24px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--y);color:var(--d);font-weight:700;text-decoration:none;border:0;white-space:nowrap}
-.btn:hover{background:#ffc400}.btn.o{background:#fff;box-shadow:inset 0 0 0 2px var(--g);color:var(--g)}.btn.o:hover{background:var(--l)}
-.lnk{color:var(--g);font-weight:700;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
-:focus-visible{outline:3px solid #1b7fd1;outline-offset:2px}
-button{font:inherit;color:inherit;cursor:pointer}
-.top{background:var(--d);color:#fff;font-size:14px}.top .w{display:flex;align-items:center;justify-content:flex-end;gap:4px}
-.top a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;text-decoration:none}.top a:hover{text-decoration:underline}.top .n{margin-right:auto}.top i{font-size:21px}
-header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;gap:8px;min-height:76px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-stretch:112%;font-size:20px;margin-right:auto;color:var(--d)}.logo img{width:56px;height:56px;border-radius:50%}
-nav{display:flex}.grp{position:relative}.grp>button{background:none;border:0;min-height:48px;padding:0 14px;font-weight:600;border-radius:8px}.grp>button:hover,.grp>button[aria-expanded=true]{background:var(--l)}
-.grp>button i{transition:transform .15s;display:inline-block}.grp>button[aria-expanded=true] i{transform:rotate(180deg)}
-.grp ul{display:none;position:absolute;top:56px;left:0;width:250px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 12px 30px #0d3a2326}
-.grp>button[aria-expanded=true]+ul{display:block}.grp li a{display:block;padding:10px 12px;border-radius:6px;text-decoration:none}.grp li a:hover{background:var(--l)}
-#mb{display:none;background:none;border:0;width:48px;height:48px;font-size:28px}
-.hero{position:relative;background:#dcefe6;overflow:hidden}.hero svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .w{position:relative;min-height:clamp(480px,46vw,600px);padding-top:clamp(40px,6vw,84px)}.hero p{max-width:30em;font-size:19px;margin:16px 0 24px}
-.bt{display:flex;flex-wrap:wrap;gap:12px}
-.note{background:var(--y);color:var(--d)}.note .w{padding-block:12px;font-weight:600}
-.f{display:flex;flex-wrap:wrap;gap:8px}.f button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #8fb39d;background:#fff;font-weight:600}.f button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
-.week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.day{border-top:4px solid var(--g);padding-top:12px}.day h3{margin-bottom:8px}.day li{padding:10px 0;border-bottom:1px solid var(--line)}.day li b{display:block}.day span,.mut{color:var(--mut);font-size:15px}
-.tint{background:var(--l)}
-.teams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.team{background:#fff;border-radius:12px;padding:22px;text-decoration:none;display:flex;flex-direction:column}.team:hover h3{text-decoration:underline}
-.yr{font-size:34px;font-weight:800;font-stretch:112%;line-height:1.1;color:var(--g);margin:10px 0}.team dl{margin:auto 0 0;font-size:15px}.team dt{color:var(--mut);margin-top:8px}.team dd{margin:0;font-weight:600}
-.oth{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:18px}
-.steps{background:var(--g);color:#fff}.steps h2{color:#fff}.steps ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:0;padding:0;list-style:none}
-.steps li b{display:block;font-size:20px;margin:10px 0 4px}.steps li i{font-size:34px;color:var(--y)}
-.res{display:grid;gap:0}.res li{display:grid;grid-template-columns:1.1fr 2fr auto 110px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-.sc{font-size:28px;font-weight:800;color:var(--g);min-width:90px;text-align:center;font-variant-numeric:tabular-nums}
-.two{display:grid;grid-template-columns:1fr 1fr}.two>div{padding:clamp(32px,4vw,56px) max(16px,3vw)}
-.two>div:first-child{background:var(--l);padding-left:max(16px,3vw,calc((100vw - 1240px)/2 + 3vw))}.two>div:last-child{background:#fff4cc}.two p{margin:12px 0 20px;max-width:32em}
-.par{display:flex;flex-wrap:wrap;align-items:center;gap:32px 56px}.par img{height:76px;max-width:220px;object-fit:contain}
-footer{background:var(--d);color:#fff}footer .w{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-block:48px}footer h3{margin-bottom:8px;font-size:17px}footer a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none}footer a:hover{text-decoration:underline}
-@media(max-width:1000px){.teams,.week,.steps ol{grid-template-columns:1fr 1fr}#mb{display:block}
-nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;padding:8px 16px 24px;grid-template-columns:1fr 1fr;gap:16px;border-bottom:1px solid var(--line);max-height:calc(100vh - 76px);overflow:auto}nav.on{display:grid}
-.grp ul{display:block;position:static;width:auto;border:0;box-shadow:none;padding:0}.grp li a{padding:10px 0}.grp>button{padding:0;font-weight:800;color:var(--g);pointer-events:none;background:none!important}.grp>button i{display:none}}
-@media(max-width:640px){.teams,.week,.steps ol,.two,footer .w{grid-template-columns:1fr}.logo{font-size:17px;gap:8px}.logo img{width:46px;height:46px}header .btn{padding:0 14px;min-height:44px}
-.hero{background:#cfe8ee}.hero svg{top:auto;height:330px}.hero .w{min-height:600px}.res li{grid-template-columns:1fr auto;gap:2px 12px}.res li>:first-child,.res li>:last-child{grid-column:1/-1}.res .sc{min-width:0}.steps li{display:grid;grid-template-columns:48px 1fr}.steps li b{margin:0}.steps li i{grid-row:span 2}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
-<div class="top"><div class="w"><a class="n" href="https://clen.skpostrizin.cz/v2/sign-in">Přihlášení do KIS</a><span style="margin-right:8px">Návrh webu</span><a href="https://www.facebook.com/skpostrizin" aria-label="Facebook klubu"><i class="ti ti-brand-facebook"></i></a><a href="https://www.instagram.com/_sk_postrizin_/" aria-label="Instagram klubu"><i class="ti ti-brand-instagram"></i></a></div></div>
-<header><div class="w"><a class="logo" href="#"><img src="https://www.skpostrizin.cz/assets/img/logo.jpg" alt="">SK Postřižín</a><nav id="nav"></nav><a class="btn" href="#nabor">Chci hrát</a><button id="mb" aria-label="Menu" aria-expanded="false"><i class="ti ti-menu-2"></i></button></div></header>
-<main>
-<div class="hero"><svg viewBox="0 0 1440 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cfe8ee"/><stop offset="1" stop-color="#f3faf2"/></linearGradient><clipPath id="p"><path d="M0 350H1440V600H0z"/></clipPath></defs>
-<path fill="url(#s)" d="M0 0h1440v360H0z"/>
-<path fill="#b9d9c4" d="M0 318q120-50 250-22t240-10 260 8 270-26 230 22 190-14v90H0z"/>
-<path fill="#7fb491" d="M0 342q60-34 120-8 50-40 110-4 70-30 130 6 60-30 120 0 80-34 150 0 70-26 120 2 70-42 140-4 60-32 120 2 70-36 140-2 60-28 120 2 90-36 170-2v40H0z"/>
-<g clip-path="url(#p)"><path fill="#2f8a52" d="M0 350h1440v250H0z"/><g fill="#3a9a5f"><path d="M620 350h50L180 600H-60zM720 350h50L660 600H420zM820 350h50l270 250H900zM920 350h50l650 250h-240zM520 350h50L-300 600h-240z"/></g>
-<g fill="none" stroke="#fff" stroke-width="5"><path d="M0 372h1440M900 372l-150 112h690M1010 372l-60 44h490"/><path d="M930 484q90 48 230 0"/></g></g>
-<g fill="none" stroke="#fff" stroke-linecap="round"><path stroke="#ffffffb0" stroke-width="2" d="M1120 262l36-20h200l24 20M1156 242v112M1356 242v112M1150 372l6-18h200l12 18M1156 270h200M1156 298h200M1156 326h200M1196 242v112M1236 242v112M1276 242v112M1316 242v112"/><path stroke-width="10" d="M1120 376V262h260v114"/></g>
-<ellipse cx="1068" cy="556" rx="58" ry="10" fill="#1d6a3c"/><circle cx="1060" cy="508" r="48" fill="#fff"/><path d="M1012 508a48 48 0 0 0 96 0q-48 40-96 0" fill="#d5e3da"/><g fill="#0d3a23"><path d="M1060 488l19 14-7 22h-24l-7-22zM1046 463q14-6 28 0l-14 11zM1105 492q5 14 1 30l-14-13zM1015 492q-5 14-1 30l14-13zM1034 548l4-14 16 18q-12 1-20-4zM1086 548l-4-14-16 18q12 1 20-4z"/></g>
-</svg><div class="w"><h1>Jedna obec,<br>jeden klub</h1><p>Fotbal v Postřižíně pro kluky a holky od mini přípravky až po muže.</p><div class="bt"><a class="btn" href="#nabor">Chci hrát</a><a class="btn o" href="#program">Program týdne</a></div></div></div>
-<div class="note"><div class="w">Mezi svátky se netrénuje. Začínáme v úterý 5. ledna.</div></div>
-<section class="sec" id="program"><div class="w"><div class="hd"><h2>Program od 5. do 10. ledna</h2><div class="f" id="f"></div></div><div class="week" id="wk"></div><a class="lnk" href="#" style="margin-top:12px">Celý kalendář</a></div></section>
-<section class="sec tint" id="nabor"><div class="w"><div class="hd"><h2>Najděte tým svého dítěte</h2><p class="mut">Nové děti bereme do všech přípravek po celý rok.</p></div><div class="teams" id="tm"></div><div class="oth"><a class="lnk" href="#">Muži</a><a class="lnk" href="#">Pohybovky</a><a class="lnk" href="#">Nohejbal</a></div></div></section>
-<section class="sec steps"><div class="w"><div class="hd"><h2>Jak u nás začít</h2><a class="btn" href="#">Přihlásit dítě</a></div><ol><li><i class="ti ti-pencil"></i><b>Napište nám</b><span>Stačí jméno a kontakt. Ozve se vám trenér týmu.</span></li><li><i class="ti ti-ball-football"></i><b>Dva tréninky zdarma</b><span>Dítě si fotbal v klidu vyzkouší.</span></li><li><i class="ti ti-user-check"></i><b>Registrace v KIS</b><span>Odkaz dostanete po druhém tréninku.</span></li><li><i class="ti ti-shirt-sport"></i><b>3 000 Kč za půl roku</b><span>Kdo začne v průběhu, platí jen poměrnou část.</span></li></ol></div></section>
-<section class="sec"><div class="w"><div class="hd"><h2>Poslední výsledky</h2><a class="lnk" href="#">Výsledky a tabulky</a></div><ul class="res" id="rs"></ul></div></section>
-<div class="two"><div><h2>Kde nás najdete</h2><p><b>Máslovická 103, 250 70 Postřižín</b><br>V zimě trénujeme také v hale ZŠ Odolena Voda.</p><div class="bt"><a class="btn o" href="https://maps.app.goo.gl/MvrsrpT3gCcbJr3J6">Otevřít mapu</a><a class="btn o" href="#">Kde parkovat</a></div></div>
-<div><h2>Hospůdka SK Postřižín</h2><p>Posezení přímo u hřiště, při zápase i po tréninku.</p><div class="bt"><a class="btn o" href="https://www.facebook.com/restauraceskpostrizin">Facebook</a><a class="btn o" href="https://www.instagram.com/hospudka_sk_postrizin/">Instagram</a></div></div></div>
-<section class="sec"><div class="w"><div class="hd"><h2>Podporují nás</h2><a class="lnk" href="#">Staňte se partnerem</a></div><div class="par"><img src="https://www.skpostrizin.cz/assets/img/partner-obec.jpg" alt="Obec Postřižín"><img src="https://www.skpostrizin.cz/assets/img/partner-kellner.jpg" alt="Kellner, zemní práce"><img src="https://www.skpostrizin.cz/assets/img/partner-okgroup.jpg" alt="OK GROUP"></div></div></section>
-</main>
-<footer><div class="w"><div><h3>Sportovní klub Postřižín, spolek</h3><p>Máslovická 103, 250 70 Postřižín</p><a href="mailto:skpostrizin@seznam.cz">skpostrizin@seznam.cz</a><br><a href="tel:+420605135811">605 135 811</a></div>
-<div><h3>Pro rodiče</h3><a href="#">Nábor</a><br><a href="#">Příspěvky</a><br><a href="#">Jak funguje KIS</a></div><div><h3>Klub</h3><a href="#">O klubu</a><br><a href="#">Hymna klubu</a><br><a href="#">Hospůdka</a></div>
-<div><h3>Sledujte nás</h3><a href="https://www.facebook.com/skpostrizin">Facebook</a><br><a href="https://www.instagram.com/_sk_postrizin_/">Instagram</a></div></div></footer>
-<script>{
-const $=i=>document.getElementById(i);
-const M={'Týmy':['Mini přípravka','Mladší přípravka B','Mladší přípravka A','Starší přípravka','Muži','Pohybovky','Nohejbal'],'Zápasy':['Kalendář','Výsledky','Tabulky'],'Pro rodiče':['Nábor','Tréninky','Co s sebou','Příspěvky','Jak funguje KIS','Časté dotazy','Parkování'],'Klub':['O klubu','Kontakty','Partneři','Hospůdka','Hymna klubu']};
-$('nav').innerHTML=Object.entries(M).map(([k,v])=>`<div class="grp"><button aria-expanded="false">${k} <i class="ti ti-chevron-down"></i></button><ul>${v.map(x=>`<li><a href="#">${x}</a></li>`).join('')}</ul></div>`).join('');
-const B=[...document.querySelectorAll('.grp>button')],shut=()=>B.forEach(b=>b.setAttribute('aria-expanded',false));
-B.forEach(b=>b.onclick=e=>{e.stopPropagation();const o=b.getAttribute('aria-expanded')=='true';shut();b.setAttribute('aria-expanded',!o)});
-document.onclick=shut;document.onkeydown=e=>{if(e.key=='Escape')shut()};
-$('mb').onclick=()=>$('mb').setAttribute('aria-expanded',$('nav').classList.toggle('on'));
-const m='Multifunkční hřiště',h='Hala ZŠ Odolena Voda',T=['Vše','Mini','Mladší B','Mladší A','Starší'];
-const D=[['Úterý 5. 1.',[['17:00–18:00',2,m],['18:00–19:00',3,m],['18:00–19:00',4,m]]],['Středa 6. 1.',[['17:00–18:00',1,m]]],['Čtvrtek 7. 1.',[['17:00–18:00',2,m],['17:30–18:30',1,h],['18:30–19:30',3,h],['18:30–19:30',4,h]]],['Neděle 10. 1.',[['15:30–16:30',1,h],['16:30–17:30',2,h],['17:00–18:00',3,m],['17:00–18:00',4,m]]]];
-const draw=t=>{$('f').innerHTML=T.map((x,i)=>`<button data-i="${i}" aria-pressed="${i==t}">${x}</button>`).join('');
-$('wk').innerHTML=D.map(([d,r])=>[d,r.filter(x=>!t||x[1]==t)]).filter(x=>x[1].length).map(([d,r])=>`<div class="day"><h3>${d}</h3><ul>${r.map(x=>`<li><b>${x[0]} ${T[x[1]]}</b><span>${x[2]}</span></li>`).join('')}</ul></div>`).join('')};
-$('f').onclick=e=>{const b=e.target.closest('button');if(b){draw(+b.dataset.i);$('f').children[b.dataset.i].focus()}};draw(0);
-$('tm').innerHTML=[['Mini přípravka','2020 a mladší','Martin Ivan','St 17:00, Čt 17:30, Ne 15:30'],['Mladší přípravka B','2018 a 2019','Zdeněk Potůček','Út 17:00, Čt 17:00, Ne 16:30'],['Mladší přípravka A','2018 a 2019','Adam Kroupa','Út 18:00, Čt 18:30, Ne 17:00'],['Starší přípravka','2016 a 2017','Adam Kroupa','Út 18:00, Čt 18:30, Ne 17:00']].map(t=>`<a class="team" href="#"><h3>${t[0]}</h3><div class="yr">${t[1]}</div><dl><dt>Kontaktní trenér</dt><dd>${t[2]}</dd><dt>Tréninky v zimě</dt><dd>${t[3]}</dd></dl></a>`).join('');
-$('rs').innerHTML=[['Muži, 9. liga','TJ Sokol Dolní Beřkovice','2 : 1','7. 11. 2026'],['Mladší přípravka, sk. B','Fotbal Neratovice - Byškovice','4 : 30','8. 11. 2026'],['Mladší přípravka, sk. F','TJ Byšice','4 : 13','7. 11. 2026'],['Starší přípravka, sk. E','FK Čechie Kralupy','9 : 23','8. 11. 2026']].map(r=>`<li><b>${r[0]}</b><span>${r[1]} – SK Postřižín</span><span class="sc">${r[2]}</span><span class="mut">${r[3]}</span></li>`).join('');
-}</script></body></html>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.5.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="style.css?v=3"></head><body><header></header><main>
+<div class="hero"><div class="w"><div><h1>Jedna obec,<br>jeden klub</h1><p>Fotbal v Postřižíně pro děti v přípravkách a tým mužů.</p><div class="bt"><a class="btn y" href="nabor.html">Přihlásit dítě</a><a class="btn o" href="#tymy">Naše týmy</a></div></div><img src="https://www.skpostrizin.cz/assets/img/logo.jpg" alt="Znak SK Postřižín"></div></div>
+<div class="w"><div class="lift"><section class="card"><div class="hd"><h2>Kde nás najdete</h2></div><iframe class="map" title="Mapa hřiště SK Postřižín" src="https://www.google.com/maps?q=M%C3%A1slovick%C3%A1+103,+250+70+Post%C5%99i%C5%BE%C3%ADn&amp;z=16&amp;output=embed"></iframe><p><b>Máslovická 103, 250 70 Postřižín</b></p><p class="mut" style="margin-bottom:14px">V zimě trénujeme také v hale ZŠ Odolena Voda.</p><div class="bt"><a class="btn l" href="https://maps.app.goo.gl/MvrsrpT3gCcbJr3J6">Otevřít mapu</a><a class="btn l" href="#">Kde parkovat</a></div></section>
+<section class="card" id="kalendar"><div class="hd"><h2>Tréninky</h2><select id="ct" aria-label="Vyberte tým"></select></div><div class="mon"><button id="pv" aria-label="Předchozí měsíc"><i class="ti ti-chevron-left"></i></button><h3 id="mn" aria-live="polite"></h3><button id="nx" aria-label="Další měsíc"><i class="ti ti-chevron-right"></i></button></div><div class="cal" id="cal"></div><div id="cd" aria-live="polite"></div></section></div>
+<div class="note"><i class="ti ti-info-circle" style="font-size:22px"></i>Mezi svátky se netrénuje. Začínáme v úterý 5. ledna.</div>
+<section class="sec" id="tymy"><div class="hd"><h2>Týmy pro děti</h2><a class="lnk" href="nabor.html">Jak se přihlásit</a></div><div class="teams" id="tm"></div></section>
+<section class="sec men" id="vysledky"><div class="card"><img src="https://www.skpostrizin.cz/assets/img/team-muzi.jpg" alt="Tým mužů SK Postřižín"><div class="t"><h2>Muži</h2><p class="mut">Hrajeme 9. ligu, skupinu B.</p><a class="lnk" href="#">Tým a zápasy</a></div></div><div class="card"><div class="hd"><h2>Poslední výsledky</h2><a class="lnk" href="#">Tabulky</a></div><ul class="res"><li><span><b>Muži, 9. liga</b><br><span class="mut">TJ Sokol Dolní Beřkovice – SK Postřižín, 7. 11. 2026</span></span><strong>2 : 1</strong></li><li><span><b>Mladší přípravka, skupina B</b><br><span class="mut">Fotbal Neratovice - Byškovice – SK Postřižín, 8. 11. 2026</span></span><strong>4 : 30</strong></li><li><span><b>Mladší přípravka, skupina F</b><br><span class="mut">TJ Byšice – SK Postřižín, 7. 11. 2026</span></span><strong>4 : 13</strong></li><li><span><b>Starší přípravka, skupina E</b><br><span class="mut">FK Čechie Kralupy – SK Postřižín, 8. 11. 2026</span></span><strong>9 : 23</strong></li></ul></div></section>
+<section class="sec"><div class="hd"><h2>Partneři klubu</h2><a class="lnk" href="#">Staňte se partnerem</a></div><div class="card par"><img src="https://www.skpostrizin.cz/assets/img/partner-obec.jpg" alt="Obec Postřižín"><img src="https://www.skpostrizin.cz/assets/img/partner-kellner.jpg" alt="Kellner, zemní práce"><img src="https://www.skpostrizin.cz/assets/img/partner-okgroup.jpg" alt="OK GROUP"></div></section></div>
+</main><footer></footer><script src="app.js?v=3"></script></body></html>
