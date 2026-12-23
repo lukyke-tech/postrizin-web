@@ -73,3 +73,5 @@ nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--c);c
 .zp li[hidden]{display:none}
 .st{counter-reset:s}.nb .st li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:0 14px;padding:14px 0}.nb .st li:first-child{padding-top:4px}.st li::before{content:counter(s);grid-row:1/3;width:36px;height:36px;border-radius:50%;background:var(--l);color:var(--ac);font-weight:700;display:flex;align-items:center;justify-content:center}.st span{color:var(--mut)}
 a[href^="tel:"]{white-space:nowrap}
+.todo{display:flex;gap:10px;align-items:center;margin-top:14px;padding:14px 16px;border:2px dashed #9cc495;border-radius:12px;color:var(--mut);font-weight:600}.todo i{color:var(--ac);font-size:20px}
+.foto{padding:0;overflow:hidden}.foto img{width:100%;display:block;aspect-ratio:742/530;object-fit:cover}.foto .t{padding:22px}.foto h2{margin-bottom:8px}.stk{display:grid;gap:20px}
