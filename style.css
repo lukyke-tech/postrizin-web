@@ -93,3 +93,5 @@ a[href^="tel:"]{white-space:nowrap}
 .nws{display:grid;grid-template-columns:1fr 1fr;gap:20px}.nw{display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none;transition:border-color .18s,transform .18s,box-shadow .18s}.nw .mut{font-size:15px}.nw .lnk{margin-top:auto;padding-top:4px}.nw:hover{border-color:var(--ac);transform:translateY(-3px);box-shadow:0 10px 24px #1f521722}.nw:hover h3{color:var(--ac)}.nw:hover .ar{transform:translateX(5px)}
 .akt li{display:grid;grid-template-columns:170px 1fr;gap:4px 20px;padding:16px 0;border-top:1px solid var(--line)}.akt li:first-child{border:0;padding-top:0}.akt li:last-child{padding-bottom:0}.akt h3{margin-bottom:4px}.akt .mut b{color:var(--ac)}
 @media(max-width:700px){.nws{grid-template-columns:minmax(0,1fr)}.akt li{grid-template-columns:minmax(0,1fr)}}
+.vh{margin:26px 0 0}.vh+.two{margin-top:14px}
+@media(max-width:900px){#tv .two>:last-child{order:-1}}

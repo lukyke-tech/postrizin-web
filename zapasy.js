@@ -2,6 +2,42 @@
 window.STAV="19. 11. 2026";
 window.ZAPASY = [
   {
+    // muži: oficiální tabulka z FAČR [tým, Z, V, R, P, dal, dostal, body]
+    team: "SK Postřižín",
+    label: "Muži",
+    id: "muzi",
+    comp: "9. liga, sk. B",
+    stav: "24. 12. 2026",
+    url: "https://www.fotbal.cz/souteze/club/club/9a9f0a57-0cc8-4673-a1c2-2bc54d562ccb",
+    tab: [
+      ["TJ Sokol Ledčice", 11, 9, 1, 1, 46, 19, 28],
+      ["FK Čechie Kralupy", 11, 8, 3, 0, 60, 4, 27],
+      ["Atletický FK Veltrusy", 11, 8, 2, 1, 67, 11, 26],
+      ["SK Vojkovice", 11, 7, 1, 3, 35, 21, 22],
+      ["TJ Sokol Dolní Beřkovice", 11, 5, 3, 3, 35, 22, 18],
+      ["TJ Dynamo Nelahozeves", 11, 4, 2, 5, 30, 34, 14],
+      ["Cítov / Liběchov B", 11, 4, 1, 6, 19, 44, 13],
+      ["TJ Sokol Hostín", 11, 4, 0, 7, 22, 38, 12],
+      ["SK Roma Mělník", 11, 4, 0, 7, 32, 49, 12],
+      ["SK Úžice", 11, 2, 1, 8, 29, 56, 7],
+      ["SK Postřižín", 11, 2, 0, 9, 25, 56, 6],
+      ["TJ Sokol Horní Počaply", 11, 1, 2, 8, 16, 62, 5]
+    ],
+    matches: [
+      ["2026-11-07", "", "TJ Sokol Dolní Beřkovice", "SK Postřižín", 2, 1],
+      ["2026-10-31", "", "SK Postřižín", "SK Roma Mělník", 7, 3],
+      ["2026-10-24", "", "Atletický FK Veltrusy", "SK Postřižín", 8, 1],
+      ["2026-10-18", "", "SK Postřižín", "TJ Sokol Hostín", 4, 2],
+      ["2026-10-11", "", "SK Úžice", "SK Postřižín", 6, 2],
+      ["2026-10-04", "", "TJ Sokol Horní Počaply", "SK Postřižín", 4, 3],
+      ["2026-09-26", "", "SK Postřižín", "TJ Sokol Cítov", 0, 1],
+      ["2026-09-20", "", "TJ Dynamo Nelahozeves", "SK Postřižín", 5, 4],
+      ["2026-09-12", "", "SK Postřižín", "FK Čechie Kralupy", 1, 13],
+      ["2026-09-05", "", "TJ Sokol Ledčice", "SK Postřižín", 7, 1],
+      ["2026-08-29", "", "SK Postřižín", "SK Vojkovice", 1, 5]
+    ]
+  },
+  {
     team: "Postřižín",
     label: "Starší přípravka",
     id: "starsi",
