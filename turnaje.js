@@ -3,7 +3,7 @@ window.TURNAJE={
 mini:[
 ['12. 12. 2026','Vánoční turnaj, Pšovka Mělník','','Dva týmy, každý odehrál deset zápasů.'],
 ['15. 11. 2026','Halové turnaje v Neratovicích','','Hrály tři naše týmy, bez pořadí.'],
-['31. 10. 2026','Domácí turnaj v Postřižíně','2.','Áčko prohrálo až o první místo.'],
+['31. 10. 2026','Domácí turnaj v Postřižíně','2.','Náš druhý domácí turnaj.'],
 ['Říjen 2026','Turnaj v Kralupech','','Hrály tři naše týmy, bez pořadí.'],
 ['28. 9. 2026','Pšovka Mělník','3.','Béčko skončilo osmé.'],
 ['29. 8. 2026','Domácí turnaj v Postřižíně','3.','Béčko skončilo čtvrté z osmi týmů.'],
