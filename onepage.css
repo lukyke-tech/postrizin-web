@@ -24,8 +24,11 @@
 .oh{position:relative;overflow:hidden;background:#1f5716}.oh:before{content:"";position:absolute;inset:0 0 0 36%;background:url(pokrik.jpg) 50% 58%/cover}.oh:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1f5716 36%,#1f5716b0 46%,#1f571600 62%)}
 .oh .w{position:relative;z-index:1;min-height:580px}
 @media(max-width:760px){.oh:before{inset:0 0 250px 0;background-position:50% 60%}.oh:after{background:linear-gradient(0deg,#1f5716 250px,#1f571600 340px)}.oh .w{min-height:640px;align-items:end;padding-bottom:36px}}
-/* karty tymu */
-#tymy h2{margin-bottom:22px}#tymy .team{background:var(--l);border-color:transparent;padding:24px;display:flex;flex-direction:column}#tymy .rok{font-size:clamp(24px,2.3vw,30px);line-height:1.15;color:var(--ac)}#tymy .team h3{font-size:18px;margin:6px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}#tymy .team .ar{position:static;color:var(--ac)}#tymy .team ul{list-style:none;margin:auto 0 0;padding:0}#tymy .team li{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #cfe3c9}#tymy .jiny{font-size:18px;margin-top:22px}
-@media(max-width:480px){#tymy .teams{gap:12px}#tymy .team{padding:16px 18px}#tymy .team h3{margin:2px 0 10px}#tymy .team ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;border-top:1px solid #cfe3c9;padding-top:10px}#tymy .team li{border:0;padding:0;gap:6px}#tymy .team li span{font-weight:600}}
-#tymy .muz{grid-column:1/-1;flex-direction:row;align-items:center;gap:28px;padding:18px 24px}#tymy .muz h3{margin:0;flex:1}@media(max-width:480px){#tymy .muz{padding:14px 18px;gap:16px}#tymy .muz h3{margin:0}}
-#tymy .muz .rok{margin:0}
+/* pas tymu */
+#tymy{padding-bottom:0}#tymy h2{margin-bottom:22px}#tymy .teams{grid-template-columns:repeat(5,1fr);gap:12px}#tymy .team{background:var(--l);border-color:transparent;padding:18px 20px}#tymy .rok{font-size:22px;line-height:1.2;margin:0;color:var(--ac)}#tymy .team h3{font-size:16px;margin:4px 0 0}#tymy .jiny{margin-top:18px}
+@media(max-width:1060px){#tymy .teams{grid-template-columns:repeat(6,1fr)}#tymy .team{grid-column:span 2}#tymy .team:nth-child(n+4){grid-column:span 3}}
+@media(max-width:620px){#tymy .teams{grid-template-columns:1fr 1fr;gap:10px}#tymy .team,#tymy .team:nth-child(n+4){grid-column:auto;padding:14px 16px}#tymy .team:last-child{grid-column:1/-1}#tymy .rok{font-size:19px}#tymy .team h3{font-size:15px}}
+/* aktuality */
+.novs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px}.nov{text-decoration:none}.nov img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;transition:transform .25s}.nov p{margin-top:14px;font-size:15px}.nov h3{font-size:21px;line-height:1.25;margin-top:4px;text-wrap:balance}
+@media(hover:hover){.nov:hover h3{color:var(--ac)}.nov:hover img{transform:translateY(-4px)}}
+@media(max-width:760px){.novs{grid-template-columns:1fr;gap:18px}.nov{display:grid;grid-template-columns:120px 1fr;column-gap:16px;align-content:center}.nov img{grid-row:1/3;aspect-ratio:1;border-radius:14px}.nov p{margin:0;align-self:end;font-size:14px}.nov h3{font-size:18px}}
