@@ -14,7 +14,8 @@ const T=[['Mini přípravka','2020 a mladší','Martin Ivan','St 17:00, Čt 17:3
 if($('tm'))$('tm').innerHTML=[...T.map((t,i)=>[TF[i],t[1],t[0]]),['muzi.html','Muži','9. liga']].map(x=>`<a class="card team" href="${x[0]}"><b class="rok">${x[1]}</b><h3>${x[2]}</h3></a>`).join('');
 /* aktuality se skryji, kdyz je nejnovejsi starsi nez 90 dni */
 if($('aktuality')&&Date.now()-new Date($('aktuality').dataset.nej)>90*864e5)$('aktuality').hidden=true;
-if($('who'))$('who').innerHTML=T.map((t,i)=>`<li><a href="${TF[i]}">${t[0]}</a>, ročníky ${t[1]}<br><span class="mut">Ozve se vám trenér ${i==2?T[1][2]:t[2]}. ${t[3]}</span></li>`).join('');
+/* v naboru je mladsi pripravka jen jednou, skupinu urci trener */
+if($('who'))$('who').innerHTML=T.map((t,i)=>i==2?'':i==1?`<li><b>Mladší přípravka</b>, ročníky ${t[1]}<br><span class="mut">Ozve se vám trenér ${t[2]} a řekne vám, do které skupiny dítě patří.<br>První skupina: ${t[3]}<br>Druhá skupina: ${T[2][3]}</span></li>`:`<li><a href="${TF[i]}">${t[0]}</a>, ročníky ${t[1]}<br><span class="mut">Ozve se vám trenér ${t[2]}. ${t[3]}</span></li>`).join('');
 if($('tym'))$('tym').innerHTML='<option>Nevím, poraďte mi</option>'+T.filter((t,i)=>i!=2).map(t=>`<option>${t[0].replace(' B','')} (${t[1]})</option>`).join('')+'<option>Jiný ročník, poraďte mi</option><option>Muži</option>',$('tym').selectedIndex={mini:1,'mladsi-b':2,'mladsi-a':2,starsi:3,muzi:5}[new URLSearchParams(location.search).get('tym')]||0,($('tym').onchange=()=>{document.querySelector('label[for=jm]').textContent=$('tym').value=='Muži'?'Jméno':'Jméno rodiče'})();
 const m='multifunkční hřiště',h='hala ZŠ Odolena Voda',R={2:[['17:00–18:00',1,m],['18:00–19:00',2,m],['18:00–19:00',3,m]],3:[['17:00–18:00',0,m]],4:[['17:00–18:00',1,m],['17:30–18:30',0,h],['18:30–19:30',2,h],['18:30–19:30',3,h]],0:[['15:30–16:30',0,h],['16:30–17:30',1,h],['17:00–18:00',2,m],['17:00–18:00',3,m]]};
 if($('cal')){
