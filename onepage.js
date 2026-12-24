@@ -6,5 +6,7 @@ Q('.tyd').forEach(e=>e.innerHTML=D.map(([d,n,z])=>`<div class="den${on&&n==dn?' 
 const kt=document.getElementById('kt'),S=[[['Mini přípravka','mini','Martin Ivan','St 17:00, Čt 17:30, Ne 15:30']],[['Mladší přípravka A','mladsi-a','Adam Kroupa','Út 18:00, Čt 18:30, Ne 17:00'],['Mladší přípravka B','mladsi-b','Zdeněk Potůček','Út 17:00, Čt 17:00, Ne 16:30']],[['Starší přípravka','starsi','Adam Kroupa','Út 18:00, Čt 18:30, Ne 17:00']]];
 if(kt){const go=r=>{Q('.roc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==r));kt.innerHTML=S[r].map(x=>`<div><h2>${x[0]}</h2><p>Trenér ${x[2]}</p><p>${x[3]}</p><a class="lnk" href="tym-${x[1]}.html">O týmu${AR}</a></div>`).join('')+`<a class="btn" href="#prihlaska">Přihlásit dítě${AR}</a>`;if(klik)document.getElementById('tym').selectedIndex=[1,0,4][r]};let klik=0;
 Q('.roc button').forEach(b=>b.onclick=()=>{klik=1;go(+b.dataset.r)});go(0)}
-const d=document.getElementById('dole'),vid=new Set();(o=>['.oh .bt','#prihlaska','footer'].forEach(s=>o.observe(document.querySelector(s))))(new IntersectionObserver(E=>{E.forEach(e=>e.isIntersecting?vid.add(e.target):vid.delete(e.target));d.classList.toggle('on',!vid.size)}));
+// spodni tlacitko na mobilu: jen kdyz neni videt uvodni tlacitko, prihlaska ani paticka
+const d=document.getElementById('dole'),V=['.oh .bt','#prihlaska','footer'].map(s=>document.querySelector(s)),ukaz=()=>d.classList.toggle('on',!V.some(e=>{const r=e.getBoundingClientRect();return r.bottom>76&&r.top<innerHeight}));
+addEventListener('scroll',ukaz,{passive:true});addEventListener('resize',ukaz);ukaz();
 }
