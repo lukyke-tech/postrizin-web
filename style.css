@@ -102,3 +102,4 @@ a[href^="tel:"]{white-space:nowrap}
 .ff{position:relative;overflow:hidden;background:#1f5716}.ff:before{content:"";position:absolute;inset:0 0 0 38%;background:var(--f) var(--p,50% 50%)/cover}.ff:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1f5716 38%,#1f5716b0 48%,#1f571600 64%)}
 .ff .w{position:relative;z-index:1;min-height:340px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.ff p{max-width:20em}.ff h1{max-width:10em}
 @media(max-width:760px){.ff{padding-top:200px}.ff:before{inset:0 0 auto 0;height:230px}.ff:after{background:linear-gradient(180deg,#1f571600 120px,#1f5716 230px)}.ff .w{min-height:0}}
+@media(max-width:760px){.nb>#prihlaska{order:-1}}
