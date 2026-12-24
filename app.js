@@ -11,9 +11,9 @@ document.onclick=shut;document.onkeydown=e=>{if(e.key=='Escape')shut()};
 $('mb').onclick=()=>$('mb').setAttribute('aria-expanded',$('nav').classList.toggle('on'));
 $('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classList.remove('on');$('mb').setAttribute('aria-expanded',false)}});
 const T=[['Mini přípravka','2020 a mladší','Martin Ivan','St 17:00, Čt 17:30, Ne 15:30'],['Mladší přípravka B','2018 a 2019','Zdeněk Potůček','Út 17:00, Čt 17:00, Ne 16:30'],['Mladší přípravka A','2018 a 2019','Adam Kroupa','Út 18:00, Čt 18:30, Ne 17:00'],['Starší přípravka','2016 a 2017','Adam Kroupa','Út 18:00, Čt 18:30, Ne 17:00']];
-if($('tm'))$('tm').innerHTML=T.map((t,i)=>`<a class="card team" href="${TF[i]}"><i class="ti ti-arrow-right ar" aria-hidden="true"></i><h3>${t[0]}</h3><b>${t[1]}</b><p class="mut">Trenér ${t[2]}</p><p class="mut">${t[3]}</p></a>`).join('');
+if($('tm'))$('tm').innerHTML=T.map((t,i)=>`<a class="card team" href="${TF[i]}"><b class="rok">${t[1]}</b><h3>${t[0]}${AR}</h3><ul>${t[3].split(', ').map(x=>`<li>${x.replace(' ',' <span>')}</span></li>`).join('')}</ul></a>`).join('');
 if($('who'))$('who').innerHTML=T.map((t,i)=>`<li><a href="${TF[i]}">${t[0]}</a>, ročníky ${t[1]}<br><span class="mut">Ozve se vám trenér ${t[2]}. ${t[3]}</span></li>`).join('');
-if($('tym'))$('tym').innerHTML='<option>Nevím, poraďte mi</option>'+T.map(t=>`<option>${t[0]} (${t[1]})</option>`).join(''),$('tym').selectedIndex=TF.indexOf(`tym-${new URLSearchParams(location.search).get('tym')}.html`)+1;
+if($('tym'))$('tym').innerHTML='<option>Nevím, poraďte mi</option>'+T.map(t=>`<option>${t[0]} (${t[1]})</option>`).join('')+'<option>Jiný ročník, poraďte mi</option>',$('tym').selectedIndex=TF.indexOf(`tym-${new URLSearchParams(location.search).get('tym')}.html`)+1;
 const m='multifunkční hřiště',h='hala ZŠ Odolena Voda',R={2:[['17:00–18:00',1,m],['18:00–19:00',2,m],['18:00–19:00',3,m]],3:[['17:00–18:00',0,m]],4:[['17:00–18:00',1,m],['17:30–18:30',0,h],['18:30–19:30',2,h],['18:30–19:30',3,h]],0:[['15:30–16:30',0,h],['16:30–17:30',1,h],['17:00–18:00',2,m],['17:00–18:00',3,m]]};
 if($('cal')){
 const N=['Leden','Únor'],G=['ledna','února'],W=['Neděle','Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota'];let mo=0,day=5;

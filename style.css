@@ -103,3 +103,4 @@ a[href^="tel:"]{white-space:nowrap}
 .ff .w{position:relative;z-index:1;min-height:340px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.ff p{max-width:20em}.ff h1{max-width:10em}
 @media(max-width:760px){.ff{padding-top:200px}.ff:before{inset:0 0 auto 0;height:230px}.ff:after{background:linear-gradient(180deg,#1f571600 120px,#1f5716 230px)}.ff .w{min-height:0}}
 @media(max-width:760px){.nb>#prihlaska{order:-1}}
+.jiny a{color:var(--ac);font-weight:600}.nb .jiny{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
