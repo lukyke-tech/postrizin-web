@@ -78,6 +78,13 @@ function facr_kratce(string $s): string {
     $s = preg_replace('/,?\s*(z\.\s?s\.?|o\.\s?s\.?|spolek)\s*$/iu', '', $s);
     return mb_substr(trim(str_replace(['Tělovýchovná jednota', 'Tělocvičná jednota', 'Atletický fotbalový klub', 'Sportovní klub', 'Fotbalový klub'], ['TJ', 'TJ', 'AFK', 'SK', 'FK'], $s), ' ,'), 0, 60);
 }
+/* kratky nazev z tabulky v administraci, kdyz mu odpovida prave jeden tym */
+function facr_nazev(string $s, array $znama): string {
+    $b = fn($x) => preg_match('/ ([a-d])$/', implode(' ', facr_slova(facr_kratce($x))), $m) ? $m[1] : ''; $sk = [];
+    foreach ($znama as $n) if ($b($n) === $b($s) && ($k = facr_shoda($n, $s))) $sk[$n] = $k;
+    arsort($sk); $v = array_values($sk);
+    return $sk && (count($v) < 2 || $v[0] > $v[1]) ? (string)array_key_first($sk) : facr_kratce($s);
+}
 function facr_soutez(array $s, array $d): ?array {
     foreach ($d['souteze'] as $l) if (implode('', facr_slova($l['nazev'])) === implode('', facr_slova($s['soutez']))) return $l;
     return null;
@@ -112,7 +119,7 @@ function facr_dopln(array $souteze, array $d): array {
         }
         $s['zapasy'] = $Z;
         if ($l['tabulka']) {
-            $s['tabulka'] = array_map(fn($t) => ['tym' => facr_nas($t['tym']) ? $nas : facr_kratce($t['tym'])] + $t, $l['tabulka']);
+            $n = array_column($s['tabulka'], 'tym'); $s['tabulka'] = array_map(fn($t) => ['tym' => facr_nas($t['tym']) ? $nas : facr_nazev($t['tym'], $n)] + $t, $l['tabulka']);
             $r = (int)date('Y', $d['cas']) - ((int)date('n', $d['cas']) < 7 ? 1 : 0); $s['cast'] = "Sezona $r/" . ($r + 1); if ($d['cas']) $s['stav'] = date('Y-m-d', $d['cas']);
         }
     }
