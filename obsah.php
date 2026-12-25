@@ -8,6 +8,11 @@ try {
         header('Cache-Control: no-store'); sezeni(); $n = ja() ? ($_SESSION['nahled'] ?? null) : null; session_write_close();
         if ($n) { $s[$n['sekce']] = $n['data']; echo 'window.NAHLED=1;'; }
     }
+    try {
+        $f = facr_data();
+        if ($f['souteze']) $s['souteze'] = facr_dopln($s['souteze'] ?? vychozi()['souteze'], $f);
+        if (facr_stare()) echo 'window.OBNOV=1;';
+    } catch (Throwable $e) { error_log('facr: ' . $e->getMessage()); }
     foreach ($s as &$x) if (array_is_list($x)) $x = array_values(array_filter($x, fn($p) => empty($p['skryte'])));
     unset($x);
     if ($s) echo 'Object.assign(window.OBSAH,' . json_encode($s, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_THROW_ON_ERROR) . ');';
