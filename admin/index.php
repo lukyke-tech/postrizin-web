@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$ja && !in_array($akce, $verejne, true)) { http_response_code(401); throw new Chyba('Přihlaste se prosím znovu.'); }
         if (in_array($akce, ['ucty', 'pozvat', 'vypnout', 'role', 'facrklic', 'posta', 'postauloz', 'postatest'], true) && !$ja['spravce']) { http_response_code(403); throw new Chyba('Tohle může jen správce.'); }
         /* vse, co neni vyjmenovane, patri k uprave webu */
-        $zpr = in_array($akce, ['zpravy', 'zpravavyrizeno', 'zpravasmaz', 'zpravaznovu'], true);
+        $zpr = in_array($akce, ['zpravy', 'zpravasmaz', 'zpravaznovu'], true);
         if ($zpr && !$ja['zpravy']) { http_response_code(403); throw new Chyba('Ke zprávám nemáte přístup.'); }
         if (!$zpr && !in_array($akce, [...$verejne, 'odhlasit', 'heslo', 'ucty', 'pozvat', 'vypnout', 'role', 'posta', 'postauloz', 'postatest'], true) && !$ja['web']) { http_response_code(403); throw new Chyba('K úpravám webu nemáte přístup.'); }
         $out = [];
@@ -74,7 +74,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (!preg_match('/^foto\.php\?f=([a-f0-9]{24}\.(?:jpg|png))$/D', $s('foto'), $m)) throw new Chyba('Neplatná fotka.');
                 zamek(function () use ($m) { if (fotka_pouzita($m[1])) throw new Chyba('Tato fotka je teď na webu. Nejdřív u zprávy vyberte jiný obrázek.'); @unlink(data_slozka() . '/foto/' . $m[1]); }); break;
             case 'zpravy': $out += zpravy_ven(); break;
-            case 'zpravavyrizeno': $f = zprava_soubor($s('id')); zamek(function () use ($f, $d) { $z = cti($f, []); if (!$z) throw new Chyba('Zpráva už neexistuje.'); zapis($f, ['vyrizeno' => ($d['ano'] ?? false) === true ? time() : 0] + $z); }); $out += zpravy_ven(); break;
             case 'zpravasmaz': $f = zprava_soubor($s('id')); zamek(fn() => @unlink(data_slozka() . '/' . $f)); $out += zpravy_ven(); break;
             case 'zpravaznovu': session_write_close(); zprava_odesli($s('id'), false); $out += zpravy_ven(); break;
             case 'posta': $out['posta'] = posta_nastaveni(); break;

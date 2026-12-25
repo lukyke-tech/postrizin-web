@@ -125,7 +125,7 @@ function zprava_over(array $d): array {
 function zprava_soubor(string $id): string { if (!preg_match('/^\d{8}-\d{6}-[a-f0-9]{8}$/D', $id)) throw new Chyba('Neplatná zpráva.'); return "zpravy/$id.json"; }
 function zprava_prijmi(array $z): void {
     $id = date('Ymd-His') . '-' . bin2hex(random_bytes(4));
-    zapis(zprava_soubor($id), $z + ['id' => $id, 'cas' => time(), 'ostry' => posta()['ostry'] === true, 'stav' => 'ceka', 'komu' => [], 'chyba' => '', 'vyrizeno' => 0]);
+    zapis(zprava_soubor($id), $z + ['id' => $id, 'cas' => time(), 'ostry' => posta()['ostry'] === true, 'stav' => 'ceka', 'komu' => [], 'chyba' => '']);
     zpravy_uklid(); zprava_odesli($id, true);
 }
 /* zkusebni zprava zustane zkusebni, i kdyz se posila znovu po zapnuti ostreho provozu */
@@ -155,10 +155,11 @@ function zprava_odesli(string $id, bool $potvrdit): void {
     zamek(function () use ($f, $chyba, $komu) { $z = cti($f, []); if ($z) zapis($f, ['stav' => $chyba === '' ? 'odeslano' : 'chyba', 'chyba' => $chyba, 'komu' => $chyba === '' ? $komu : []] + $z); });
 }
 function zpravy_vse(): array { $o = []; foreach (glob(data_slozka() . '/zpravy/*.json') as $x) $o[] = cti('zpravy/' . basename($x), []); usort($o, fn($a, $b) => strcmp($b['id'], $a['id'])); return $o; }
-/* vyrizene zpravy se po 6 mesicich smazou, jak slibujeme na strance o osobnich udajich */
-function zpravy_uklid(): void { foreach (zpravy_vse() as $z) if ($z['vyrizeno'] && $z['vyrizeno'] < strtotime('-6 months')) @unlink(data_slozka() . '/' . zprava_soubor($z['id'])); }
-function zpravy_nove(): int { return count(array_filter(zpravy_vse(), fn($z) => !$z['vyrizeno'])); }
+/* kazda zprava se 6 mesicu po prijeti smaze, jak slibujeme na strance o osobnich udajich */
+function zpravy_uklid(): void { foreach (zpravy_vse() as $z) if ($z['cas'] < strtotime('-6 months')) @unlink(data_slozka() . '/' . zprava_soubor($z['id'])); }
+/* cislo v menu: jen zpravy, u kterych e-mail neodesel */
+function zpravy_nove(): int { return count(array_filter(zpravy_vse(), fn($z) => $z['stav'] !== 'odeslano')); }
 function zpravy_ven(): array {
     zpravy_uklid(); $v = zpravy_vse();
-    return ['nove' => count(array_filter($v, fn($z) => !$z['vyrizeno'])), 'rezim' => posta_rezim(), 'zpravy' => array_map(fn($z) => ['id' => $z['id'], 'nazev' => $z['nazev'], 'cas' => date('j. n. Y H:i', $z['cas']), 'jmeno' => $z['jmeno'], 'telefon' => $z['telefon'], 'email' => $z['email'], 'text' => $z['text'], 'stav' => $z['stav'], 'chyba' => $z['chyba'], 'komu' => $z['komu'], 'test' => !$z['ostry'], 'vyrizeno' => (bool)$z['vyrizeno']], array_slice($v, 0, 300))];
+    return ['nove' => zpravy_nove(), 'rezim' => posta_rezim(), 'zpravy' => array_map(fn($z) => ['id' => $z['id'], 'nazev' => $z['nazev'], 'cas' => date('j. n. Y H:i', $z['cas']), 'jmeno' => $z['jmeno'], 'telefon' => $z['telefon'], 'email' => $z['email'], 'text' => $z['text'], 'stav' => $z['stav'], 'chyba' => $z['chyba'], 'komu' => $z['komu'], 'test' => !$z['ostry']], array_slice($v, 0, 300))];
 }
