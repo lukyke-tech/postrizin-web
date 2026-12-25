@@ -1,0 +1,111 @@
+<?php
+require __DIR__ . '/kniznica.php';
+header('X-Robots-Tag: noindex, nofollow'); header('Cache-Control: no-store'); header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: no-referrer');
+header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' https://www.skpostrizin.cz blob: data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+$host = $_SERVER['HTTP_HOST'] ?? '';
+$doma = (bool)preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/D', $host);
+if (!$doma && (($_SERVER['HTTPS'] ?? 'off') === 'off' || $_SERVER['HTTPS'] === '')) {
+    if (!preg_match('/^[a-z0-9.-]+$/Di', $host)) { http_response_code(400); exit; }
+    header("Location: https://$host/admin/"); exit;
+}
+try { sezeni(); } catch (Throwable $e) { http_response_code(500); exit('Administrace teď není dostupná. ' . ($e instanceof Chyba ? htmlspecialchars($e->getMessage()) : '')); }
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    header('Content-Type: application/json; charset=utf-8');
+    try {
+        if (!hash_equals($_SESSION['csrf'], (string)($_SERVER['HTTP_X_CSRF'] ?? ''))) { http_response_code(403); throw new Chyba('Přihlášení vypršelo. Obnovte stránku.'); }
+        $akce = (string)($_GET['akce'] ?? ''); $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+        $d = $akce === 'foto' ? [] : json_decode((string)file_get_contents('php://input'), true, 20);
+        if (!is_array($d)) throw new Chyba('Neplatný požadavek.');
+        $s = fn(string $k): string => is_string($d[$k] ?? null) ? $d[$k] : '';
+        $ja = ja();
+        $verejne = ['prihlasit', 'prvni', 'pozvanka'];
+        if (!$ja && !in_array($akce, $verejne, true)) { http_response_code(401); throw new Chyba('Přihlaste se prosím znovu.'); }
+        if (in_array($akce, ['ucty', 'pozvat', 'vypnout'], true) && !$ja['spravce']) { http_response_code(403); throw new Chyba('Tohle může jen správce.'); }
+        $out = [];
+        switch ($akce) {
+            case 'prihlasit':
+                $l = strtolower(trim($s('login'))); brzda("u|$l|$ip", 5, false); brzda("ip|$ip", 20, false);
+                $u = ucty()[$l] ?? null; $h = $u['hash'] ?? ''; 
+                $ok = password_verify($s('heslo'), $h ?: '$2y$10$cUKfMiKIHvW59ZGutqs97uu9sZ6TkPFDDWd.xAqgXlXIn79QjOeqq');
+                if (!$ok || !$h || !empty($u['vypnuty'])) { brzda("u|$l|$ip", 5, true); brzda("ip|$ip", 20, true); throw new Chyba('Jméno nebo heslo nesedí.'); }
+                prihlas($l, $u); break;
+            case 'prvni':
+                if (ucty()) throw new Chyba('První účet už existuje.');
+                brzda("prvni|$ip", 10, false);
+                if (!hash_equals(prvni_kod(), strtoupper(trim($s('kod'))))) { brzda("prvni|$ip", 10, true); throw new Chyba('Kód nesedí.'); }
+                $l = kontrola_loginu($s('login')); $u = ['jmeno' => kontrola_mena($s('jmeno')), 'hash' => kontrola_hesla($s('heslo')), 'spravce' => true, 'rada' => 1];
+                zamek(function () use ($l, $u) { if (ucty()) throw new Chyba('První účet už existuje.'); zapis('ucty.json', [$l => $u]); @unlink(data_slozka() . '/prvni-kod.txt'); });
+                prihlas($l, $u); break;
+            case 'pozvanka':
+                brzda("poz|$ip", 10, false); $hash = kontrola_hesla($s('heslo')); $t = hash('sha256', $s('token'));
+                [$l, $u] = zamek(function () use ($t, $hash) {
+                    $a = ucty();
+                    foreach ($a as $l => $u) if (!empty($u['pozvanka']) && hash_equals($u['pozvanka'], $t) && $u['pozvankaDo'] > time() && empty($u['vypnuty'])) {
+                        unset($u['pozvanka'], $u['pozvankaDo']); $u['hash'] = $hash; $u['rada'] = ($u['rada'] ?? 0) + 1; $a[$l] = $u; zapis('ucty.json', $a); return [(string)$l, $u];
+                    }
+                    return [null, null];
+                });
+                if ($l === null) { brzda("poz|$ip", 10, true); throw new Chyba('Odkaz už neplatí. Požádejte správce o nový.'); }
+                prihlas($l, $u); break;
+            case 'odhlasit': $_SESSION = []; session_destroy(); break;
+            case 'data':
+                $f = []; foreach (glob(data_slozka() . '/foto/*') as $x) $f[filemtime($x) . basename($x)] = 'foto.php?f=' . basename($x); krsort($f);
+                $k = array_map('basename', glob(KOREN . '/kresba-*.svg'));
+                $out = obsah() + ['schema' => schema(), 'kresby' => $k, 'fotky' => array_slice(array_values($f), 0, 60)]; break;
+            case 'ulozit':
+                $out['verze'] = uloz($s('sekce'), $d['data'] ?? null, is_int($d['verze'] ?? null) ? $d['verze'] : -1, $ja['jmeno'], trim(preg_replace('/\p{C}/u', '', $s('co')) ?? '')); break;
+            case 'historie':
+                $h = glob(data_slozka() . '/historie/*.json'); rsort($h); $sch = schema();
+                foreach (array_slice($h, 0, 60) as $x) { $z = cti('historie/' . basename($x), []); $out['zmeny'][] = ['id' => basename($x, '.json'), 'cas' => date('j. n. Y H:i', strtotime($z['cas'])), 'kdo' => $z['kdo'], 'sekce' => $sch[$z['sekce']]['nazev'] ?? $z['sekce'], 'co' => $z['co']]; } break;
+            case 'vratit':
+                if (!preg_match('/^\d{8}-\d{6}-\d{6}$/D', $s('id'))) throw new Chyba('Neplatná verze.');
+                $z = cti('historie/' . $s('id') . '.json', []); if (!$z) throw new Chyba('Tato verze už není uložená.');
+                $out['verze'] = uloz($z['sekce'], $z['pred'], is_int($d['verze'] ?? null) ? $d['verze'] : -1, $ja['jmeno'], 'Vrácení změny z ' . date('j. n. H:i', strtotime($z['cas']))); break;
+            case 'heslo':
+                brzda('zmena|' . $ja['login'], 5, false);
+                if (!password_verify($s('stare'), ucty()[$ja['login']]['hash'])) { brzda('zmena|' . $ja['login'], 5, true); throw new Chyba('Současné heslo nesedí.'); }
+                $hash = kontrola_hesla($s('nove'));
+                $u = zamek(function () use ($ja, $hash) { $a = ucty(); $a[$ja['login']]['hash'] = $hash; $a[$ja['login']]['rada']++; zapis('ucty.json', $a); return $a[$ja['login']]; });
+                prihlas($ja['login'], $u); $out['csrf'] = $_SESSION['csrf']; break;
+            case 'ucty':
+                foreach (ucty() as $l => $u) $out['ucty'][] = ['login' => (string)$l, 'jmeno' => $u['jmeno'], 'spravce' => !empty($u['spravce']), 'stav' => !empty($u['vypnuty']) ? 'Vypnutý' : (!empty($u['pozvanka']) ? ($u['pozvankaDo'] > time() ? 'Čeká na nastavení hesla' : 'Odkaz vypršel') : 'Aktivní')]; break;
+            case 'pozvat':
+                $l = kontrola_loginu($s('login')); $t = bin2hex(random_bytes(24)); $novy = ($d['novy'] ?? false) === true; $jm = $novy ? kontrola_mena($s('jmeno')) : '';
+                zamek(function () use ($l, $t, $novy, $jm, $d) {
+                    $a = ucty(); if ($novy && isset($a[$l])) throw new Chyba('Toto přihlašovací jméno už někdo má.'); if (!$novy && !isset($a[$l])) throw new Chyba('Účet neexistuje.');
+                    if ($novy) $a[$l] = ['jmeno' => $jm, 'hash' => '', 'spravce' => ($d['spravce'] ?? false) === true, 'rada' => 0];
+                    unset($a[$l]['vypnuty']); $a[$l]['pozvanka'] = hash('sha256', $t); $a[$l]['pozvankaDo'] = time() + 3 * 86400; zapis('ucty.json', $a);
+                });
+                $out['odkaz'] = ($doma ? 'http' : 'https') . "://$host/admin/#pozvanka=$t"; break;
+            case 'vypnout':
+                $l = $s('login'); if ($l === $ja['login']) throw new Chyba('Vlastní účet si vypnout nemůžete.');
+                zamek(function () use ($l) { $a = ucty(); if (!isset($a[$l])) throw new Chyba('Účet neexistuje.'); $a[$l]['vypnuty'] = true; $a[$l]['rada'] = ($a[$l]['rada'] ?? 0) + 1; unset($a[$l]['pozvanka'], $a[$l]['pozvankaDo']); zapis('ucty.json', $a); }); break;
+            case 'foto':
+                $f = $_FILES['foto'] ?? null;
+                if (!$f || !is_string($f['tmp_name']) || $f['error'] !== UPLOAD_ERR_OK || $f['size'] > 8e6 || !is_uploaded_file($f['tmp_name'])) throw new Chyba('Fotku se nepovedlo nahrát. Zkuste menší.');
+                if (!extension_loaded('gd')) throw new Chyba('Server zatím neumí zpracovat fotky.');
+                $i = @getimagesize($f['tmp_name']);
+                if (!$i || !in_array($i[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG], true) || $i[0] > 3000 || $i[1] > 3000) throw new Chyba('Nahrajte prosím fotku JPG nebo PNG.');
+                $png = $i[2] === IMAGETYPE_PNG; $im = $png ? @imagecreatefrompng($f['tmp_name']) : @imagecreatefromjpeg($f['tmp_name']);
+                if (!$im) throw new Chyba('Fotku se nepovedlo přečíst.');
+                if (count(glob(data_slozka() . '/foto/*')) >= 1000) throw new Chyba('Úložiště fotek je plné.');
+                /* prekresleni zahodi polohu a dalsi skryte udaje z fotky */
+                $n = bin2hex(random_bytes(12)) . ($png ? '.png' : '.jpg'); $c = data_slozka() . "/foto/$n";
+                if ($png) { imagealphablending($im, false); imagesavealpha($im, true); }
+                if (!($png ? imagepng($im, $c, 8) : imagejpeg($im, $c, 84))) throw new Chyba('Fotku se nepovedlo uložit.');
+                $out['foto'] = "foto.php?f=$n"; break;
+            default: throw new Chyba('Neznámá akce.');
+        }
+        echo json_encode(['ok' => true] + $out, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+    } catch (Throwable $e) {
+        if (http_response_code() === 200) http_response_code($e instanceof Chyba ? 400 : 500);
+        if (!$e instanceof Chyba) error_log('admin: ' . $e->getMessage());
+        echo json_encode(['ok' => false, 'chyba' => $e instanceof Chyba ? $e->getMessage() : 'Něco se nepovedlo. Nic se nezměnilo, zkuste to znovu.'], JSON_UNESCAPED_UNICODE);
+    }
+    exit;
+}
+try { $prvni = !ucty(); if ($prvni) prvni_kod(); $ja = ja(); } catch (Throwable $e) { http_response_code(500); exit('Administrace teď není dostupná.'); }
+$j = htmlspecialchars(json_encode(['csrf' => $_SESSION['csrf'], 'prvni' => $prvni, 'ja' => $ja], JSON_UNESCAPED_UNICODE), ENT_QUOTES);
+$v = filemtime(__DIR__ . '/admin.js') . filemtime(__DIR__ . '/admin.css');
+?><!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Správa webu | SK Postřižín</title><link rel="stylesheet" href="admin.css?v=<?= $v ?>"></head><body data-j="<?= $j ?>"><noscript>Pro správu webu zapněte JavaScript.</noscript><div id="app"></div><div id="hlaska" role="status" aria-live="polite"></div><script src="admin.js?v=<?= $v ?>"></script></body></html>
