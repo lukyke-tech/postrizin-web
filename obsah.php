@@ -4,6 +4,10 @@ require __DIR__ . '/admin/kniznica.php';
 header('Content-Type: text/javascript; charset=utf-8'); header('Cache-Control: no-cache'); header('X-Content-Type-Options: nosniff');
 try {
     $s = cti('obsah.json', ['sekce' => []])['sekce'];
+    if (($_GET['nahled'] ?? '') === '1' && isset($_COOKIE['skp_admin'])) {
+        header('Cache-Control: no-store'); sezeni(); $n = ja() ? ($_SESSION['nahled'] ?? null) : null; session_write_close();
+        if ($n) { $s[$n['sekce']] = $n['data']; echo 'window.NAHLED=1;'; }
+    }
     foreach ($s as &$x) if (array_is_list($x)) $x = array_values(array_filter($x, fn($p) => empty($p['skryte'])));
     unset($x);
     if ($s) echo 'Object.assign(window.OBSAH,' . json_encode($s, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_THROW_ON_ERROR) . ');';
