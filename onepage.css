@@ -21,9 +21,9 @@
 @media(max-width:1000px){.fv{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.oh .w{padding-block:52px 60px}}@media(max-width:560px){.kt{min-height:230px}}
 .fv .skr li{display:grid;grid-template-columns:1fr auto 66px;gap:14px}.fv .pl{font-style:normal}.fv .pl.P{background:#fff}
 /* fotka vo vrchu */
-.oh{position:relative;overflow:hidden;background:#1f5716}.oh:before{content:"";position:absolute;inset:0 0 0 36%;background:url(pokrik.jpg) 50% 58%/cover}.oh:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1f5716 36%,#1f5716b0 46%,#1f571600 62%)}
+.oh{position:relative;overflow:hidden;background:#1f5716}.oh:before{content:"";position:absolute;inset:0 0 0 36%;background:url(pokrik.webp) 50% 58%/cover}.oh:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1f5716 36%,#1f5716b0 46%,#1f571600 62%)}
 .oh .w{position:relative;z-index:1;min-height:580px}
-@media(max-width:760px){.oh:before{inset:0 0 250px 0;background-position:50% 60%}.oh:after{background:linear-gradient(0deg,#1f5716 250px,#1f571600 340px)}.oh .w{min-height:640px;align-items:end;padding-bottom:36px}}
+@media(max-width:760px){.oh:before{inset:0 0 250px 0;background-image:url(pokrik-m.webp);background-position:50% 60%}.oh:after{background:linear-gradient(0deg,#1f5716 250px,#1f571600 340px)}.oh .w{min-height:640px;align-items:end;padding-bottom:36px}}
 /* pas tymu */
 #tymy{padding-bottom:0}#tymy h2{margin-bottom:22px}#tymy .teams{grid-template-columns:repeat(5,1fr);gap:12px}#tymy .team{background:var(--l);border-color:transparent;padding:18px 20px}#tymy .rok{font-size:22px;line-height:1.2;margin:0;color:var(--ac)}#tymy .team h3{font-size:16px;margin:4px 0 0}#tymy .jiny{margin-top:18px}
 @media(max-width:1060px){#tymy .teams{grid-template-columns:repeat(6,1fr)}#tymy .team{grid-column:span 2}#tymy .team:nth-child(n+4){grid-column:span 3}}

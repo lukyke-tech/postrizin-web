@@ -456,7 +456,7 @@ window.OBSAH=
    "id": "p1",
    "nazev": "Kellner, zemní práce",
    "odkaz": "tel:+420773065029",
-   "logo": "https://www.skpostrizin.cz/assets/img/partner-kellner.jpg",
+   "logo": "partner-kellner.webp",
    "styl": "kl",
    "skryte": false
   },
@@ -464,7 +464,7 @@ window.OBSAH=
    "id": "p2",
    "nazev": "OK GROUP",
    "odkaz": "https://www.okgroup.cz/",
-   "logo": "https://www.skpostrizin.cz/assets/img/partner-okgroup.jpg",
+   "logo": "partner-okgroup.webp",
    "styl": "ok",
    "skryte": false
   },
