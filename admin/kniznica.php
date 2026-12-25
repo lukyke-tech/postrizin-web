@@ -141,6 +141,18 @@ function kontrola_hesla($h): string {
 }
 function kontrola_mena($j): string { $j = is_string($j) ? trim(preg_replace('/\p{C}/u', '', $j) ?? '') : ''; if ($j === '' || mb_strlen($j) > 60) throw new Chyba('Vyplňte jméno a příjmení.'); return $j; }
 function kontrola_loginu($l): string { $l = is_string($l) ? strtolower(trim($l)) : ''; if (!preg_match('/^[a-z0-9._-]{3,30}$/D', $l)) throw new Chyba('Přihlašovací jméno: 3 až 30 znaků, malá písmena bez diakritiky, číslice, tečka nebo pomlčka.'); return $l; }
+/* e-mail u uctu: kazdy jen jednou, prihlasuje se jim a chodi na nej odkaz na heslo */
+function kontrola_mailu_uctu(string $e, string $login, array $ucty): string {
+    $e = strtolower(trim($e)); if ($e === '') return '';
+    if (!je_email($e)) throw new Chyba('Zkontrolujte e-mail.');
+    foreach ($ucty as $l => $u) if ((string)$l !== $login && ($u['email'] ?? '') === $e) throw new Chyba('Tento e-mail už má jiný přístup.');
+    return $e;
+}
+function najdi_ucet(string $x): ?string {
+    $x = strtolower(trim($x)); $a = ucty(); if ($x === '') return null; if (isset($a[$x])) return $x;
+    foreach ($a as $l => $u) if (($u['email'] ?? '') === $x) return (string)$l;
+    return null;
+}
 /* prvni ucet jde zalozit jen s kodem, ktery lezi na hostingu mimo verejny web */
 function prvni_kod(): string { $f = data_slozka() . '/prvni-kod.txt'; return zamek(function () use ($f) { if (!is_file($f)) { file_put_contents($f, strtoupper(bin2hex(random_bytes(8))) . "\n"); chmod($f, 0600); } return trim((string)file_get_contents($f)); }); }
 /* brzda proti hadani hesel */

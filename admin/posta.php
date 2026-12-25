@@ -45,7 +45,7 @@ function posta_cil(string $cesta, array $c): array {
     $a = [$x['email'] !== '' ? $x['email'] : $klub]; if ($x['kopie']) $a[] = $klub;
     $o = []; foreach ($a as $e) $o[strtolower($e)] = $e; return array_values($o);
 }
-/* jedine misto, kde se urcuje skutecny prijemce */
+/* jedine misto, kde se urcuje skutecny prijemce zprav z formularu */
 function posta_komu(array $cil, bool $ostre, array $c): array { return $ostre ? $cil : [$c['test']]; }
 
 /* --- vzhled e-mailu: znak v hlavicce, bila karta, klubova zelena; styly musi byt primo v prvcich --- */
@@ -100,6 +100,18 @@ function smtp_posli(array $c, array $maily): void {
         }
         fwrite($h, "QUIT\r\n");
     } finally { fclose($h); }
+}
+
+/* Pozvanka a obnova hesla: jedina vyjimka ze zkusebniho provozu, jde primo majiteli uctu (Lukas 25. 12. 2026). */
+function posta_ucet(array $u, string $login, string $odkaz, bool $novy): void {
+    $nad = $novy ? 'Přístup do správy webu' : 'Nové heslo'; $k = obsah()['sekce']['kontakt'];
+    $uvod = $novy ? 'máte přístup do správy webu SK Postřižín. Zbývá si nastavit heslo.' : 'někdo požádal o nové heslo do správy webu SK Postřižín. Nastavíte si ho tady.';
+    $plati = $novy ? 'Odkaz platí tři dny a jen jednou. Nikomu ho nepřeposílejte.' : 'Odkaz platí dvě hodiny a jen jednou. Pokud jste o heslo nežádali, nic nedělejte. Staré heslo platí dál.';
+    $jm = 'Přihlašovací jméno: '; $je = 'Přihlásit se můžete i tímto e-mailem.';
+    smtp_posli(posta(), [['komu' => [$u['email']], 'predmet' => $nad . ', SK Postřižín', 'odpoved' => $k['email'],
+        'text' => "Dobrý den,\n\n$uvod\n\n$odkaz\n\n$jm$login\n$je\n\n$plati\n\nSportovní zdar,\nSK Postřižín",
+        'html' => mail_obal($nad, '<p style="margin:0 0 12px">Dobrý den,</p><p style="margin:0">' . $uvod . '</p><p style="margin:22px 0"><a href="' . mail_e($odkaz) . '" style="display:inline-block;background:#2e7322;color:#ffffff;text-decoration:none;font-weight:bold;border-radius:10px;padding:13px 24px">Nastavit heslo</a></p>'
+            . mail_ramecek($jm . $login, '<p style="margin:4px 0 0">' . $je . '</p>') . '<p style="margin:20px 0 0;font-size:14px;color:#536158">' . $plati . '</p><p style="margin:16px 0 0">Sportovní zdar,<br>SK Postřižín</p>', true, [])]]);
 }
 
 /* --- prijem formulare --- */
