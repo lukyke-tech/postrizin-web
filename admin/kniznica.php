@@ -161,10 +161,19 @@ function sezeni(): void {
     if (isset($_SESSION['kdo']) && time() - ($_SESSION['cas'] ?? 0) > 7200) { $_SESSION = []; session_regenerate_id(true); }
     $_SESSION['cas'] = time(); $_SESSION['csrf'] ??= bin2hex(random_bytes(24));
 }
+/* Co smi kdo delat. Spravce smi vse. Dalsi cast (treba hospudka) = novy radek tady a jeji akce v index.php. */
+const ROLE = ['web' => 'Web: aktuality, výsledky, texty a ostatní části'];
+function role_uctu(array $u): array { return array_values(array_intersect(array_keys(ROLE), $u['role'] ?? ['web'])); } /* starsi ucty roli nemaji, upravovaly web */
+function smi(array $u, string $r): bool { return !empty($u['spravce']) || in_array($r, role_uctu($u), true); }
+function kontrola_roli($x, bool $spravce): array {
+    $r = array_values(array_intersect(array_keys(ROLE), is_array($x) ? array_filter($x, 'is_string') : []));
+    if (!$r && !$spravce) throw new Chyba('Vyberte, co smí tento člověk dělat.');
+    return $r;
+}
 function ja(): ?array {
     $l = $_SESSION['kdo'] ?? null; $u = $l === null ? null : (ucty()[$l] ?? null);
     if (!$u || empty($u['hash']) || !empty($u['vypnuty']) || ($u['rada'] ?? 0) !== ($_SESSION['rada'] ?? -1)) return null;
-    return ['login' => (string)$l, 'jmeno' => $u['jmeno'], 'spravce' => !empty($u['spravce'])];
+    return ['login' => (string)$l, 'jmeno' => $u['jmeno'], 'spravce' => !empty($u['spravce']), 'web' => smi($u, 'web')];
 }
 function prihlas(string $l, array $u): void { session_regenerate_id(true); $_SESSION['kdo'] = $l; $_SESSION['rada'] = $u['rada'] ?? 0; $_SESSION['csrf'] = bin2hex(random_bytes(24)); }
 /* fotky, ktere jsou ted nekde na webu, se nesmi smazat */

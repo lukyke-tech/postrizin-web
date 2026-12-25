@@ -21,7 +21,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $ja = ja();
         $verejne = ['prihlasit', 'prvni', 'pozvanka'];
         if (!$ja && !in_array($akce, $verejne, true)) { http_response_code(401); throw new Chyba('Přihlaste se prosím znovu.'); }
-        if (in_array($akce, ['ucty', 'pozvat', 'vypnout', 'facrklic'], true) && !$ja['spravce']) { http_response_code(403); throw new Chyba('Tohle může jen správce.'); }
+        if (in_array($akce, ['ucty', 'pozvat', 'vypnout', 'role', 'facrklic'], true) && !$ja['spravce']) { http_response_code(403); throw new Chyba('Tohle může jen správce.'); }
+        /* vse, co neni vyjmenovane, patri k uprave webu */
+        if (!in_array($akce, [...$verejne, 'odhlasit', 'heslo', 'ucty', 'pozvat', 'vypnout', 'role'], true) && !$ja['web']) { http_response_code(403); throw new Chyba('K úpravám webu nemáte přístup.'); }
         $out = [];
         switch ($akce) {
             case 'prihlasit':
@@ -79,15 +81,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $u = zamek(function () use ($ja, $hash) { $a = ucty(); $a[$ja['login']]['hash'] = $hash; $a[$ja['login']]['rada']++; zapis('ucty.json', $a); return $a[$ja['login']]; });
                 prihlas($ja['login'], $u); $out['csrf'] = $_SESSION['csrf']; break;
             case 'ucty':
-                foreach (ucty() as $l => $u) $out['ucty'][] = ['login' => (string)$l, 'jmeno' => $u['jmeno'], 'spravce' => !empty($u['spravce']), 'stav' => !empty($u['vypnuty']) ? 'Vypnutý' : (!empty($u['pozvanka']) ? ($u['pozvankaDo'] > time() ? 'Čeká na nastavení hesla' : 'Odkaz vypršel') : 'Aktivní')]; break;
+                $out['role'] = ROLE;
+                foreach (ucty() as $l => $u) $out['ucty'][] = ['login' => (string)$l, 'jmeno' => $u['jmeno'], 'spravce' => !empty($u['spravce']), 'role' => role_uctu($u), 'stav' => !empty($u['vypnuty']) ? 'Vypnutý' : (!empty($u['pozvanka']) ? ($u['pozvankaDo'] > time() ? 'Čeká na nastavení hesla' : 'Odkaz vypršel') : 'Aktivní')]; break;
             case 'pozvat':
-                $l = kontrola_loginu($s('login')); $t = bin2hex(random_bytes(24)); $novy = ($d['novy'] ?? false) === true; $jm = $novy ? kontrola_mena($s('jmeno')) : '';
-                zamek(function () use ($l, $t, $novy, $jm, $d) {
+                $l = kontrola_loginu($s('login')); $t = bin2hex(random_bytes(24)); $novy = ($d['novy'] ?? false) === true; $jm = $novy ? kontrola_mena($s('jmeno')) : ''; $spr = ($d['spravce'] ?? false) === true; $role = $novy ? kontrola_roli($d['role'] ?? null, $spr) : [];
+                zamek(function () use ($l, $t, $novy, $jm, $spr, $role) {
                     $a = ucty(); if ($novy && isset($a[$l])) throw new Chyba('Toto přihlašovací jméno už někdo má.'); if (!$novy && !isset($a[$l])) throw new Chyba('Účet neexistuje.');
-                    if ($novy) $a[$l] = ['jmeno' => $jm, 'hash' => '', 'spravce' => ($d['spravce'] ?? false) === true, 'rada' => 0];
+                    if ($novy) $a[$l] = ['jmeno' => $jm, 'hash' => '', 'spravce' => $spr, 'role' => $role, 'rada' => 0];
                     unset($a[$l]['vypnuty']); $a[$l]['pozvanka'] = hash('sha256', $t); $a[$l]['pozvankaDo'] = time() + 3 * 86400; zapis('ucty.json', $a);
                 });
                 $out['odkaz'] = ($doma ? 'http' : 'https') . "://$host/admin/#pozvanka=$t"; break;
+            case 'role':
+                $l = $s('login'); if ($l === $ja['login']) throw new Chyba('Vlastní přístup si změnit nemůžete. Požádejte druhého správce.');
+                $spr = ($d['spravce'] ?? false) === true; $role = kontrola_roli($d['role'] ?? null, $spr);
+                zamek(function () use ($l, $spr, $role) { $a = ucty(); if (!isset($a[$l])) throw new Chyba('Účet neexistuje.'); $a[$l]['spravce'] = $spr; $a[$l]['role'] = $role; zapis('ucty.json', $a); }); break;
             case 'vypnout':
                 $l = $s('login'); if ($l === $ja['login']) throw new Chyba('Vlastní účet si vypnout nemůžete.');
                 zamek(function () use ($l) { $a = ucty(); if (!isset($a[$l])) throw new Chyba('Účet neexistuje.'); $a[$l]['vypnuty'] = true; $a[$l]['rada'] = ($a[$l]['rada'] ?? 0) + 1; unset($a[$l]['pozvanka'], $a[$l]['pozvankaDo']); zapis('ucty.json', $a); }); break;
