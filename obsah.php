@@ -5,7 +5,7 @@ header('Content-Type: text/javascript; charset=utf-8'); header('Cache-Control: n
 try {
     $s = cti('obsah.json', ['sekce' => []])['sekce'];
     if (($_GET['nahled'] ?? '') === '1' && isset($_COOKIE['skp_admin'])) {
-        header('Cache-Control: no-store'); sezeni(); $n = ja() ? ($_SESSION['nahled'] ?? null) : null; session_write_close();
+        header('Cache-Control: no-store'); sezeni(); $n = !empty(ja()['web']) ? ($_SESSION['nahled'] ?? null) : null; session_write_close();
         if ($n) { $s[$n['sekce']] = $n['data']; echo 'window.NAHLED=1;'; }
     }
     try {
