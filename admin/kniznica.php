@@ -49,12 +49,19 @@ function schema(): array {
     $uvod = ['uvod', 'Ukázat na úvodní stránce', 'ano', 0, false, 'Na úvodu jsou vždy tři nejnovější označené zprávy.'];
     $skr = ['skryte', 'Skrýt na webu', 'ano', 0, false];
     $dt = ['datumText', 'Datum slovy', 'text', 40, false, 'Jen když nestačí den, třeba „Podzim 2026“.'];
-    $tr = ['pole' => [['den', 'Den', 'den', 0, true], ['od', 'Od', 'cas', 5, true], ['do', 'Do', 'cas', 5, true], ['misto', 'Místo', 'text', 80, true]]];
+    $tr = ['max' => 14, 'odDo' => true, 'tlacitko' => 'Přidat trénink', 'styl' => 'tren', 'nove' => ['den' => 2, 'od' => '17:00', 'do' => '18:00', 'misto' => ''], 'pole' => [['den', 'Den', 'den', 0, true], ['od', 'Od', 'cas', 5, true], ['do', 'Do', 'cas', 5, true], ['misto', 'Místo', 'text', 80, true]]];
+    $zap = ['max' => 250, 'tlacitko' => 'Přidat zápas', 'styl' => 'zap', 'nove' => ['datum' => '', 'cas' => '', 'domaci' => '', 'hoste' => '', 'gd' => null, 'gh' => null], 'pole' => [['datum', 'Datum', 'datum', 10, true], ['cas', 'Čas', 'cas', 5, false], ['domaci', 'Domácí', 'text', 60, true], ['hoste', 'Hosté', 'text', 60, true], ['gd', 'Góly domácí', 'skore', 99, false], ['gh', 'Góly hosté', 'skore', 99, false]]];
+    $tab = ['max' => 30, 'tlacitko' => 'Přidat řádek tabulky', 'styl' => 'tabu', 'nove' => ['tym' => ''], 'pole' => [['tym', 'Tým', 'text', 60, true], ['z', 'Z', 'pocet', 99, true], ['v', 'V', 'pocet', 99, true], ['r', 'R', 'pocet', 99, true], ['p', 'P', 'pocet', 99, true], ['dal', 'Dal', 'pocet', 999, true], ['dostal', 'Dostal', 'pocet', 999, true], ['body', 'Body', 'pocet', 999, true]]];
+    $radek = 'Každý bod na nový řádek. ';
     return [
         'aktuality' => ['nazev' => 'Aktuality', 'jedna' => 'zprávu', 'titul' => 'nadpis', 'seznam' => true, 'pole' => [['nadpis', 'Nadpis', 'text', 90, true], ['datum', 'Datum', 'datum', 10, true], $dt, ['stitek', 'Koho se týká', 'text', 40, true, 'Třeba Mladší přípravka, Klub nebo Všechny týmy.'], ['text', 'Text', 'dlouhy', 700, true, 'Stačí dvě až tři věty.'], $obr, ['odkaz', 'Odkaz', 'odkaz', 500, false, 'Celá adresa, třeba https://…'], ['odkazText', 'Text odkazu', 'text', 40, false], $uvod, $skr]],
         'clanky' => ['nazev' => 'Napsali o nás', 'jedna' => 'článek', 'titul' => 'nadpis', 'seznam' => true, 'pole' => [['nadpis', 'Nadpis', 'text', 90, true], ['zdroj', 'Kde vyšel', 'text', 60, true], ['datum', 'Datum', 'datum', 10, true], $dt, ['text', 'O čem je', 'dlouhy', 400, true], ['odkaz', 'Odkaz na článek', 'odkaz', 500, true], $obr, $uvod, $skr]],
         'turnaje' => ['nazev' => 'Turnaje a úspěchy', 'jedna' => 'turnaj', 'titul' => 'nazev', 'seznam' => true, 'pole' => [['tym', 'Tým', 'vyber', ['mini' => 'Mini přípravka', 'mladsi' => 'Mladší přípravka A i B', 'mladsi-a' => 'Mladší přípravka A', 'mladsi-b' => 'Mladší přípravka B', 'starsi' => 'Starší přípravka'], true], ['nazev', 'Název turnaje', 'text', 90, true], ['datum', 'Datum', 'datum', 10, true], $dt, ['umisteni', 'Umístění', 'cislo', 2, false, 'Když se umístění nehodnotí, nechte prázdné.'], ['poznamka', 'Poznámka', 'dlouhy', 300, false], $skr]],
-        'tymy' => ['nazev' => 'Týmy a tréninky', 'jedna' => 'tým', 'titul' => 'nazev', 'seznam' => true, 'pevne' => true, 'pole' => [['nazev', 'Název', 'text', 40, true], ['rocniky', 'Ročníky', 'text', 40, true, 'U mužů soutěž, třeba 9. liga.'], ['trener', 'Hlavní trenér', 'text', 60, true], ['popis', 'Popis', 'dlouhy', 300, false, 'Zobrazuje se jen u mužů.'], ['zima', 'Tréninky v zimě', 'radky', $tr, false], ['leto', 'Tréninky na jaře a na podzim', 'radky', $tr, false]]],
+        'tymy' => ['nazev' => 'Týmy a tréninky', 'jedna' => 'tým', 'titul' => 'nazev', 'seznam' => true, 'pevne' => true, 'pole' => [['nazev', 'Název', 'text', 40, true], ['rocniky', 'Ročníky', 'text', 40, true, 'U mužů soutěž, třeba 9. liga.'], ['trener', 'Hlavní trenér', 'text', 60, true, 'Je v náboru a na stránce týmu.'], ['dalsi', 'Další trenéři', 'dlouhy', 600, false, 'Každé jméno na nový řádek. Ukážou se na stránce Trenéři.'], ['zpravy', 'Komu chodí zprávy z webu', 'text', 60, true, 'Jméno, které rodič uvidí u formuláře Napsat trenérovi. E-mail se tím nemění.'], ['popis', 'Popis', 'dlouhy', 300, false, 'Zobrazuje se jen u mužů.'], ['zima', 'Tréninky v zimě', 'radky', $tr, false], ['leto', 'Tréninky na jaře a na podzim', 'radky', $tr, false]]],
+        'souteze' => ['nazev' => 'Zápasy a tabulky', 'jedna' => 'soutěž', 'titul' => 'soutez', 'seznam' => true, 'poradi' => true, 'pole' => [['tym', 'Tým', 'vyber', ['mini' => 'Mini přípravka', 'mladsi-a' => 'Mladší přípravka A', 'mladsi-b' => 'Mladší přípravka B', 'starsi' => 'Starší přípravka', 'muzi' => 'Muži'], true], ['soutez', 'Soutěž', 'text', 60, true, 'Třeba OP starší přípravka, sk. E.'], ['cast', 'Část sezony', 'text', 30, true, 'Třeba Jaro 2027.'], ['jmeno', 'Jak se náš tým jmenuje v zápasech', 'text', 60, true, 'Musí být napsané stejně jako v seznamu zápasů, jinak web nepozná naše výsledky.'], ['odkaz', 'Rozpis na fotbal.cz', 'odkaz', 500, true], ['stav', 'Aktualizováno dne', 'datum', 10, true], ['zapasy', 'Zápasy', 'radky', $zap, false], ['tabulka', 'Oficiální tabulka: tým, Z, V, R, P, dal, dostal, body. Když je prázdná, web ji spočítá ze zápasů.', 'radky', $tab, false], $skr]],
+        'otazky' => ['nazev' => 'Časté otázky', 'jedna' => 'otázku', 'titul' => 'otazka', 'seznam' => true, 'poradi' => true, 'pole' => [['otazka', 'Otázka', 'text', 90, true], ['odpoved', 'Odpověď', 'dlouhy', 600, true, 'Tučně: **text**. Odkaz: [text](adresa).' . ' {částka} doplní aktuální příspěvek.'], $skr]],
+        'texty' => ['nazev' => 'Texty stránek', 'pole' => [['sebou', 'Nábor: Co si vzít na trénink', 'dlouhy', 1500, true, 'Každý bod na nový řádek. Tučně: **text**. Odkaz: [text](adresa).'], ['dal', 'Nábor: Co bude dál', 'dlouhy', 1500, true, 'Každý bod na nový řádek. {částka} doplní aktuální příspěvek.'], ['zapasy', 'Nábor: Zápasy a turnaje', 'dlouhy', 1500, true, 'Každý bod na nový řádek.'], ['kdo', 'O klubu: Kdo jsme', 'dlouhy', 1500, true, 'Každý odstavec na nový řádek.'], ['znak', 'O klubu: Náš znak', 'dlouhy', 1500, true, 'Každý odstavec na nový řádek.'], ['historie', 'O klubu: Z historie', 'dlouhy', 1500, true, 'Každá událost na nový řádek ve tvaru: kdy | co se stalo.'], ['pokrik', 'O klubu: Náš pokřik', 'dlouhy', 400, true, 'Každý verš na nový řádek.'], ['hospudka', 'O klubu: Hospůdka', 'dlouhy', 500, true, 'Krátký text nad odkazy.'], ['park1', 'Parkování: K Moklině', 'dlouhy', 400, true], ['park2', 'Parkování: Kozomínská', 'dlouhy', 400, true], ['park3', 'Parkování: Máslovická', 'dlouhy', 400, true], ['muzi', 'Muži: soutěž', 'dlouhy', 120, true, 'Věta pod nadpisem na stránce Muži.']]],
+        'kontakt' => ['nazev' => 'Kontakty a vedení', 'pole' => [['telefon', 'Telefon', 'telefon', 20, true], ['email', 'E-mail', 'email', 80, true], ['hriste', 'Adresa hřiště', 'text', 120, true, 'Mapa se tím nezmění.'], ['sidlo', 'Sídlo', 'text', 120, true], ['datovka', 'Datová schránka', 'text', 20, true], ['ucet', 'Transparentní účet', 'ucet', 30, true, 'U Fio banky, třeba 2201067585/2010.'], ['predseda', 'Předseda', 'text', 60, true], ['vybor', 'Výkonný výbor', 'text', 200, true, 'Jména oddělte čárkou.'], ['seftrener', 'Šéftrenér mládeže', 'text', 60, true], ['facebook', 'Facebook', 'odkaz', 200, true], ['instagram', 'Instagram', 'odkaz', 200, true]]],
         'prispevky' => ['nazev' => 'Příspěvky', 'pole' => [['castka', 'Částka', 'text', 20, true], ['obdobi', 'Za co', 'text', 80, true], ['poznamka', 'Poznámka', 'dlouhy', 300, false]]],
         'kemp' => ['nazev' => 'Letní kemp', 'pole' => [['rok', 'Rok', 'cislo', 4, true], ['text', 'Úvodní text', 'dlouhy', 500, true], ['termin', 'Termín', 'text', 60, false], ['cena', 'Cena', 'text', 60, false], ['vek', 'Věk', 'text', 60, false], ['cas', 'Čas každý den', 'text', 60, false], ['sebou', 'S sebou', 'dlouhy', 300, false], ['prihlasky', 'Přihlášky jsou otevřené', 'ano', 0, false]]],
         'partneri' => ['nazev' => 'Partneři', 'jedna' => 'partnera', 'titul' => 'nazev', 'seznam' => true, 'poradi' => true, 'pole' => [['nazev', 'Název', 'text', 60, true], ['odkaz', 'Web nebo telefon', 'odkaz', 500, false, 'https://… nebo tel:+420…'], ['logo', 'Logo', 'obrazek', 200, true], ['styl', 'Velikost loga', 'vyber', ['' => 'Běžná', 'siroke' => 'Široké logo', 'kl' => 'Kellner', 'ok' => 'OK GROUP'], false], $skr]],
@@ -64,14 +71,15 @@ function zkontroluj_pole(array $p, $v) {
     [$k, $n, $typ, $max, $nutne] = $p;
     if ($typ === 'ano') return $v === true;
     if ($typ === 'radky') {
-        if (!is_array($v) || !array_is_list($v) || count($v) > 14) throw new Chyba("$n: zkontrolujte řádky.");
+        if (!is_array($v) || !array_is_list($v) || count($v) > $max['max']) throw new Chyba("$n: zkontrolujte řádky.");
         return array_map(function ($r) use ($max, $n) {
             if (!is_array($r)) throw new Chyba("$n: zkontrolujte řádky.");
-            $o = []; foreach ($max['pole'] as $q) $o[$q[0]] = zkontroluj_pole($q, $r[$q[0]] ?? '');
-            if ($o['od'] >= $o['do']) throw new Chyba("$n: konec musí být později než začátek.");
+            $o = []; foreach ($max['pole'] as $q) $o[$q[0]] = zkontroluj_pole($q, $r[$q[0]] ?? (in_array($q[2], ['skore', 'pocet'], true) ? null : ''));
+            if (!empty($max['odDo']) && $o['od'] >= $o['do']) throw new Chyba("$n: konec musí být později než začátek.");
             return $o;
         }, $v);
     }
+    if ($typ === 'skore' || $typ === 'pocet') { if ($v === null && !$nutne) return null; if (!is_int($v) || $v < 0 || $v > $max) throw new Chyba("$n: zadejte číslo od 0 do $max."); return $v; }
     if ($typ === 'den') { if (!is_int($v) || $v < 1 || $v > 7) throw new Chyba('Vyberte den.'); return $v; }
     if (!is_string($v) || !mb_check_encoding($v, 'UTF-8')) throw new Chyba("$n: neplatná hodnota.");
     $v = trim(preg_replace($typ === 'dlouhy' ? '/[^\P{C}\n]/u' : '/\p{C}/u', '', $v));
@@ -81,11 +89,15 @@ function zkontroluj_pole(array $p, $v) {
     $ok = match ($typ) {
         'datum' => preg_match('/^(\d{4})-(\d\d)-(\d\d)$/D', $v, $m) && checkdate((int)$m[2], (int)$m[3], (int)$m[1]),
         'cas' => preg_match('/^([01]\d|2[0-3]):[0-5]\d$/D', $v),
+        'telefon' => preg_match('/^\+?\d[\d ]{7,18}$/D', $v),
+        'ucet' => preg_match('~^(\d{1,6}-)?\d{2,10}/\d{4}$~D', $v),
+        'email' => filter_var($v, FILTER_VALIDATE_EMAIL) !== false,
         'cislo' => preg_match('/^[1-9]\d*$/D', $v),
         'odkaz' => preg_match('~^(https?://[^\s<>"\']+|mailto:[^\s<>"\']+@[^\s<>"\']+|tel:\+?[\d ]+|[\w-]+\.html(\?[\w=&-]*)?(#[\w-]*)?)$~Di', $v),
         'obrazek' => preg_match('~^(https://www\.skpostrizin\.cz/assets/img/[\w.-]+|[\w-]+\.(svg|png|jpe?g|webp)|foto\.php\?f=[a-f0-9]{24}\.(jpg|png))$~D', $v),
         default => true,
     };
+    if ($ok && $typ === 'dlouhy' && preg_match_all('/\]\(([^)]*)\)/u', $v, $od)) foreach ($od[1] as $u) zkontroluj_pole([$k, "$n, odkaz", 'odkaz', 500, true], $u);
     if (!$ok) throw new Chyba($typ === 'odkaz' ? "$n: adresa musí začínat https://" : "$n: zkontrolujte prosím hodnotu.");
     return $v;
 }
@@ -155,3 +167,5 @@ function ja(): ?array {
     return ['login' => (string)$l, 'jmeno' => $u['jmeno'], 'spravce' => !empty($u['spravce'])];
 }
 function prihlas(string $l, array $u): void { session_regenerate_id(true); $_SESSION['kdo'] = $l; $_SESSION['rada'] = $u['rada'] ?? 0; $_SESSION['csrf'] = bin2hex(random_bytes(24)); }
+/* fotky, ktere jsou ted nekde na webu, se nesmi smazat */
+function fotka_pouzita(string $f): bool { return str_contains((string)json_encode(obsah()['sekce'], JSON_UNESCAPED_SLASHES), "foto.php?f=$f"); }

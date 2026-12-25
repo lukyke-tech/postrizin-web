@@ -62,6 +62,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (!preg_match('/^\d{8}-\d{6}-\d{6}$/D', $s('id'))) throw new Chyba('Neplatná verze.');
                 $z = cti('historie/' . $s('id') . '.json', []); if (!$z) throw new Chyba('Tato verze už není uložená.');
                 $out['verze'] = uloz($z['sekce'], $z['pred'], is_int($d['verze'] ?? null) ? $d['verze'] : -1, $ja['jmeno'], 'Vrácení změny z ' . date('j. n. H:i', strtotime($z['cas']))); break;
+            case 'nahled':
+                $_SESSION['nahled'] = ['sekce' => $s('sekce'), 'data' => zkontroluj($s('sekce'), $d['data'] ?? null)]; break;
+            case 'zaloha':
+                $out['zaloha'] = ['cas' => date('c'), 'sekce' => obsah()['sekce']]; break;
+            case 'smazatfoto':
+                if (!preg_match('/^foto\.php\?f=([a-f0-9]{24}\.(?:jpg|png))$/D', $s('foto'), $m)) throw new Chyba('Neplatná fotka.');
+                zamek(function () use ($m) { if (fotka_pouzita($m[1])) throw new Chyba('Tato fotka je teď na webu. Nejdřív u zprávy vyberte jiný obrázek.'); @unlink(data_slozka() . '/foto/' . $m[1]); }); break;
             case 'heslo':
                 brzda('zmena|' . $ja['login'], 5, false);
                 if (!password_verify($s('stare'), ucty()[$ja['login']]['hash'])) { brzda('zmena|' . $ja['login'], 5, true); throw new Chyba('Současné heslo nesedí.'); }
