@@ -169,3 +169,4 @@ function ja(): ?array {
 function prihlas(string $l, array $u): void { session_regenerate_id(true); $_SESSION['kdo'] = $l; $_SESSION['rada'] = $u['rada'] ?? 0; $_SESSION['csrf'] = bin2hex(random_bytes(24)); }
 /* fotky, ktere jsou ted nekde na webu, se nesmi smazat */
 function fotka_pouzita(string $f): bool { return str_contains((string)json_encode(obsah()['sekce'], JSON_UNESCAPED_SLASHES), "foto.php?f=$f"); }
+require __DIR__ . '/facr.php';

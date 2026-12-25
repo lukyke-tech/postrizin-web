@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $ja = ja();
         $verejne = ['prihlasit', 'prvni', 'pozvanka'];
         if (!$ja && !in_array($akce, $verejne, true)) { http_response_code(401); throw new Chyba('Přihlaste se prosím znovu.'); }
-        if (in_array($akce, ['ucty', 'pozvat', 'vypnout'], true) && !$ja['spravce']) { http_response_code(403); throw new Chyba('Tohle může jen správce.'); }
+        if (in_array($akce, ['ucty', 'pozvat', 'vypnout', 'facrklic'], true) && !$ja['spravce']) { http_response_code(403); throw new Chyba('Tohle může jen správce.'); }
         $out = [];
         switch ($akce) {
             case 'prihlasit':
@@ -69,6 +69,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             case 'smazatfoto':
                 if (!preg_match('/^foto\.php\?f=([a-f0-9]{24}\.(?:jpg|png))$/D', $s('foto'), $m)) throw new Chyba('Neplatná fotka.');
                 zamek(function () use ($m) { if (fotka_pouzita($m[1])) throw new Chyba('Tato fotka je teď na webu. Nejdřív u zprávy vyberte jiný obrázek.'); @unlink(data_slozka() . '/foto/' . $m[1]); }); break;
+            case 'facr': $out['facr'] = facr_stav(); break;
+            case 'facrklic': facr_uloz_klic($s('klic')); session_write_close(); facr_stahni(true); $out['facr'] = facr_stav(); break;
+            case 'facrobnov': session_write_close(); facr_stahni(true); $out['facr'] = facr_stav(); break;
             case 'heslo':
                 brzda('zmena|' . $ja['login'], 5, false);
                 if (!password_verify($s('stare'), ucty()[$ja['login']]['hash'])) { brzda('zmena|' . $ja['login'], 5, true); throw new Chyba('Současné heslo nesedí.'); }
