@@ -25,14 +25,14 @@ if(!Z.ja){const l=el('input',{autocomplete:'username',autocapitalize:'none',requ
 nacti().catch(x=>{app.replaceChildren(el('main',{class:'brana'},el('h1',{},'Obsah se nepovedlo načíst'),el('p',{},x.message)))})};
 
 /* kdo nesmi upravovat web, nedostane od serveru ani jeho data */
-const nacti=async()=>{if(Z.ja.web)S=await post('data');else{S={schema:{},sekce:{},fotky:[],kresby:[]};sekce='heslo'}kostra()};
+const nacti=async()=>{if(Z.ja.web)S=await post('data');else{S={schema:{},sekce:{},fotky:[],kresby:[]};if(S.schema[sekce]===undefined&&sekce=='aktuality')sekce=Z.ja.zpravy?'zpravy':'heslo'}kostra()};
 const smim=()=>!zmeneno||confirm('Máte neuložené změny. Opravdu odejít bez uložení?');
 const jdi=x=>{if(!smim())return;zmeneno=false;sekce=x;kostra()};
-const kostra=()=>{const m=Object.entries(S.schema).map(([k,v])=>[k,v.nazev]).concat([...(Z.ja.web?[['fotky','Nahrané fotky'],['historie','Historie změn']]:[]),...(Z.ja.spravce?[['ucty','Přístupy']]:[]),['heslo','Moje heslo'],...(Z.ja.web?[['napoveda','Nápověda']]:[])]);
+const kostra=()=>{const m=[...(Z.ja.zpravy?[['zpravy','Přijaté zprávy'+(Z.nove?` (${Z.nove})`:'')]]:[]),...Object.entries(S.schema).map(([k,v])=>[k,v.nazev])].concat([...(Z.ja.web?[['fotky','Nahrané fotky'],['historie','Historie změn']]:[]),...(Z.ja.spravce?[['posta','Pošta a příjemci'],['ucty','Přístupy']]:[]),['heslo','Moje heslo'],...(Z.ja.web?[['napoveda','Nápověda']]:[])]);
 const obsah=el('main',{class:'obsah',id:'obsah',tabindex:'-1'});
 app.replaceChildren(el('header',{},el('img',{src:'../logo.svg',alt:''}),el('b',{},'Správa webu'),el('a',{href:'../index.html',target:'_blank',rel:'noopener'},'Otevřít web'),el('span',{class:'mut'},Z.ja.jmeno),el('button',{class:'lnk',onclick:zkus(async()=>{if(!smim())return;zmeneno=false;await post('odhlasit');location.reload()})},'Odhlásit')),
 el('div',{class:'dve'},el('nav',{'aria-label':'Části webu'},m.map(([k,t])=>el('button',{'aria-current':k==sekce?'page':null,onclick:()=>jdi(k)},t))),obsah));
-({historie,ucty,fotky,napoveda,heslo:mojeHeslo})[sekce]?.(obsah)??((S.schema[sekce]?.seznam?seznam:jeden)(obsah));scrollTo(0,0)};
+({historie,ucty,zpravy,posta,fotky,napoveda,heslo:mojeHeslo})[sekce]?.(obsah)??((S.schema[sekce]?.seznam?seznam:jeden)(obsah));scrollTo(0,0)};
 
 const uloz=async(data,co)=>{const s=sekce,r=await post('ulozit',{sekce:s,data,verze:S.verze,co});S.verze=r.verze;S.sekce[s]=data;zmeneno=false;rekni('Uloženo, na webu je to hned.')};
 
@@ -96,12 +96,36 @@ const NAP=[['Přidat aktualitu',['Aktuality → Přidat zprávu.','Napište nadp
 ['Aktualizovat výsledky',['Naše zápasy a tabulka mužů se stahují samy z FAČR. Ručně aktualizujete jen tabulky přípravek.','Zápasy a tabulky → u soutěže Upravit.','Otevřete rozpis na fotbal.cz, označte celou stránku a zkopírujte ji.','Vložte text do Rychlé aktualizace a klikněte na Načíst zápasy.','Zkontrolujte skóre a uložte. Tabulka a poslední zápasy na úvodu se přepočítají samy.','Jeden výsledek můžete dopsat i ručně.']],
 ['Nová část sezony',['Zápasy a tabulky → u soutěže Upravit.','Změňte soutěž, část sezony a odkaz na rozpis. Název soutěže musí být stejný jako ve FAČR.','Vložte nový rozpis z fotbal.cz, staré zápasy se nahradí.']],
 ['Změnit trenéra nebo časy tréninků',['Týmy a tréninky → u týmu Upravit.','Změna se ukáže na stránce týmu, v náboru i mezi trenéry.','Kdy kdo opravdu trénuje, řeší dál KIS. Tady je jen běžný rozvrh.']],
+['Vyřídit přihlášku nebo zprávu',['Přijaté zprávy → rodiči zavolejte nebo napište.','Klikněte na Vyřízeno. Zpráva se po šesti měsících sama smaže.','Když u zprávy svítí, že e-mail neodešel, klikněte na Poslat znovu.']],
+['Změnit, komu chodí zprávy z webu',['Umí to jen správce: Pošta a příjemci.','Přepište e-mail u správného řádku a uložte.','Jméno, které vidí rodič, změňte v Týmech a tréninzích.']],
 ['Něco se pokazilo',['Historie změn → najděte změnu a klikněte na Vrátit před tuto změnu.']],
 ['Někdo zapomněl heslo',['Správce otevře Přístupy a klikne na Nový odkaz na heslo.','Odkaz pošle jen tomu člověku.','Proto mějte vždy aspoň dva správce.']],
 ['Někdo v klubu skončil',['Přístupy → Vypnout. Platí to hned.','Potom upravte jeho jméno v Týmech a tréninzích nebo v Kontaktech a vedení.']],
-['Na co je potřeba programátor',['Nová stránka nebo změna vzhledu webu.','Nové kresby. Fotku ale nahrajete sami.','Kam chodí e-maily z formulářů.','Texty stránek KIS, Příspěvky a Ochrana osobních údajů. Částku příspěvku změníte sami.']]];
+['Na co je potřeba programátor',['Nová stránka nebo změna vzhledu webu.','Nové kresby. Fotku ale nahrajete sami.','Texty stránek KIS, Příspěvky a Ochrana osobních údajů. Částku příspěvku změníte sami.']]];
 const napoveda=o=>{const b=el('button',{class:'btn o'},'Stáhnout zálohu obsahu');b.addEventListener('click',zkus(async()=>{const r=await post('zaloha'),a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(r.zaloha,null,1)],{type:'application/json'})),download:`postrizin-web-${new Date().toLocaleDateString('sv')}.json`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},b));
 o.append(el('h1',{},'Nápověda'),el('div',{class:'nap'},NAP.map(([h,l])=>el('details',{},el('summary',{},h),el('ol',{},l.map(x=>el('li',{},x)))))),el('div',{class:'karta'},el('b',{},'Záloha'),el('p',{},'Texty a výsledky v jednom souboru, bez fotek a hesel. Hosting navíc zálohuje celý web každý den.'),b));return true};
+/* zpravy z formularu */
+const zpravy=o=>{let jen=true;const kresli=r=>{Z.nove=r.nove;const nav=document.querySelector('nav [aria-current]');if(nav)nav.textContent='Přijaté zprávy'+(r.nove?` (${r.nove})`:'');
+const akce=(t,f,c='')=>{const b=el('button',{class:'lnk '+c},t);b.addEventListener('click',zkus(async()=>{const x=await f();if(x)kresli(x)},b));return b},L=r.zpravy.filter(z=>!jen||!z.vyrizeno);
+o.replaceChildren(el('div',{class:'hd'},el('h1',{},'Přijaté zprávy'),el('button',{class:'btn o',onclick:()=>{jen=!jen;kresli(r)}},jen?'Ukázat i vyřízené':'Jen nevyřízené')),
+...(r.rezim=='ostry'?[]:[el('p',{class:'upoz'},r.rezim?'Zkušební provoz: všechny e-maily jdou jen na zkušební adresu.':'Formuláře na webu zatím nic neodesílají. Nastavte Poštu a příjemce.')]),
+L.length?el('ul',{class:'sez zpr'},L.map(z=>el('li',{class:z.vyrizeno?'skr':''},el('div',{},el('b',{},z.nazev),el('p',{class:'mut'},[z.cas,z.test&&'zkušební',z.vyrizeno&&'vyřízeno'].filter(Boolean).join(' · ')),el('p',{},z.jmeno),
+el('p',{},z.telefon&&el('a',{href:'tel:'+z.telefon.replace(/[^+\d]/g,'')},z.telefon),z.telefon&&z.email&&' · ',z.email&&el('a',{href:'mailto:'+z.email},z.email)),z.text&&el('p',{class:'txt'},z.text),
+z.stav=='odeslano'?el('p',{class:'mut'},'E-mail odešel na: '+z.komu.join(', ')):el('p',{class:'zl'},'E-mail neodešel. '+z.chyba)),
+el('div',{class:'ak'},akce(z.vyrizeno?'Vrátit':'Vyřízeno',()=>post('zpravavyrizeno',{id:z.id,ano:!z.vyrizeno})),z.stav!='odeslano'&&akce('Poslat znovu',()=>post('zpravaznovu',{id:z.id})),akce('Smazat',async()=>confirm('Smazat zprávu? Vrátit to nepůjde.')&&post('zpravasmaz',{id:z.id}),'zl'))))):el('p',{},jen?'Žádná nevyřízená zpráva.':'Zatím nic nepřišlo.'),
+el('p',{class:'mut'},'Vyřízené zprávy se po šesti měsících samy smažou.'))};
+o.append(el('h1',{},'Přijaté zprávy'));post('zpravy').then(kresli).catch(x=>rekni(x.message,true));return true};
+/* odkud se posila a komu; ulozene heslo server nikdy neposila zpatky */
+const posta=o=>{const kresli=p=>{const i=(v,a={})=>{const x=el('input',{autocomplete:'off',...a});x.value=v??'';return x},t=i(p.test,{type:'email'}),h=i(p.host),pt=el('select',{},['465','587'].map(x=>el('option',{value:x,selected:+x==p.port},x))),j=i(p.jmeno,{type:'email'}),hs=i('',{type:'password',autocomplete:'new-password',placeholder:p.maHeslo?'Uložené, nechte prázdné':''}),os=el('input',{type:'checkbox',checked:p.ostry}),b=el('button',{class:'btn'},'Uložit'),z=el('button',{type:'button',class:'btn o'},'Poslat zkušební e-mail');
+const c=p.cesty.map(x=>[x.id,x.nazev,i(x.email,{type:'email','aria-label':x.nazev,placeholder:p.klub}),el('input',{type:'checkbox',checked:x.kopie})]);
+z.addEventListener('click',zkus(async()=>{if(zmeneno)throw Error('Nejdřív změny uložte.');rekni('Posílám…');await post('postatest');rekni('Odesláno na '+p.test+'. Podívejte se i do spamu.')},z));
+o.replaceChildren(el('h1',{},'Pošta a příjemci'),el('form',{class:'karta',novalidate:true,oninput:()=>zmeneno=true,onsubmit:zkus(async()=>{if(os.checked&&!p.ostry&&!confirm('Zapnout ostrý provoz? Zprávy z webu začnou chodit trenérům a klubu.'))return;
+const r=await post('postauloz',{test:t.value,host:h.value,port:+pt.value,jmeno:j.value,heslo:hs.value,ostry:os.checked,komu:Object.fromEntries(c.map(([k,,e,q])=>[k,{email:e.value,kopie:q.checked}]))});zmeneno=false;kresli(r.posta);rekni('Uloženo.')},b)},
+el('p',{class:'upoz'},p.ostry?'Ostrý provoz: zprávy chodí skutečným příjemcům.':'Zkušební provoz: všechno chodí jen na zkušební adresu.'),
+el('h2',{},'Odkud se posílá'),radek('E-mail, ze kterého se posílá',j),radek('Heslo k e-mailu',hs,'U Gmailu heslo aplikace, ne běžné heslo k účtu.'),radek('Poštovní server',h,'Gmail: smtp.gmail.com, Seznam: smtp.seznam.cz.'),radek('Port',pt,'465 funguje u Gmailu i Seznamu.'),radek('Zkušební adresa',t),
+el('h2',{},'Komu zprávy patří'),el('p',{class:'mut'},'Prázdné pole znamená klubový e-mail '+p.klub+'.'),el('div',{class:'cesty'},c.map(([,n,e,q])=>el('div',{class:'cesta'},el('b',{},n),e,el('label',{},q,'kopie klubu')))),
+el('div',{class:'pole ano'},el('label',{},os,'Ostrý provoz: posílat skutečným příjemcům')),el('div',{class:'tl'},b,p.maHeslo&&z)))};
+o.append(el('h1',{},'Pošta a příjemci'));post('posta').then(r=>kresli(r.posta)).catch(x=>rekni(x.message,true));return true};
 const ucty=o=>{const odkaz=el('div'),ukaz=(u,j)=>{const i=el('input',{readonly:true,value:u,'aria-label':'Odkaz pro nastavení hesla'});odkaz.replaceChildren(el('div',{class:'karta'},el('b',{},'Odkaz pro '+j),el('p',{},'Pošlete ho jen tomuto člověku. Heslo si nastaví sám, odkaz platí tři dny a jen jednou.'),i,el('button',{class:'btn o',onclick:zkus(async()=>{i.select();await navigator.clipboard.writeText(u);rekni('Zkopírováno.')})},'Zkopírovat')));odkaz.scrollIntoView({block:'center'})};
 /* zaskrtavatka: co clovek smi */
 const smi=(role,u)=>{const x=Object.entries(role).map(([k,t])=>[k,t,el('input',{type:'checkbox',checked:u.role.includes(k)})]),s=el('input',{type:'checkbox',checked:u.spravce}),sr=()=>x.forEach(([,,i])=>{i.disabled=s.checked});s.addEventListener('change',sr);sr();

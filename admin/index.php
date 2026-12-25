@@ -21,9 +21,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $ja = ja();
         $verejne = ['prihlasit', 'prvni', 'pozvanka'];
         if (!$ja && !in_array($akce, $verejne, true)) { http_response_code(401); throw new Chyba('Přihlaste se prosím znovu.'); }
-        if (in_array($akce, ['ucty', 'pozvat', 'vypnout', 'role', 'facrklic'], true) && !$ja['spravce']) { http_response_code(403); throw new Chyba('Tohle může jen správce.'); }
+        if (in_array($akce, ['ucty', 'pozvat', 'vypnout', 'role', 'facrklic', 'posta', 'postauloz', 'postatest'], true) && !$ja['spravce']) { http_response_code(403); throw new Chyba('Tohle může jen správce.'); }
         /* vse, co neni vyjmenovane, patri k uprave webu */
-        if (!in_array($akce, [...$verejne, 'odhlasit', 'heslo', 'ucty', 'pozvat', 'vypnout', 'role'], true) && !$ja['web']) { http_response_code(403); throw new Chyba('K úpravám webu nemáte přístup.'); }
+        $zpr = in_array($akce, ['zpravy', 'zpravavyrizeno', 'zpravasmaz', 'zpravaznovu'], true);
+        if ($zpr && !$ja['zpravy']) { http_response_code(403); throw new Chyba('Ke zprávám nemáte přístup.'); }
+        if (!$zpr && !in_array($akce, [...$verejne, 'odhlasit', 'heslo', 'ucty', 'pozvat', 'vypnout', 'role', 'posta', 'postauloz', 'postatest'], true) && !$ja['web']) { http_response_code(403); throw new Chyba('K úpravám webu nemáte přístup.'); }
         $out = [];
         switch ($akce) {
             case 'prihlasit':
@@ -71,6 +73,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             case 'smazatfoto':
                 if (!preg_match('/^foto\.php\?f=([a-f0-9]{24}\.(?:jpg|png))$/D', $s('foto'), $m)) throw new Chyba('Neplatná fotka.');
                 zamek(function () use ($m) { if (fotka_pouzita($m[1])) throw new Chyba('Tato fotka je teď na webu. Nejdřív u zprávy vyberte jiný obrázek.'); @unlink(data_slozka() . '/foto/' . $m[1]); }); break;
+            case 'zpravy': $out += zpravy_ven(); break;
+            case 'zpravavyrizeno': $f = zprava_soubor($s('id')); zamek(function () use ($f, $d) { $z = cti($f, []); if (!$z) throw new Chyba('Zpráva už neexistuje.'); zapis($f, ['vyrizeno' => ($d['ano'] ?? false) === true ? time() : 0] + $z); }); $out += zpravy_ven(); break;
+            case 'zpravasmaz': $f = zprava_soubor($s('id')); zamek(fn() => @unlink(data_slozka() . '/' . $f)); $out += zpravy_ven(); break;
+            case 'zpravaznovu': session_write_close(); zprava_odesli($s('id'), false); $out += zpravy_ven(); break;
+            case 'posta': $out['posta'] = posta_nastaveni(); break;
+            case 'postauloz': posta_uloz($d); $out['posta'] = posta_nastaveni(); break;
+            case 'postatest':
+                $c = posta(); if (!posta_je($c)) throw new Chyba('Nejdřív uložte nastavení pošty.'); brzda('postatest', 5, true); session_write_close();
+                smtp_posli($c, [['komu' => [$c['test']], 'predmet' => '[TEST] Pošta z webu SK Postřižín funguje', 'text' => "Tento e-mail poslala správa webu na zkoušku.\n\nFormuláře na webu můžou odesílat zprávy.", 'html' => mail_obal('Pošta funguje', '<p style="margin:0">Tento e-mail poslala správa webu na zkoušku. Formuláře na webu můžou odesílat zprávy.</p>', true, [])]]); break;
             case 'facr': $out['facr'] = facr_stav(); break;
             case 'facrklic': facr_uloz_klic($s('klic')); session_write_close(); facr_stahni(true); $out['facr'] = facr_stav(); break;
             case 'facrobnov': session_write_close(); facr_stahni(true); $out['facr'] = facr_stav(); break;
@@ -123,6 +134,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 try { $prvni = !ucty(); if ($prvni) prvni_kod(); $ja = ja(); } catch (Throwable $e) { http_response_code(500); exit('Administrace teď není dostupná.'); }
-$j = htmlspecialchars(json_encode(['csrf' => $_SESSION['csrf'], 'prvni' => $prvni, 'ja' => $ja], JSON_UNESCAPED_UNICODE), ENT_QUOTES);
+$j = htmlspecialchars(json_encode(['csrf' => $_SESSION['csrf'], 'prvni' => $prvni, 'ja' => $ja, 'nove' => $ja && $ja['zpravy'] ? zpravy_nove() : 0], JSON_UNESCAPED_UNICODE), ENT_QUOTES);
 $v = filemtime(__DIR__ . '/admin.js') . filemtime(__DIR__ . '/admin.css');
 ?><!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Správa webu | SK Postřižín</title><link rel="stylesheet" href="admin.css?v=<?= $v ?>"></head><body data-j="<?= $j ?>"><noscript>Pro správu webu zapněte JavaScript.</noscript><div id="app"></div><div id="hlaska" role="status" aria-live="polite"></div><script src="admin.js?v=<?= $v ?>"></script></body></html>

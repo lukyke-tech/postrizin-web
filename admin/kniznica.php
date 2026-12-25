@@ -11,7 +11,7 @@ function data_slozka(): string {
     static $d = null;
     if ($d) return $d;
     $d = getenv('WEB_DATA') ?: dirname(__DIR__, 2) . '/web-data';
-    foreach (['', '/historie', '/foto', '/sessions'] as $x)
+    foreach (['', '/historie', '/foto', '/sessions', '/zpravy'] as $x)
         if (!is_dir($d . $x) && !@mkdir($d . $x, 0700, true) && !is_dir($d . $x)) throw new Chyba('Server nedovolil vytvořit složku pro data.');
     return $d;
 }
@@ -162,7 +162,7 @@ function sezeni(): void {
     $_SESSION['cas'] = time(); $_SESSION['csrf'] ??= bin2hex(random_bytes(24));
 }
 /* Co smi kdo delat. Spravce smi vse. Dalsi cast (treba hospudka) = novy radek tady a jeji akce v index.php. */
-const ROLE = ['web' => 'Web: aktuality, výsledky, texty a ostatní části'];
+const ROLE = ['web' => 'Web: aktuality, výsledky, texty a ostatní části', 'zpravy' => 'Zprávy: přihlášky a zprávy z formulářů, i s kontakty na rodiče'];
 function role_uctu(array $u): array { return array_values(array_intersect(array_keys(ROLE), $u['role'] ?? ['web'])); } /* starsi ucty roli nemaji, upravovaly web */
 function smi(array $u, string $r): bool { return !empty($u['spravce']) || in_array($r, role_uctu($u), true); }
 function kontrola_roli($x, bool $spravce): array {
@@ -173,9 +173,10 @@ function kontrola_roli($x, bool $spravce): array {
 function ja(): ?array {
     $l = $_SESSION['kdo'] ?? null; $u = $l === null ? null : (ucty()[$l] ?? null);
     if (!$u || empty($u['hash']) || !empty($u['vypnuty']) || ($u['rada'] ?? 0) !== ($_SESSION['rada'] ?? -1)) return null;
-    return ['login' => (string)$l, 'jmeno' => $u['jmeno'], 'spravce' => !empty($u['spravce']), 'web' => smi($u, 'web')];
+    return ['login' => (string)$l, 'jmeno' => $u['jmeno'], 'spravce' => !empty($u['spravce']), 'web' => smi($u, 'web'), 'zpravy' => smi($u, 'zpravy')];
 }
 function prihlas(string $l, array $u): void { session_regenerate_id(true); $_SESSION['kdo'] = $l; $_SESSION['rada'] = $u['rada'] ?? 0; $_SESSION['csrf'] = bin2hex(random_bytes(24)); }
 /* fotky, ktere jsou ted nekde na webu, se nesmi smazat */
 function fotka_pouzita(string $f): bool { return str_contains((string)json_encode(obsah()['sekce'], JSON_UNESCAPED_SLASHES), "foto.php?f=$f"); }
 require __DIR__ . '/facr.php';
+require __DIR__ . '/posta.php';
