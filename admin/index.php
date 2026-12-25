@@ -23,11 +23,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         /* odkaz do e-mailu se nesmi skladat z cizi adresy */
         $odkaz = function (string $t) use ($doma, $host): string { if (!$doma && !preg_match('/^((www|dev)\.)?skpostrizin\.cz$/Di', $host)) throw new Chyba('Otevřete správu webu na adrese klubu.'); return ($doma ? 'http' : 'https') . "://$host/admin/#pozvanka=$t"; };
         if (!$ja && !in_array($akce, $verejne, true)) { http_response_code(401); throw new Chyba('Přihlaste se prosím znovu.'); }
-        if (in_array($akce, ['ucty', 'pozvat', 'vypnout', 'role', 'facrklic', 'posta', 'postauloz', 'postatest'], true) && !$ja['spravce']) { http_response_code(403); throw new Chyba('Tohle může jen správce.'); }
+        if (in_array($akce, ['ucty', 'pozvat', 'smazatucet', 'role', 'facrklic', 'posta', 'postauloz', 'postatest'], true) && !$ja['spravce']) { http_response_code(403); throw new Chyba('Tohle může jen správce.'); }
         /* vse, co neni vyjmenovane, patri k uprave webu */
         $zpr = in_array($akce, ['zpravy', 'zpravasmaz', 'zpravaznovu'], true);
         if ($zpr && !$ja['zpravy']) { http_response_code(403); throw new Chyba('Ke zprávám nemáte přístup.'); }
-        if (!$zpr && !in_array($akce, [...$verejne, 'odhlasit', 'heslo', 'mujemail', 'ucty', 'pozvat', 'vypnout', 'role', 'posta', 'postauloz', 'postatest'], true) && !$ja['web']) { http_response_code(403); throw new Chyba('K úpravám webu nemáte přístup.'); }
+        if (!$zpr && !in_array($akce, [...$verejne, 'odhlasit', 'heslo', 'mujemail', 'ucty', 'pozvat', 'smazatucet', 'role', 'posta', 'postauloz', 'postatest'], true) && !$ja['web']) { http_response_code(403); throw new Chyba('K úpravám webu nemáte přístup.'); }
         $out = [];
         switch ($akce) {
             case 'prihlasit':
@@ -113,7 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $l = kontrola_loginu($s('login')); $t = bin2hex(random_bytes(24)); $novy = ($d['novy'] ?? false) === true; $jm = $novy ? kontrola_mena($s('jmeno')) : ''; $spr = ($d['spravce'] ?? false) === true; $role = $novy ? kontrola_roli($d['role'] ?? null, $spr) : [];
                 $url = $odkaz($t); $u = zamek(function () use ($l, $t, $novy, $jm, $spr, $role, $s) {
                     $a = ucty(); if ($novy && isset($a[$l])) throw new Chyba('Toto přihlašovací jméno už někdo má.'); if (!$novy && !isset($a[$l])) throw new Chyba('Účet neexistuje.');
-                    if ($novy) $a[$l] = ['jmeno' => $jm, 'hash' => '', 'spravce' => $spr, 'role' => $role, 'rada' => 0, 'email' => kontrola_mailu_uctu($s('email'), $l, $a)];
+                    if ($novy) $a[$l] = ['jmeno' => $jm, 'hash' => '', 'spravce' => $spr, 'role' => $role, 'rada' => time(), /* stare prihlaseni smazaneho uctu stejneho jmena nesmi ozit */ 'email' => kontrola_mailu_uctu($s('email'), $l, $a)];
                     unset($a[$l]['vypnuty']); $a[$l]['pozvanka'] = hash('sha256', $t); $a[$l]['pozvankaDo'] = time() + 3 * 86400; zapis('ucty.json', $a); return $a[$l];
                 });
                 $out += ['odkaz' => $url, 'poslano' => '', 'chybaMailu' => '']; session_write_close();
@@ -122,9 +122,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $l = $s('login'); if ($l === $ja['login']) throw new Chyba('Vlastní přístup si změnit nemůžete. Požádejte druhého správce.');
                 $spr = ($d['spravce'] ?? false) === true; $role = kontrola_roli($d['role'] ?? null, $spr);
                 zamek(function () use ($l, $spr, $role, $s) { $a = ucty(); if (!isset($a[$l])) throw new Chyba('Účet neexistuje.'); $e = kontrola_mailu_uctu($s('email'), $l, $a); if ($e !== ($a[$l]['email'] ?? '')) unset($a[$l]['obnova'], $a[$l]['obnovaDo']); $a[$l]['email'] = $e; $a[$l]['spravce'] = $spr; $a[$l]['role'] = $role; zapis('ucty.json', $a); }); break;
-            case 'vypnout':
-                $l = $s('login'); if ($l === $ja['login']) throw new Chyba('Vlastní účet si vypnout nemůžete.');
-                zamek(function () use ($l) { $a = ucty(); if (!isset($a[$l])) throw new Chyba('Účet neexistuje.'); $a[$l]['vypnuty'] = true; $a[$l]['rada'] = ($a[$l]['rada'] ?? 0) + 1; unset($a[$l]['pozvanka'], $a[$l]['pozvankaDo'], $a[$l]['obnova'], $a[$l]['obnovaDo']); zapis('ucty.json', $a); }); break;
+            case 'smazatucet': /* v historii zmen zustane jmeno, ucet zmizi uplne */
+                $l = $s('login'); if ($l === $ja['login']) throw new Chyba('Vlastní účet si smazat nemůžete.');
+                zamek(function () use ($l) { $a = ucty(); if (!isset($a[$l])) throw new Chyba('Účet neexistuje.'); unset($a[$l]); zapis('ucty.json', $a); }); break;
             case 'foto':
                 $f = $_FILES['foto'] ?? null;
                 if (!$f || !is_string($f['tmp_name']) || $f['error'] !== UPLOAD_ERR_OK || $f['size'] > 8e6 || !is_uploaded_file($f['tmp_name'])) throw new Chyba('Fotku se nepovedlo nahrát. Zkuste menší.');
