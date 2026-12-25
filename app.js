@@ -10,35 +10,42 @@ B.forEach(b=>b.onclick=e=>{e.stopPropagation();const o=b.getAttribute('aria-expa
 document.onclick=shut;document.onkeydown=e=>{if(e.key=='Escape')shut()};
 $('mb').onclick=()=>$('mb').setAttribute('aria-expanded',$('nav').classList.toggle('on'));
 $('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classList.remove('on');$('mb').setAttribute('aria-expanded',false)}});
-const T=[['Mini přípravka','2020 a mladší','Martin Ivan','St 17:00, Čt 17:30, Ne 15:30'],['Mladší přípravka B','2018 a 2019','Zdeněk Potůček','Út 17:00, Čt 17:00, Ne 16:30'],['Mladší přípravka A','2018 a 2019','Adam Kroupa','Út 18:00, Čt 18:30, Ne 17:00'],['Starší přípravka','2016 a 2017','Adam Kroupa','Út 18:00, Čt 18:30, Ne 17:00']];
-if($('tm'))$('tm').innerHTML=[...T.map((t,i)=>[TF[i],t[1],t[0]]),['muzi.html','9. liga','Muži']].map(x=>`<a class="card team" href="${x[0]}"><b class="rok">${x[1]}</b><h3>${x[2]}</h3></a>`).join('');
-/* aktuality se skryji, kdyz je nejnovejsi starsi nez 90 dni */
-if($('aktuality')&&Date.now()-new Date($('aktuality').dataset.nej)>90*864e5)$('aktuality').hidden=true;
+/* obsah z administrace (obsah.js, na hostingu obsah.php); vsechen text se pred vlozenim osetri */
+const O=window.OBSAH,X=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),OK=u=>/^(https?:|tel:|mailto:)/i.test(u)||/^[\w-]+\.html([?#]|$)/.test(u)?u:'#',IM=u=>/^https:\/\//i.test(u)||/^[\w.-]+\.(svg|png|jpe?g|webp)$/i.test(u)||/^foto\.php\?f=[\w.-]+$/.test(u)?X(u):'logo.svg';
+const DT=x=>x.datumText||x.datum.split('-').reverse().map(Number).join('. '),RAD=l=>l.filter(x=>!x.skryte).sort((p,q)=>q.datum.localeCompare(p.datum)),VEN=u=>/^https?:/i.test(u)?' target="_blank" rel="noopener"':'';
+const TY=O.tymy.filter(t=>t.id!='muzi'),MU=O.tymy.find(t=>t.id=='muzi'),T=TY.map(t=>[X(t.nazev),X(t.rocniky),X(t.trener)]);
+const DZ=['','Po','Út','St','Čt','Pá','So','Ne'],DD=['','Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota','Neděle'],MAPA='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('ZŠ Vítězslava Hálka, Školní 200, Odolena Voda');
+/* stejny cas i misto ve vice dnech se spoji do jednoho radku */
+const ROZ=l=>{const g=[];[...l].sort((p,q)=>p.den-q.den||p.od.localeCompare(q.od)).forEach(r=>{const o=g.find(y=>y.od==r.od&&y.do==r.do&&y.misto==r.misto);o?o.d.push(r.den):g.push({...r,d:[r.den]})});
+return`<ul class="res tr">${g.map(r=>`<li><b>${r.d.length>1?r.d.map(d=>DZ[d]).join(', '):DD[r.d[0]]}</b><span><b>${X(r.od)}–${X(r.do)}</b> ${/Odolena/.test(r.misto)?`<a href="${MAPA}">${X(r.misto)}</a>`:X(r.misto)}</span></li>`).join('')}</ul>`},ROZV=t=>[['V zimě',t.zima],['Na jaře a na podzim',t.leto]].filter(x=>x[1].length).map(x=>`<h3 class="sub">${x[0]}</h3>${ROZ(x[1])}`).join('');
+document.querySelectorAll('[data-o]').forEach(e=>{const[s,k]=e.dataset.o.split('.'),v=s=='muzi'?MU[k]:O[s]?.[k];if(v!=null)e.textContent=v});
+if($('mt')&&MU.zima.length+MU.leto.length)$('mt').innerHTML=ROZV(MU);
+/* aktuality, clanky, partneri, kemp */
+const AK=RAD(O.aktuality),CL=RAD(O.clanky);
+if($('akt'))$('akt').innerHTML=AK.map(x=>`<li id="a-${X(x.id)}"><img src="${IM(x.obrazek)}" alt="" loading="lazy"><p class="mut"><b>${X(DT(x))}</b><br>${X(x.stitek)}</p><div><h3>${X(x.nadpis)}</h3><p>${X(x.text)}</p>${x.odkaz?`<a class="lnk" href="${X(OK(x.odkaz))}"${VEN(x.odkaz)}>${X(x.odkazText||'Více')}${AR}</a>`:''}</div></li>`).join('');
+if($('cla'))$('cla').innerHTML=CL.map(x=>`<a class="card nw" target="_blank" rel="noopener" href="${X(OK(x.odkaz))}"><img src="${IM(x.obrazek)}" alt="" loading="lazy"><p class="mut"><b>${X(x.zdroj)}</b>, ${X(DT(x))}</p><h3>${X(x.nadpis)}</h3><p>${X(x.text)}</p><span class="lnk">${/pdf/i.test(x.odkaz)?'Otevřít PDF':'Číst článek'}${AR}</span></a>`).join('');
+if($('novs')){const n=RAD([...AK.map(x=>({...x,h:'a-'+x.id})),...CL.map(x=>({...x,h:'noviny'}))].filter(x=>x.uvod)).slice(0,3);
+/* kdyz je nejnovejsi zprava starsi nez 90 dni, cast se skryje */
+if(!n.length||Date.now()-new Date(n[0].datum)>90*864e5)$('aktuality').hidden=true;
+$('novs').innerHTML=n.map(x=>`<a class="nov" href="napsali.html#${X(x.h)}"><img src="${IM(x.obrazek)}" alt="" loading="lazy"><p class="mut">${X(DT(x))}</p><h3>${X(x.nadpis)}</h3></a>`).join('')}
+document.querySelectorAll('.prt').forEach(e=>e.innerHTML=O.partneri.filter(x=>!x.skryte).map(x=>{let u=OK(x.odkaz);if(/^https?:/i.test(u)&&!/utm_/.test(u)){try{const y=new URL(u);[['source','skpostrizin.cz'],['medium','referral'],['campaign','partneri']].forEach(([k,v])=>y.searchParams.set('utm_'+k,v));u=y.href}catch{}}
+return`<${x.odkaz?`a href="${X(u)}"${VEN(u)}`:'div'} class="card"><img class="${X(x.styl)}" src="${IM(x.logo)}" alt=""><b>${X(x.nazev)}</b></${x.odkaz?'a':'div'}>`}).join(''));
+if($('kempinfo')){const k=O.kemp,p=[['Termín',k.termin],['Cena',k.cena],['Věk',k.vek],['Každý den',k.cas],['S sebou',k.sebou]],c=p.filter(x=>!x[1]);$('kempinfo').innerHTML=`<h2>Kemp ${X(k.rok)}</h2><p>${X(k.text)}</p>${c.length<5?`<ul class="kv">${p.filter(x=>x[1]).map(x=>`<li><span class="mut">${x[0]}</span><span>${X(x[1])}</span></li>`).join('')}</ul>`:''}${c.length?`<div class="todo"><i class="ti ti-pencil" aria-hidden="true"></i><span>Doplnit: ${c.map(x=>x[0].toLowerCase()).join(', ')}</span></div>`:''}`;
+if(k.prihlasky)document.querySelectorAll('a[href*="tema=kemp"]').forEach(e=>e.firstChild.textContent='Přihlásit na kemp')}
+if($('tm'))$('tm').innerHTML=[...T.map((t,i)=>[TF[i],t[1],t[0]]),['muzi.html',X(MU.rocniky),X(MU.nazev)]].map(x=>`<a class="card team" href="${x[0]}"><b class="rok">${x[1]}</b><h3>${x[2]}</h3></a>`).join('');
 /* v naboru je mladsi pripravka jen jednou, skupinu urci trener; casy jsou na strankach tymu */
 if($('who'))$('who').innerHTML=T.map((t,i)=>i==2?'':`<li>${i==1?'<b>Mladší přípravka</b>':`<a href="${TF[i]}">${t[0]}</a>`}, ročníky ${t[1]}<br><span class="mut">Ozve se vám trenér ${t[2]}.</span></li>`).join('');
 if($('tym'))$('tym').innerHTML='<option>Nevím, poraďte mi</option>'+T.filter((t,i)=>i!=2).map(t=>`<option>${t[0].replace(' B','')} (${t[1]})</option>`).join('')+'<option>Jiný ročník, poraďte mi</option><option>Muži</option>',$('tym').selectedIndex={mini:1,'mladsi-b':2,'mladsi-a':2,starsi:3,muzi:5}[new URLSearchParams(location.search).get('tym')]||0,($('tym').onchange=()=>{document.querySelector('label[for=jm]').textContent=$('tym').value=='Muži'?'Jméno':'Jméno rodiče'})();
-const m='multifunkční hřiště',h='hala ZŠ Odolena Voda',R={2:[['17:00–18:00',1,m],['18:00–19:00',2,m],['18:00–19:00',3,m]],3:[['17:00–18:00',0,m]],4:[['17:00–18:00',1,m],['17:30–18:30',0,h],['18:30–19:30',2,h],['18:30–19:30',3,h]],0:[['15:30–16:30',0,h],['16:30–17:30',1,h],['17:00–18:00',2,m],['17:00–18:00',3,m]]};
-if($('cal')){
-const N=['Leden','Únor'],G=['ledna','února'],W=['Neděle','Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota'];let mo=0,day=5;
-const ev=d=>{const x=new Date(2027,mo,d);if(mo==0&&d<5)return[];const f=$('ct').value;return(R[x.getDay()]||[]).filter(e=>f==''||e[1]==f)};
-$('ct').innerHTML='<option value="">Všechny týmy</option>'+T.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join('');
-const draw=()=>{const n=new Date(2027,mo+1,0).getDate(),s=(new Date(2027,mo,1).getDay()+6)%7;if(!ev(day).length)for(day=1;day<n&&!ev(day).length;)day++;
-$('mn').textContent=N[mo]+' 2027';$('pv').disabled=mo==0;$('nx').disabled=mo==1;
-$('cal').innerHTML=['Po','Út','St','Čt','Pá','So','Ne'].map(x=>`<span>${x}</span>`).join('')+'<i></i>'.repeat(s)+Array.from({length:n},(_,i)=>i+1).map(d=>ev(d).length?`<button data-d="${d}" aria-pressed="${d==day}">${d}</button>`:`<i>${d}</i>`).join('');
-$('cd').innerHTML=`<h3>${W[new Date(2027,mo,day).getDay()]} ${day}. ${G[mo]}</h3><ul>${ev(day).map(e=>`<li><b>${e[0]}</b><span>${T[e[1]][0]}</span><span class="mut">${e[2]}</span></li>`).join('')}</ul>`};
-$('cal').onclick=e=>{const b=e.target.closest('button');if(b){day=+b.dataset.d;draw();$('cal').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
-$('ct').onchange=draw;$('pv').onclick=()=>{mo=0;day=5;draw()};$('nx').onclick=()=>{mo=1;day=2;draw()};draw()}
 const vys=g=>{const S={};g.matches.forEach(([,,a,b,x,y])=>[[a,x,y],[b,y,x]].forEach(([n,p,q])=>{const o=S[n]??={n,z:0,v:0,r:0,p:0,f:0,a:0,b:0};if(p===null)return;o.z++;o.f+=p;o.a+=q;p>q?(o.v++,o.b+=3):p==q?(o.r++,o.b++):o.p++}));
 const tb=g.tab?g.tab.map(([n,z,v,r,p,f,a,b])=>({n,z,v,r,p,f,a,b})):Object.values(S).sort((a,b)=>b.b-a.b||b.f-b.a-a.f+a.a||b.f-a.f),L={V:'výhra',R:'remíza',P:'prohra'},ms=g.matches.filter(x=>x[4]!==null&&(x[2]==g.team||x[3]==g.team)).sort((a,b)=>(b[0]+b[1]).localeCompare(a[0]+a[1]));
 return`<div class="two" id="vysledky"><section class="card"><h2>Výsledky</h2><ul class="zp" id="zp" style="margin-top:8px">${ms.map((x,k)=>{const d=x[0].split('-'),q=(x[4]-x[5])*(x[2]==g.team?1:-1),w=q>0?'V':q?'P':'R',c=n=>n==g.team?`<b>${n}</b>`:n;return`<li${k>4?' hidden':''}><span class="mut">${+d[2]}. ${+d[1]}.</span><span>${c(x[2])} – ${c(x[3])}</span><strong>${x[4]} : ${x[5]}</strong><span class="pl ${w}">${L[w]}</span></li>`}).join('')}</ul>${ms.length>5?`<button class="btn l" id="vic">Zobrazit všech ${ms.length} zápasů</button>`:''}</section>
 <section class="card"><div class="hd" style="margin-bottom:8px"><h2>Tabulka</h2><a class="lnk" href="${g.url}">fotbal.cz${AR}</a></div><table class="tb"><thead><tr><th>#</th><th class="n">Tým</th><th>Z</th><th class="x">V</th><th class="x">R</th><th class="x">P</th><th>Skóre</th><th>Body</th></tr></thead><tbody>${tb.map((o,k)=>`<tr${o.n==g.team?' class="us"':''}><td>${k+1}.</td><td class="n">${o.n}</td><td>${o.z}</td><td class="x">${o.v}</td><td class="x">${o.r}</td><td class="x">${o.p}</td><td>${o.f}:${o.a}</td><td><b>${o.b}</b></td></tr>`).join('')}</tbody></table><p class="mut" style="margin-top:12px">Podzim 2026, stav k ${g.stav||STAV}. ${g.tab?'Zdroj FAČR.':'Pořadí je dopočítané z výsledků na fotbal.cz.'}</p></section></div>`};
-if($('tp')){const i=+$('tp').dataset.t,t=T[i],D={2:'Úterý',3:'Středa',4:'Čtvrtek',0:'Neděle'},row=(d,c,p)=>`<li><b>${d}</b><span><b>${c}</b> ${p}</span></li>`;
-const z=[2,3,4,0].flatMap(d=>R[d].filter(e=>e[1]==i).map(e=>row(D[d],e[0],e[2]==h?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Z%C5%A0+V%C3%ADt%C4%9Bzslava+H%C3%A1lka%2C+%C5%A0koln%C3%AD+200%2C+Odolena+Voda">${e[2]}</a>`:e[2]))).join(''),g=ZAPASY.find(x=>x.label==t[0]);let so='';
+if($('tp')){const i=+$('tp').dataset.t,t=T[i],g=ZAPASY.find(x=>x.id==TY[i].id);let so='';
 if(g)so=vys(g);
-const tu=TURNAJE[['mini','mladsi','mladsi'][i]]||[],op=i==2?[['Podzim 2026','Okresní přebor','1.','Áčko přezimuje v čele tabulky.']]:[],us=[...op,...tu];
-if(us.length)so=`<section class="card" id="uspechy" style="margin-top:20px"><h2>Turnaje a úspěchy</h2>${i==1||i==2?'<p class="mut">Společný přehled áčka i béčka.</p>':''}<ul class="usp">${us.map(x=>`<li><b class="um${x[2]?' m'+parseInt(x[2]):''}">${x[2]?`<span class="sr">Umístění </span>${x[2]}`:'<i class="ti ti-ball-football" aria-hidden="true"></i>'}</b><div><p class="mut">${x[0]}</p><h3>${x[1]}</h3><p>${x[3]}</p></div></li>`).join('')}</ul></section>`+so;
+const us=RAD(O.turnaje).filter(x=>x.tym==TY[i].id||x.tym=='mladsi'&&(i==1||i==2));
+if(us.length)so=`<section class="card" id="uspechy" style="margin-top:20px"><h2>Turnaje a úspěchy</h2>${i==1||i==2?'<p class="mut">Společný přehled áčka i béčka.</p>':''}<ul class="usp">${us.map(x=>{const n=parseInt(x.umisteni);return`<li><b class="um${n?' m'+n:''}">${n?`<span class="sr">Umístění </span>${n}.`:'<i class="ti ti-ball-football" aria-hidden="true"></i>'}</b><div><p class="mut">${X(DT(x))}</p><h3>${X(x.nazev)}</h3><p>${X(x.poznamka)}</p></div></li>`}).join('')}</ul></section>`+so;
 $('tp').innerHTML=`<div class="ph ff" style="--f:url(${['rozcvicka','brana','hra','strelba'][i]}.jpg)"><div class="w"><h1>${t[0]}</h1><p>Ročníky ${t[1]}. Trenér ${t[2]}.</p><div class="bt"><a class="btn y" href="${NB}?tym=${TF[i].slice(4,-5)}#prihlaska">Přihlásit dítě${AR}</a><a class="btn o" href="#zprava">Napsat trenérovi${AR}</a></div></div></div>
-<div class="w"><div class="sw">${T.map((x,k)=>`<a href="${TF[k]}"${k==i?' aria-current="page"':''}>${x[0]}</a>`).join('')}<a href="muzi.html">Muži</a></div><div class="two"><section class="card"><h2>Kdy trénujeme</h2><h3 class="sub">V zimě</h3><ul class="res tr">${z}</ul><h3 class="sub">Na jaře a na podzim</h3><ul class="res tr">${row('Po, Út, Čt','17:00–18:30','travnaté hřiště Postřižín')}</ul><p class="mut" style="margin-top:12px">Jdete poprvé? <a href="${NB}#sebou">Co si vzít na trénink</a></p></section>
+<div class="w"><div class="sw">${T.map((x,k)=>`<a href="${TF[k]}"${k==i?' aria-current="page"':''}>${x[0]}</a>`).join('')}<a href="muzi.html">Muži</a></div><div class="two"><section class="card"><h2>Kdy trénujeme</h2>${ROZV(TY[i])}<p class="mut" style="margin-top:12px">Jdete poprvé? <a href="${NB}#sebou">Co si vzít na trénink</a></p></section>
 <section class="card" id="zprava"><h2>Napsat trenérovi</h2><p class="mut">Zprávu dostane ${(i==1||i==2?T[3-i]:t)[2]} a ozve se vám.</p><form id="fm" novalidate><label for="jm">Vaše jméno</label><input id="jm" autocomplete="name"><label for="tl">Telefon</label><input id="tl" type="tel" autocomplete="tel"><label for="em">E-mail</label><input id="em" type="email" autocomplete="email"><label for="zp2">Zpráva</label><textarea id="zp2" rows="4"></textarea><button class="btn">Odeslat zprávu${AR}</button><p id="msg" aria-live="polite"></p></form></section></div>${so}</div>`;}
 if($('mz'))document.querySelector('main>.w').insertAdjacentHTML('afterbegin',`<div class="sw">${T.map((x,k)=>`<a href="${TF[k]}">${x[0]}</a>`).join('')}<a href="muzi.html" aria-current="page">Muži</a></div>`);
 if($('mz'))$('mz').innerHTML=vys(ZAPASY.find(x=>x.id=='muzi'));
@@ -48,7 +55,7 @@ $('tv').innerHTML=`<div class="sw">${ZAPASY.map(x=>`<a href="#${x.id}"${x==g?' a
 addEventListener('hashchange',()=>{show();$('tv').querySelector('[aria-current]').focus({preventScroll:true})});show()}
 vic();
 if($('fm'))$('fm').insertAdjacentHTML('beforeend',`<p class="mut" style="margin-top:12px">Údaje použijeme jen k ${$('zp2')?'odpovědi':'domluvě tréninku'}. <a href="soukromi.html" target="_blank">Ochrana osobních údajů</a></p>`);
-if($('zp2')&&new URLSearchParams(location.search).get('tema')=='kemp')$('zp2').value='Mám zájem o kemp 2027. Dejte mi prosím vědět, až spustíte přihlášky.';
+if($('zp2')&&new URLSearchParams(location.search).get('tema')=='kemp')$('zp2').value=O.kemp.prihlasky?`Chci přihlásit dítě na kemp ${O.kemp.rok}.`:`Mám zájem o kemp ${O.kemp.rok}. Dejte mi prosím vědět, až spustíte přihlášky.`;
 if($('fm'))$('fm').onsubmit=e=>{e.preventDefault();const g=$('msg'),bad=t=>{g.className='e';g.textContent=t};
 if(!$('jm').value.trim())return bad('Vyplňte prosím své jméno.'),$('jm').focus();
 if(!$('tl').value.trim()&&!$('em').value.trim())return bad('Vyplňte prosím telefon nebo e-mail.'),$('tl').focus();
@@ -57,5 +64,7 @@ if($('zp2')&&!$('zp2').value.trim())return bad('Napište prosím zprávu.'),$('z
 g.className='';g.textContent=`Toto je zatím návrh webu, ${$('zp2')?'zpráva':'přihláška'} se nikam neodeslala.`};
 }
 
+/* kotva na cast, ktera vznikla az tady */
+if(location.hash.length>1&&!['/tabulky.html'].some(p=>location.pathname.endsWith(p)))addEventListener('load',()=>document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
 /* odkazy mimo webu do noveho okna */
 const von=()=>document.querySelectorAll('a[href^="http"]:not([target])').forEach(a=>{a.target='_blank';a.rel='noopener'});von();addEventListener('hashchange',von);

@@ -114,3 +114,4 @@ main:has(>.ph:only-child)+footer{margin-top:0;border-top:1px solid #ffffff2e}
 nav.on .nl{order:-1}
 
 .todo i,.note i{flex:none}
+.prt .siroke{height:auto;width:min(168px,82%)}
