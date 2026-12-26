@@ -169,6 +169,7 @@ window.OBSAH=
    "zapasy": "Áčko\nAFK Hořín A 8:4\nFA Bohemians Velvary 4:1\nAFK Hořín B 6:3\nFK Pšovka Mělník A 3:3\nSK Libiš 4:2\nFK Viagem Ústí nad Labem 2:6\nArsenal Česká Lípa 3:7\nSK Postřižín B 5:3\nFK Pšovka Mělník B 6:2\nFK Kralupy 1901 4:4\nBéčko\nFA Bohemians Velvary 0:7\nFK Pšovka Mělník A 1:13\nFK Pšovka Mělník B 1:5\nAFK Hořín A 2:11\nArsenal Česká Lípa 2:7\nFK Kralupy 1901 3:6\nSK Postřižín A 3:5\nFK Viagem Ústí nad Labem 2:10\nAFK Hořín B 2:2\nSK Libiš 3:3",
    "odkaz": "https://www.naseturnaje.cz/TournamentView?Tournament=aMP57uVMZGbrsuaG&View=2",
    "obrazek": "turnaj-vanoce-melnik.webp",
+   "obrazek2": "turnaj-vanoce-melnik-2.webp",
    "skryte": false
   },
   {
@@ -182,6 +183,7 @@ window.OBSAH=
    "zapasy": "U6 zelení\nFK Neratovice-Byškovice žlutá 13:0\nFK Slavoj Kladno 19:4\nFK Neratovice-Byškovice černá 15:2\nFK Viktoria Žižkov černá 10:2\nFK Kralupy 1901 modrá 16:4\nU6 bílí\nFK Slavoj Kladno modrá 3:8\nFK Neratovice-Byškovice modrá 13:6\nFK Viktoria Žižkov bílá 5:8\nFK Kralupy 1901 černá 7:9\nFK Neratovice-Byškovice modrá 8:6\nU7\nFA Bohemians Velvary bílá 4:5\nFK Viktoria Všetaty 8:6\nFK Neratovice-Byškovice žlutá 12:5\nTJ Sokol Libiš modrá 7:6\nFK Viktoria Žižkov červená 3:8",
    "odkaz": "",
    "obrazek": "turnaj-neratovice-mini.webp",
+   "obrazek2": "turnaj-neratovice-mini-2.webp",
    "skryte": false
   },
   {
@@ -195,6 +197,7 @@ window.OBSAH=
    "zapasy": "Áčko (2. místo)\nFK Pšovka Mělník B 9:1\nFK Čechie Kralupy A 8:0\nFK Kralupy 1901 A 10:4\nFK Čechie Kralupy C 6:3\nAFK Veltrusy B 14:0\nTJ Byšice 8:3\nFinále: FK Pšovka Mělník A 2:6\nBéčko (11. místo)\nFK Pšovka Mělník A 0:10\nFK Příbram 2:7\nFK Čechie Kralupy B 7:1\nFK Kralupy 1901 B 0:4\nAFK Veltrusy A 3:3\nSK Postřižín C 4:1\nFK Viktoria Všetaty 1:4\nO 11. místo: FK Čechie Kralupy A 6:4\nCéčko (15. místo)\nFK Viktoria Všetaty 0:8\nFK Čechie Kralupy B 1:4\nAFK Veltrusy A 5:6\nFK Příbram 0:9\nFK Kralupy 1901 B 5:8\nSK Postřižín B 1:4\nFK Pšovka Mělník A 0:15",
    "odkaz": "https://www.naseturnaje.cz/TournamentView?Tournament=rX6HJIT7Xq3i39Cr&View=2",
    "obrazek": "turnaj-domaci-podzim.webp",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -208,6 +211,7 @@ window.OBSAH=
    "zapasy": "",
    "odkaz": "",
    "obrazek": "turnaj-kralupy-mini.webp",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -221,6 +225,7 @@ window.OBSAH=
    "zapasy": "Áčko (3. místo)\nFK Viktoria Všetaty 3:9\nFK Pšovka Mělník B 0:7\nFK Pšovka Mělník A 7:3\nFK Kralupy nad Vltavou 2:2\nAFK Hořín 9:1\nSK Postřižín B 4:3\nAFK Veltrusy B 8:1\nAFK Veltrusy A 4:1\nBéčko (8. místo)\nFK Viktoria Všetaty 0:7\nAFK Veltrusy A 1:2\nAFK Veltrusy B 5:2\nFK Pšovka Mělník A 1:4\nSK Postřižín A 3:4\nFK Kralupy nad Vltavou 4:6\nFK Pšovka Mělník B 0:7\nAFK Hořín 4:5",
    "odkaz": "https://www.naseturnaje.cz/TournamentView?Tournament=pi0CWx8JbDBi4Ekr&View=2",
    "obrazek": "turnaj-psovka-zari.webp",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -234,6 +239,7 @@ window.OBSAH=
    "zapasy": "",
    "odkaz": "",
    "obrazek": "turnaj-domaci-srpen.webp",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -247,6 +253,7 @@ window.OBSAH=
    "zapasy": "",
    "odkaz": "",
    "obrazek": "",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -260,6 +267,7 @@ window.OBSAH=
    "zapasy": "",
    "odkaz": "",
    "obrazek": "",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -273,6 +281,7 @@ window.OBSAH=
    "zapasy": "",
    "odkaz": "",
    "obrazek": "turnaj-melnik-hala.webp",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -286,6 +295,7 @@ window.OBSAH=
    "zapasy": "",
    "odkaz": "",
    "obrazek": "",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -299,6 +309,7 @@ window.OBSAH=
    "zapasy": "FC Sokol Předboj A 4:2\nTJ Sokol Veltěž 4:3\nFC Sokol Předboj B 7:0",
    "odkaz": "",
    "obrazek": "turnaj-odolena-voda.webp",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -312,6 +323,7 @@ window.OBSAH=
    "zapasy": "TJ Sokol Libiš 7:0\nFK Čechie Kralupy 4:1\nSokol Obříství 9:0\nTJ Sokol Tišice 5:2\nTJ Jiskra Kojetice 6:0",
    "odkaz": "",
    "obrazek": "turnaj-neratovice-prosinec.webp",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -325,6 +337,7 @@ window.OBSAH=
    "zapasy": "SK Dolní Chabry 4:0\nTJ Sokol Libiš 5:1\nFK Pšovka Mělník 3:0\nFK Neratovice-Byškovice 3:2\nFK Litoměřicko 3:0",
    "odkaz": "",
    "obrazek": "turnaj-neratovice-u8-28.webp",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -338,6 +351,7 @@ window.OBSAH=
    "zapasy": "FK Viktoria Všetaty 5:0\nFK Admira Praha 6:1\nFK Pšovka Mělník 2:1\nFK Neratovice-Byškovice 6:0\nFK Kralupy 1901 2:0",
    "odkaz": "",
    "obrazek": "turnaj-neratovice-u8-21.webp",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -351,6 +365,7 @@ window.OBSAH=
    "zapasy": "Zelený tým (3. místo)\nFK Kohouti Rokycany 7:1\nFC Tempo Praha žlutá 2:2\nFC Háje Jižní Město 4:1\nFC Sporting Mladá Boleslav 12:1\nFC Zličín 7:1\nSK Olympie Dolní Břežany 3:0\nTJ Březiněves 4:5\nFC Tempo Praha červená 3:6\nModrý tým (17. místo)\nSK Cembrit Beroun 1:4\nFC Tempo Praha červená 2:10\nTJ AFK Slivenec 3:2\nFA Jablonec 0:10\nFK Meteor Praha VIII červená 0:5\nFK Benešov 0:5\nFK Meteor Praha VIII zelená 4:3\nFC Sporting Mladá Boleslav 2:3",
    "odkaz": "https://tournifyapp.com/live/cupkarlstejn/standings",
    "obrazek": "turnaj-karlstejn.webp",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -364,6 +379,7 @@ window.OBSAH=
    "zapasy": "Áčko (5. místo)\nTJ Březiněves červená 1:2\nFK Pšovka Mělník 2:3\nFotbalová akademie Praha 2:1\nSK Ďáblice bílá 4:0\nO 5. místo: SK Postřižín B 6:1\nBéčko (6. místo)\nSK Union Vršovice 0:9\nSpartak Kbely 3:2\nSK Ďáblice modrá 2:9\nTJ Březiněves bílá 1:0\nO 5. místo: SK Postřižín A 1:6",
    "odkaz": "",
    "obrazek": "",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -377,6 +393,7 @@ window.OBSAH=
    "zapasy": "",
    "odkaz": "",
    "obrazek": "turnaj-kralupy.webp",
+   "obrazek2": "",
    "skryte": false
   },
   {
@@ -390,6 +407,7 @@ window.OBSAH=
    "zapasy": "",
    "odkaz": "",
    "obrazek": "",
+   "obrazek2": "",
    "skryte": false
   }
  ],
