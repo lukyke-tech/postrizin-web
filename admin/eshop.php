@@ -2,6 +2,7 @@
 /* E-shop: objednavky v databazi web-data/eshop.sqlite. Hosting ma starsi SQLite 3.7.17, proto jen zakladni prikazy
    (bez ON CONFLICT DO UPDATE, RETURNING, WITH a funkci okna). Cenu pocita vzdy server. */
 const STAVY = ['prijata' => 'Přijatá', 'objednana' => 'Objednaná u dodavatele', 'potisk' => 'Na potisku', 'pripravena' => 'Připravená k vyzvednutí', 'vydana' => 'Vydaná', 'storno' => 'Storno'];
+const ES_VERZE = 3;
 function esdb(): PDO {
     static $d = null; if ($d) return $d;
     if (!extension_loaded('pdo_sqlite')) throw new Chyba('Na serveru chybí databáze SQLite.');
@@ -20,6 +21,11 @@ function esdb(): PDO {
     if ((int)$x->query('PRAGMA user_version')->fetchColumn() < 2) estrans($x, function () use ($x) {
         if ((int)$x->query('PRAGMA user_version')->fetchColumn() > 1) return;
         $x->exec('ALTER TABLE objednavky ADD COLUMN vyzva INTEGER NOT NULL DEFAULT 0'); $x->exec('PRAGMA user_version = 2');
+    });
+    /* platby z uctu, ktere patri k objednavce (platby.php); castka je v halerich */
+    if ((int)$x->query('PRAGMA user_version')->fetchColumn() < 3) estrans($x, function () use ($x) {
+        $x->exec('CREATE TABLE IF NOT EXISTS platby (id INTEGER PRIMARY KEY, otisk TEXT NOT NULL UNIQUE, objednavka INTEGER NOT NULL REFERENCES objednavky(id) ON DELETE CASCADE, den TEXT NOT NULL, castka INTEGER NOT NULL)');
+        $x->exec('CREATE INDEX IF NOT EXISTS platby_o ON platby(objednavka)'); $x->exec('PRAGMA user_version = 3');
     });
     return $d = $x;
 }
@@ -125,9 +131,9 @@ function es_ven(): array {
     $pol = []; $uda = [];
     foreach (esql('SELECT objednavka, zbozi, nazev, varianta, ks, cena FROM polozky ORDER BY id') as $p) { $i = $p['objednavka']; unset($p['objednavka']); $pol[$i][] = $p; }
     foreach (esql('SELECT objednavka, cas, kdo, co FROM udalosti ORDER BY id DESC') as $u) $uda[$u['objednavka']][] = ['cas' => date('j. n. Y H:i', $u['cas']), 'kdo' => $u['kdo'], 'co' => $u['co']];
-    $o = [];
-    foreach (esql('SELECT * FROM objednavky ORDER BY id DESC') as $x) $o[] = ['id' => $x['id'], 'cislo' => $x['cislo'], 'cas' => date('j. n. Y H:i', $x['cas']), 'test' => !$x['ostra'], 'kolo' => $x['kolo'], 'koloNazev' => $x['kolo_nazev'], 'jmeno' => $x['jmeno'], 'email' => $x['email'], 'telefon' => $x['telefon'], 'hrac' => $x['hrac'], 'tym' => $x['tym'], 'vzkaz' => $x['vzkaz'], 'stav' => $x['stav'], 'zaplaceno' => (bool)$x['zaplaceno'], 'vyzva' => (bool)$x['vyzva'], 'platba' => $x['platba'], 'poznamka' => $x['poznamka'], 'klic' => $x['klic'], 'polozky' => $pol[$x['id']] ?? [], 'udalosti' => $uda[$x['id']] ?? []] + es_celkem($pol[$x['id']] ?? []);
-    return ['objednavky' => $o, 'stavy' => STAVY, 'nove' => es_nove(), 'rezim' => posta_rezim(), 'testAdresa' => posta()['test'], 'nabidka' => es_nabidka(), 'tymy' => es_tymy()];
+    $o = []; $pla = esql('SELECT objednavka, SUM(castka) FROM platby GROUP BY objednavka')->fetchAll(PDO::FETCH_KEY_PAIR); $f = fio_stav();
+    foreach (esql('SELECT * FROM objednavky ORDER BY id DESC') as $x) $o[] = ['id' => $x['id'], 'cislo' => $x['cislo'], 'cas' => date('j. n. Y H:i', $x['cas']), 'test' => !$x['ostra'], 'kolo' => $x['kolo'], 'koloNazev' => $x['kolo_nazev'], 'jmeno' => $x['jmeno'], 'email' => $x['email'], 'telefon' => $x['telefon'], 'hrac' => $x['hrac'], 'tym' => $x['tym'], 'vzkaz' => $x['vzkaz'], 'stav' => $x['stav'], 'zaplaceno' => (bool)$x['zaplaceno'], 'vyzva' => (bool)$x['vyzva'], 'platba' => $x['platba'], 'prislo' => isset($pla[$x['id']]) ? $pla[$x['id']] / 100 : null, 'poznamka' => $x['poznamka'], 'klic' => $x['klic'], 'polozky' => $pol[$x['id']] ?? [], 'udalosti' => $uda[$x['id']] ?? []] + es_celkem($pol[$x['id']] ?? []);
+    return ['objednavky' => $o, 'stavy' => STAVY, 'nove' => es_nove(), 'rezim' => posta_rezim(), 'testAdresa' => posta()['test'], 'nabidka' => es_nabidka(), 'tymy' => es_tymy(), 'platby' => ['cas' => $f['cas'] ? date('j. n. Y H:i', $f['cas']) : '', 'chyba' => $f['chyba'], 'stare' => fio_stare()]];
 }
 function es_najdi($id): array { return (is_int($id) ? esql('SELECT * FROM objednavky WHERE id = ?', [$id])->fetch() : false) ?: throw new Chyba('Tato objednávka už neexistuje. Obnovte stránku.'); }
 /* meni se jen to, co prohlizec poslal; stav pred zmenou musi sedet, aby si dva lide neprepsali praci */

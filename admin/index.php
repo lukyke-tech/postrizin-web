@@ -24,11 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $odkaz = function (string $t) use ($doma, $host): string { if (!$doma && !preg_match('/^((www|dev)\.)?skpostrizin\.cz$/Di', $host)) throw new Chyba('Otevřete správu webu na adrese klubu.'); return ($doma ? 'http' : 'https') . "://$host/admin/#pozvanka=$t"; };
         if (!$ja && !in_array($akce, $verejne, true)) { http_response_code(401); throw new Chyba('Přihlaste se prosím znovu.'); }
         if ($ja) byl_tu($ja['login']);
-        if (in_array($akce, ['ucty', 'pozvat', 'smazatucet', 'role', 'facrklic', 'posta', 'postauloz', 'postatest'], true) && !$ja['spravce']) { http_response_code(403); throw new Chyba('Tohle může jen správce.'); }
+        if (in_array($akce, ['ucty', 'pozvat', 'smazatucet', 'role', 'facrklic', 'posta', 'postauloz', 'postatest', 'objzalohy', 'objzaloha', 'objobnov'], true) && !$ja['spravce']) { http_response_code(403); throw new Chyba('Tohle může jen správce.'); }
         /* vse, co neni vyjmenovane, patri k uprave webu */
         $zpr = in_array($akce, ['zpravy', 'zpravasmaz', 'zpravaznovu'], true);
         if ($zpr && !$ja['zpravy']) { http_response_code(403); throw new Chyba('Ke zprávám nemáte přístup.'); }
-        $esh = in_array($akce, ['objednavky', 'objzmen', 'objsmaz', 'objnova', 'objceny', 'objhrom', 'objexcel'], true);
+        $esh = in_array($akce, ['objednavky', 'objzmen', 'objsmaz', 'objnova', 'objceny', 'objhrom', 'objexcel', 'objplatby', 'objzalohy', 'objzaloha', 'objobnov'], true);
         if ($esh && !$ja['eshop']) { http_response_code(403); throw new Chyba('K objednávkám nemáte přístup.'); }
         if (!$zpr && !$esh && !in_array($akce, [...$verejne, 'odhlasit', 'heslo', 'mujemail', 'ucty', 'pozvat', 'smazatucet', 'role', 'posta', 'postauloz', 'postatest'], true) && !$ja['web']) { http_response_code(403); throw new Chyba('K úpravám webu nemáte přístup.'); }
         $out = [];
@@ -102,6 +102,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             case 'objnova': es_prijmi(es_over($d, true, true), posta_rezim() === 'ostry', $ja['jmeno']); $out += es_ven(); break;
             case 'objceny': $out['zmeneno'] = es_ceny($d, $ja['jmeno']); $out += es_ven(); break;
             case 'objhrom': $out['plan'] = es_hromadne($d, $ja['jmeno'], es_web()); if (($d['nanecisto'] ?? true) !== true) $out += es_ven(); break;
+            case 'objplatby': session_write_close(); $out['nalezeno'] = fio_zkontroluj(($d['sama'] ?? false) !== true); $out += es_ven(); break;
+            case 'objzalohy': $out['zalohy'] = zal_seznam(); break;
+            case 'objzaloha': $out['soubor'] = base64_encode(zal_stahni()); break;
+            case 'objobnov': $out['obnoveno'] = zal_obnov($d['zaloha'] ?? null, $ja['jmeno']); $out['zalohy'] = zal_seznam(); $out += es_ven(); break;
             case 'objexcel': $out['soubor'] = base64_encode(es_excel(is_string($d['kolo'] ?? null) ? $d['kolo'] : '')); break;
             case 'posta': $out['posta'] = posta_nastaveni(); break;
             case 'postauloz': posta_uloz($d); $out['posta'] = posta_nastaveni(); break;
