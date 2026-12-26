@@ -3,7 +3,7 @@
    Dokud neni zapnuty ostry provoz, jde uplne vse jen na zkusebni adresu. Rozhoduje se o tom jen v posta_komu(). */
 const CESTY = [ /* nazev v administraci, kopie klubu */
     'prihlaska' => ['Přihláška: mini, starší a neví', false], 'prihlaska-mladsi' => ['Přihláška: mladší přípravka', false], 'prihlaska-muzi' => ['Přihláška: muži', true],
-    'trener-mini' => ['Napsat trenérovi: mini', true], 'trener-mladsi-b' => ['Napsat trenérovi: mladší B', true], 'trener-mladsi-c' => ['Napsat trenérovi: mladší C', true], 'trener-mladsi-a' => ['Napsat trenérovi: mladší A', true], 'trener-starsi' => ['Napsat trenérovi: starší', true], 'trener-muzi' => ['Napsat trenérovi: muži', true],
+    'trener-mini' => ['Napsat trenérovi: mini', true], 'trener-mladsi-b' => ['Napsat trenérovi: mladší B', true], 'trener-mladsi-c' => ['Napsat trenérovi: mladší C', true], 'trener-mladsi-a' => ['Napsat trenérovi: mladší A', true], 'trener-starsi' => ['Napsat trenérovi: starší', true], 'trener-muzi' => ['Napsat trenérovi: muži', true], 'trener-nohejbal' => ['Zpráva pro nohejbal', true],
     'klub' => ['Zpráva klubu a zájem o kemp', false], 'partner' => ['Zájem o partnerství', false],
 ];
 const TYMY_PRIHLASKY = ['nevim' => 'Neví, chce poradit', 'mini' => 'Mini přípravka', 'mladsi' => 'Mladší přípravka', 'starsi' => 'Starší přípravka', 'jiny' => 'Jiný ročník, chce poradit', 'muzi' => 'Muži'];
@@ -126,9 +126,9 @@ function zprava_over(array $d): array {
     if ($z['telefon'] === '' && $z['email'] === '') throw new Chyba('Vyplňte prosím telefon nebo e-mail.');
     if ($z['telefon'] !== '' && !preg_match('~^\+?[\d ()/.-]{6,24}$~D', $z['telefon'])) throw new Chyba('Zkontrolujte prosím telefon.');
     if ($z['email'] !== '' && !je_email($z['email'])) throw new Chyba('Zkontrolujte prosím e-mail.');
-    $tymy = array_column(obsah()['sekce']['tymy'], 'nazev', 'id');
+    $tymy = array_column(obsah()['sekce']['tymy'], 'nazev', 'id') + ['nohejbal' => 'Nohejbal'];
     if ($z['typ'] === 'prihlaska' && isset(TYMY_PRIHLASKY[$z['tym']])) { $z['cesta'] = in_array($z['tym'], ['mladsi', 'muzi'], true) ? 'prihlaska-' . $z['tym'] : 'prihlaska'; $z['nazev'] = 'Přihláška: ' . TYMY_PRIHLASKY[$z['tym']]; $z['text'] = ''; }
-    elseif ($z['typ'] === 'trener' && isset(CESTY['trener-' . $z['tym']], $tymy[$z['tym']])) { $z['cesta'] = 'trener-' . $z['tym']; $z['nazev'] = 'Zpráva trenérovi: ' . $tymy[$z['tym']]; }
+    elseif ($z['typ'] === 'trener' && isset(CESTY['trener-' . $z['tym']], $tymy[$z['tym']])) { $z['cesta'] = 'trener-' . $z['tym']; $z['nazev'] = $z['tym'] === 'nohejbal' ? 'Zpráva pro nohejbal' : 'Zpráva trenérovi: ' . $tymy[$z['tym']]; }
     elseif (in_array($z['typ'], ['klub', 'kemp', 'partner'], true)) { $z['cesta'] = $z['typ'] === 'partner' ? 'partner' : 'klub'; $z['nazev'] = ['klub' => 'Zpráva klubu', 'kemp' => 'Zájem o kemp', 'partner' => 'Zájem o partnerství'][$z['typ']]; }
     else throw new Chyba('Formulář se nepovedlo přečíst. Obnovte stránku.');
     if ($z['typ'] !== 'prihlaska' && $z['text'] === '') throw new Chyba('Napište prosím zprávu.');
