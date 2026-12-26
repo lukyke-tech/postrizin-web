@@ -300,7 +300,7 @@ window.OBSAH=
   },
   {
    "id": "t10",
-   "tym": "mladsi",
+   "tym": "mladsi-a",
    "nazev": "Halový turnaj v Odolene Vodě",
    "datum": "2026-12-20",
    "datumText": "",
@@ -314,7 +314,7 @@ window.OBSAH=
   },
   {
    "id": "t11",
-   "tym": "mladsi",
+   "tym": "mladsi-a",
    "nazev": "Halový turnaj v Neratovicích",
    "datum": "2026-12-13",
    "datumText": "",
@@ -328,7 +328,7 @@ window.OBSAH=
   },
   {
    "id": "t12",
-   "tym": "mladsi",
+   "tym": "mladsi-b",
    "nazev": "Halový turnaj v Neratovicích, U8",
    "datum": "2026-11-28",
    "datumText": "",
@@ -342,7 +342,7 @@ window.OBSAH=
   },
   {
    "id": "t13",
-   "tym": "mladsi",
+   "tym": "mladsi-a",
    "nazev": "Halový turnaj v Neratovicích, U8",
    "datum": "2026-11-21",
    "datumText": "",
@@ -356,7 +356,7 @@ window.OBSAH=
   },
   {
    "id": "t14",
-   "tym": "mladsi",
+   "tym": "mladsi-a",
    "nazev": "Karlštejn Cup, U8",
    "datum": "2026-10-03",
    "datumText": "",
@@ -384,7 +384,7 @@ window.OBSAH=
   },
   {
    "id": "t16",
-   "tym": "mladsi",
+   "tym": "mladsi-a",
    "nazev": "Turnaj v Kralupech",
    "datum": "2026-05-23",
    "datumText": "",
