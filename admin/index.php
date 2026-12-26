@@ -95,6 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             case 'zpravy': $out += zpravy_ven(); break;
             case 'zpravasmaz': $f = zprava_soubor($s('id')); zamek(fn() => @unlink(data_slozka() . '/' . $f)); $out += zpravy_ven(); break;
             case 'zpravaznovu': session_write_close(); zprava_odesli($s('id'), false); $out += zpravy_ven(); break;
+            case 'statistiky': $out += st_ven($d['dni'] ?? 30); break;
             case 'objednavky': $out += es_ven(); break;
             case 'objzmen': es_zmen($d, $ja['jmeno']); $out += es_ven(); break;
             case 'objsmaz': es_smaz($d['id'] ?? null); $out += es_ven(); break;

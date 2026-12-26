@@ -207,3 +207,4 @@ require __DIR__ . '/facr.php';
 require __DIR__ . '/posta.php';
 require __DIR__ . '/qr.php';
 require __DIR__ . '/eshop.php';
+require __DIR__ . '/statistiky.php';
