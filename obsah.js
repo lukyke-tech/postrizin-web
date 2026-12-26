@@ -342,7 +342,7 @@ window.OBSAH=
   },
   {
    "id": "t13",
-   "tym": "mladsi-a",
+   "tym": "mladsi-b",
    "nazev": "Halový turnaj v Neratovicích, U8",
    "datum": "2026-11-21",
    "datumText": "",
