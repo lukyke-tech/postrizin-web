@@ -166,6 +166,8 @@ window.OBSAH=
    "datumText": "",
    "umisteni": "",
    "poznamka": "Dva týmy, každý odehrál deset zápasů.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -176,6 +178,8 @@ window.OBSAH=
    "datumText": "",
    "umisteni": "",
    "poznamka": "Hrály tři naše týmy, bez pořadí.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -186,6 +190,8 @@ window.OBSAH=
    "datumText": "",
    "umisteni": "2",
    "poznamka": "Náš druhý domácí turnaj.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -196,6 +202,8 @@ window.OBSAH=
    "datumText": "Říjen 2026",
    "umisteni": "",
    "poznamka": "Hrály tři naše týmy, bez pořadí.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -206,6 +214,8 @@ window.OBSAH=
    "datumText": "",
    "umisteni": "3",
    "poznamka": "Béčko skončilo osmé.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -216,6 +226,8 @@ window.OBSAH=
    "datumText": "",
    "umisteni": "3",
    "poznamka": "Béčko skončilo čtvrté z osmi týmů.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -226,6 +238,8 @@ window.OBSAH=
    "datumText": "Jaro 2026",
    "umisteni": "2",
    "poznamka": "Série čtyř turnajů, hrály tři naše týmy.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -236,6 +250,8 @@ window.OBSAH=
    "datumText": "",
    "umisteni": "1",
    "poznamka": "Sedm zápasů, sedm výher.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -246,6 +262,8 @@ window.OBSAH=
    "datumText": "",
    "umisteni": "1",
    "poznamka": "Hrálo 18 týmů.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -256,6 +274,8 @@ window.OBSAH=
    "datumText": "Říjen 2022",
    "umisteni": "",
    "poznamka": "Tady to všechno začalo.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -266,6 +286,8 @@ window.OBSAH=
    "datumText": "",
    "umisteni": "1",
    "poznamka": "Čtvrtá výhra na turnaji v řadě.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -276,6 +298,8 @@ window.OBSAH=
    "datumText": "",
    "umisteni": "1",
    "poznamka": "Pět zápasů, pět výher. Měli jsme i nejlepšího střelce.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -286,6 +310,8 @@ window.OBSAH=
    "datumText": "",
    "umisteni": "1",
    "poznamka": "Pět zápasů, pět výher.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -296,6 +322,8 @@ window.OBSAH=
    "datumText": "",
    "umisteni": "1",
    "poznamka": "Pět zápasů, pět výher.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -306,6 +334,8 @@ window.OBSAH=
    "datumText": "",
    "umisteni": "3",
    "poznamka": "Celorepublikový turnaj. Měli jsme i nejlepšího střelce.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -316,6 +346,8 @@ window.OBSAH=
    "datumText": "",
    "umisteni": "5",
    "poznamka": "Druhý náš tým skončil šestý z deseti.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -326,6 +358,8 @@ window.OBSAH=
    "datumText": "",
    "umisteni": "",
    "poznamka": "První turnaj v této kategorii. Přivezli jsme stříbrné medaile.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   },
   {
@@ -336,6 +370,8 @@ window.OBSAH=
    "datumText": "Podzim 2026",
    "umisteni": "1",
    "poznamka": "Áčko přezimuje v čele tabulky.",
+   "odkaz": "",
+   "obrazek": "",
    "skryte": false
   }
  ],
@@ -376,7 +412,7 @@ window.OBSAH=
     {"den": 4, "od": "17:00", "do": "18:30", "misto": "travnaté hřiště Postřižín"}
    ],
    "dalsi": "Jan Novotný",
-   "zpravy": "Adam Kroupa"
+   "zpravy": "Zdeněk Potůček"
   },
   {
    "id": "mladsi-a",
@@ -394,8 +430,8 @@ window.OBSAH=
     {"den": 2, "od": "17:00", "do": "18:30", "misto": "travnaté hřiště Postřižín"},
     {"den": 4, "od": "17:00", "do": "18:30", "misto": "travnaté hřiště Postřižín"}
    ],
-   "dalsi": "Petr Bulla\nPavel Neuman",
-   "zpravy": "Zdeněk Potůček"
+   "dalsi": "Petr Bulla\nJaromír Kobylka\nPavel Neuman",
+   "zpravy": "Adam Kroupa"
   },
   {
    "id": "starsi",
