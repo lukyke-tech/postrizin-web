@@ -734,7 +734,7 @@ window.OBSAH=
   "telefon": "605 135 811",
   "email": "skpostrizin@seznam.cz",
   "hriste": "Máslovická 103, 250 70 Postřižín",
-  "sidlo": "Pod Vinicí 212, 250 70 Postřižín",
+  "sidlo": "Máslovická 103, 250 70 Postřižín",
   "datovka": "8j82nus",
   "ucet": "2201067585/2010",
   "predseda": "Adam Kroupa",
