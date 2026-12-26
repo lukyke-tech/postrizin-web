@@ -3,7 +3,7 @@
    Dokud neni zapnuty ostry provoz, jde uplne vse jen na zkusebni adresu. Rozhoduje se o tom jen v posta_komu(). */
 const CESTY = [ /* nazev v administraci, kopie klubu */
     'prihlaska' => ['Přihláška: mini, starší a neví', false], 'prihlaska-mladsi' => ['Přihláška: mladší přípravka', false], 'prihlaska-muzi' => ['Přihláška: muži', true],
-    'trener-mini' => ['Napsat trenérovi: mini', true], 'trener-mladsi-b' => ['Napsat trenérovi: mladší B', true], 'trener-mladsi-a' => ['Napsat trenérovi: mladší A', true], 'trener-starsi' => ['Napsat trenérovi: starší', true], 'trener-muzi' => ['Napsat trenérovi: muži', true],
+    'trener-mini' => ['Napsat trenérovi: mini', true], 'trener-mladsi-b' => ['Napsat trenérovi: mladší B', true], 'trener-mladsi-c' => ['Napsat trenérovi: mladší C', true], 'trener-mladsi-a' => ['Napsat trenérovi: mladší A', true], 'trener-starsi' => ['Napsat trenérovi: starší', true], 'trener-muzi' => ['Napsat trenérovi: muži', true],
     'klub' => ['Zpráva klubu a zájem o kemp', false], 'partner' => ['Zájem o partnerství', false],
 ];
 const TYMY_PRIHLASKY = ['nevim' => 'Neví, chce poradit', 'mini' => 'Mini přípravka', 'mladsi' => 'Mladší přípravka', 'starsi' => 'Starší přípravka', 'jiny' => 'Jiný ročník, chce poradit', 'muzi' => 'Muži'];
