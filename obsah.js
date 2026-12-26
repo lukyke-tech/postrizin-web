@@ -197,7 +197,7 @@ window.OBSAH=
    "zapasy": "Áčko (2. místo)\nFK Pšovka Mělník B 9:1\nFK Čechie Kralupy A 8:0\nFK Kralupy 1901 A 10:4\nFK Čechie Kralupy C 6:3\nAFK Veltrusy B 14:0\nTJ Byšice 8:3\nFinále: FK Pšovka Mělník A 2:6\nBéčko (11. místo)\nFK Pšovka Mělník A 0:10\nFK Příbram 2:7\nFK Čechie Kralupy B 7:1\nFK Kralupy 1901 B 0:4\nAFK Veltrusy A 3:3\nSK Postřižín C 4:1\nFK Viktoria Všetaty 1:4\nO 11. místo: FK Čechie Kralupy A 6:4\nCéčko (15. místo)\nFK Viktoria Všetaty 0:8\nFK Čechie Kralupy B 1:4\nAFK Veltrusy A 5:6\nFK Příbram 0:9\nFK Kralupy 1901 B 5:8\nSK Postřižín B 1:4\nFK Pšovka Mělník A 0:15",
    "odkaz": "https://www.naseturnaje.cz/TournamentView?Tournament=rX6HJIT7Xq3i39Cr&View=2",
    "obrazek": "turnaj-domaci-podzim.webp",
-   "obrazek2": "",
+   "obrazek2": "turnaj-domaci-podzim-2.webp",
    "skryte": false
   },
   {
