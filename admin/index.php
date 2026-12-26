@@ -28,7 +28,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         /* vse, co neni vyjmenovane, patri k uprave webu */
         $zpr = in_array($akce, ['zpravy', 'zpravasmaz', 'zpravaznovu'], true);
         if ($zpr && !$ja['zpravy']) { http_response_code(403); throw new Chyba('Ke zprávám nemáte přístup.'); }
-        if (!$zpr && !in_array($akce, [...$verejne, 'odhlasit', 'heslo', 'mujemail', 'ucty', 'pozvat', 'smazatucet', 'role', 'posta', 'postauloz', 'postatest'], true) && !$ja['web']) { http_response_code(403); throw new Chyba('K úpravám webu nemáte přístup.'); }
+        $esh = in_array($akce, ['objednavky', 'objzmen', 'objsmaz'], true);
+        if ($esh && !$ja['eshop']) { http_response_code(403); throw new Chyba('K objednávkám nemáte přístup.'); }
+        if (!$zpr && !$esh && !in_array($akce, [...$verejne, 'odhlasit', 'heslo', 'mujemail', 'ucty', 'pozvat', 'smazatucet', 'role', 'posta', 'postauloz', 'postatest'], true) && !$ja['web']) { http_response_code(403); throw new Chyba('K úpravám webu nemáte přístup.'); }
         $out = [];
         switch ($akce) {
             case 'prihlasit':
@@ -93,6 +95,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             case 'zpravy': $out += zpravy_ven(); break;
             case 'zpravasmaz': $f = zprava_soubor($s('id')); zamek(fn() => @unlink(data_slozka() . '/' . $f)); $out += zpravy_ven(); break;
             case 'zpravaznovu': session_write_close(); zprava_odesli($s('id'), false); $out += zpravy_ven(); break;
+            case 'objednavky': $out += es_ven(); break;
+            case 'objzmen': es_zmen($d, $ja['jmeno']); $out += es_ven(); break;
+            case 'objsmaz': es_smaz($d['id'] ?? null); $out += es_ven(); break;
             case 'posta': $out['posta'] = posta_nastaveni(); break;
             case 'postauloz': posta_uloz($d); $out['posta'] = posta_nastaveni(); break;
             case 'postatest':
@@ -155,6 +160,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 try { $prvni = !ucty(); if ($prvni) prvni_kod(); $ja = ja(); } catch (Throwable $e) { http_response_code(500); exit('Administrace teď není dostupná.'); }
-$j = htmlspecialchars(json_encode(['csrf' => $_SESSION['csrf'], 'prvni' => $prvni, 'ja' => $ja, 'mail' => $ja ? (ucty()[$ja['login']]['email'] ?? '') : '', 'nove' => $ja && $ja['zpravy'] ? zpravy_nove() : 0], JSON_UNESCAPED_UNICODE), ENT_QUOTES);
+$j = htmlspecialchars(json_encode(['csrf' => $_SESSION['csrf'], 'prvni' => $prvni, 'ja' => $ja, 'mail' => $ja ? (ucty()[$ja['login']]['email'] ?? '') : '', 'nove' => $ja && $ja['zpravy'] ? zpravy_nove() : 0, 'objNove' => $ja && $ja['eshop'] ? es_nove() : 0], JSON_UNESCAPED_UNICODE), ENT_QUOTES);
 $v = filemtime(__DIR__ . '/admin.js') . filemtime(__DIR__ . '/admin.css');
 ?><!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Správa webu | SK Postřižín</title><link rel="stylesheet" href="admin.css?v=<?= $v ?>"></head><body data-j="<?= $j ?>"><noscript>Pro správu webu zapněte JavaScript.</noscript><div id="app"></div><div id="hlaska" role="status" aria-live="polite"></div><script src="admin.js?v=<?= $v ?>"></script></body></html>

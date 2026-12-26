@@ -115,12 +115,13 @@ function posta_ucet(array $u, string $login, string $odkaz, bool $novy): void {
 }
 
 /* --- prijem formulare --- */
+function text_pole(array $d, string $k, int $max, bool $radky = false): string {
+    $t = is_string($d[$k] ?? null) ? $d[$k] : ''; if (!mb_check_encoding($t, 'UTF-8')) throw new Chyba('Zprávu se nepovedlo přečíst.');
+    $t = trim(preg_replace($radky ? '/[^\P{C}\n]/u' : '/\p{C}+/u', $radky ? '' : ' ', str_replace("\r", '', $t)) ?? '');
+    if (mb_strlen($t) > $max) throw new Chyba($radky ? 'Zpráva je příliš dlouhá.' : 'Některý údaj je příliš dlouhý.'); return $t;
+}
 function zprava_over(array $d): array {
-    $s = function (string $k, int $max, bool $radky = false) use ($d): string {
-        $t = is_string($d[$k] ?? null) ? $d[$k] : ''; if (!mb_check_encoding($t, 'UTF-8')) throw new Chyba('Zprávu se nepovedlo přečíst.');
-        $t = trim(preg_replace($radky ? '/[^\P{C}\n]/u' : '/\p{C}+/u', $radky ? '' : ' ', str_replace("\r", '', $t)) ?? '');
-        if (mb_strlen($t) > $max) throw new Chyba($radky ? 'Zpráva je příliš dlouhá.' : 'Některý údaj je příliš dlouhý.'); return $t;
-    };
+    $s = fn(string $k, int $max, bool $radky = false): string => text_pole($d, $k, $max, $radky);
     $z = ['typ' => $s('typ', 20), 'tym' => $s('tym', 20), 'jmeno' => $s('jmeno', 80), 'telefon' => $s('telefon', 25), 'email' => $s('email', 120), 'text' => $s('text', 3000, true)];
     if ($z['jmeno'] === '') throw new Chyba('Vyplňte prosím své jméno.');
     if ($z['telefon'] === '' && $z['email'] === '') throw new Chyba('Vyplňte prosím telefon nebo e-mail.');
