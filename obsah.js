@@ -664,6 +664,9 @@ window.OBSAH=
    "zpravy": "Lukáš Šlehofer"
   }
  ],
+ "eshop": {
+  "zapnuto": false
+ },
  "prispevky": {
   "castka": "3 000 Kč",
   "obdobi": "za půl roku, děti v přípravkách",
