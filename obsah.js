@@ -480,6 +480,34 @@ window.OBSAH=
   "obdobi": "za půl roku, děti v přípravkách",
   "poznamka": "Kdo začne v průběhu půlroku, platí jen poměrnou část."
  },
+ "nohejbal": {
+  "text": "Hrajeme pro radost a žízeň! Trefíte se do balonu? Přidat se k nám můžete kdykoli.",
+  "turnaje": "Pořádáme dva turnaje ročně: 8. 5. a 28. 9. (svatováclavský).",
+  "vede": "",
+  "leto": [
+   {
+    "den": 2,
+    "od": "18:00",
+    "do": "20:00",
+    "misto": "multifunkční hřiště"
+   },
+   {
+    "den": 5,
+    "od": "18:00",
+    "do": "20:00",
+    "misto": "multifunkční hřiště"
+   }
+  ],
+  "zima": [
+   {
+    "den": 7,
+    "od": "14:00",
+    "do": "16:00",
+    "misto": "multifunkční hřiště"
+   }
+  ],
+  "skryte": false
+ },
  "kemp": {
   "rok": "2027",
   "text": "Po prvním ročníku chystáme další. Napište nám a dáme vám vědět, až spustíme přihlášky.",
