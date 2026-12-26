@@ -244,8 +244,23 @@ window.OBSAH=
    "zapasy": "",
    "odkaz": "",
    "obrazek": "turnaj-domaci-srpen.webp",
-   "obrazek2": "",
-   "obrazek3": "",
+   "obrazek2": "turnaj-domaci-srpen-2.webp",
+   "obrazek3": "turnaj-domaci-srpen-3.webp",
+   "skryte": false
+  },
+  {
+   "id": "t18",
+   "tym": "mladsi-b",
+   "nazev": "Domácí turnaj v Postřižíně",
+   "datum": "2026-08-29",
+   "datumText": "",
+   "umisteni": "",
+   "poznamka": "Hrály týmy nejmenších. Naše dva skončily třetí a čtvrté z osmi.",
+   "zapasy": "",
+   "odkaz": "",
+   "obrazek": "turnaj-domaci-srpen.webp",
+   "obrazek2": "turnaj-domaci-srpen-2.webp",
+   "obrazek3": "turnaj-domaci-srpen-3.webp",
    "skryte": false
   },
   {
@@ -393,7 +408,7 @@ window.OBSAH=
    "poznamka": "Druhý náš tým skončil šestý z deseti.",
    "zapasy": "Áčko (5. místo)\nTJ Březiněves červená 1:2\nFK Pšovka Mělník 2:3\nFotbalová akademie Praha 2:1\nSK Ďáblice bílá 4:0\nO 5. místo: SK Postřižín B 6:1\nBéčko (6. místo)\nSK Union Vršovice 0:9\nSpartak Kbely 3:2\nSK Ďáblice modrá 2:9\nTJ Březiněves bílá 1:0\nO 5. místo: SK Postřižín A 1:6",
    "odkaz": "",
-   "obrazek": "",
+   "obrazek": "turnaj-fa-praha.webp",
    "obrazek2": "",
    "obrazek3": "",
    "skryte": false
