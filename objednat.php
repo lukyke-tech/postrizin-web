@@ -11,12 +11,12 @@ try {
     $rezim = posta_rezim(); if ($rezim === '') throw new Chyba('Objednávky zatím nejsou zapnuté.');
     if (($d['web'] ?? '') !== '') throw new Chyba('Objednávku se nepovedlo odeslat. Zavolejte nám prosím.');
     if (is_string($d['pokus'] ?? null) && ($x = es_znovu($d['pokus']))) $ven(200, ['ok' => true, 'klic' => $x['klic']]);
-    $o = es_over($d); brzda('obj|' . ($_SERVER['REMOTE_ADDR'] ?? ''), 8, true); brzda('obj', 100, true);
+    $tr = false; if (isset($_COOKIE['skp_admin'])) { sezeni(); $tr = !empty(ja()['trener']); session_write_close(); }
+    $o = es_over($d, $tr); brzda('obj|' . ($_SERVER['REMOTE_ADDR'] ?? ''), 8, true); brzda('obj', 100, true);
     ignore_user_abort(true); $n = es_prijmi($o, $rezim === 'ostry'); echo json_encode(['ok' => true, 'klic' => $n['klic']]);
     /* rodic necekej na postovni server */
     if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
-    $h = $_SERVER['HTTP_HOST'] ?? ''; $doma = (bool)preg_match('/^localhost(:\d+)?$/D', $h);
-    if (!empty($n['nova']) && ($doma || preg_match('/^((www|dev)\.)?skpostrizin\.cz$/Di', $h))) es_potvrd($n, $o, $rezim === 'ostry', ($doma ? 'http' : 'https') . "://$h/objednavka.html#{$n['klic']}");
+    if (!empty($n['nova'])) try { es_potvrd($n, $o, $rezim === 'ostry', es_web() . "/objednavka.html#{$n['klic']}"); } catch (Throwable $e) { error_log('objednavka: ' . $e->getMessage()); }
 } catch (Throwable $e) {
     if (!$e instanceof Chyba) error_log('objednavka: ' . $e->getMessage());
     $ven($e instanceof Chyba ? 400 : 500, ['ok' => false, 'chyba' => $e instanceof Chyba ? $e->getMessage() : 'Objednávku se nepovedlo uložit. Zkuste to prosím znovu, nebo nám zavolejte.']);

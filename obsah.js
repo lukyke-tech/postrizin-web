@@ -1972,6 +1972,7 @@ window.OBSAH=
    "dodani": "",
    "platba": "qr",
    "poznamka": "",
+   "treneri": false,
    "skryte": false
   },
   {
@@ -1985,6 +1986,7 @@ window.OBSAH=
    "dodani": "přibližně 3 týdny po uzávěrce",
    "platba": "qr-potom",
    "poznamka": "",
+   "treneri": false,
    "skryte": true
   },
   {
@@ -2007,6 +2009,7 @@ window.OBSAH=
    "dodani": "přibližně 14 dní po uzávěrce",
    "platba": "qr-potom",
    "poznamka": "Ceny jsou orientační. Konečnou cenu upřesníme podle faktury.",
+   "treneri": false,
    "skryte": true
   }
  ],
