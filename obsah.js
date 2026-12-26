@@ -380,7 +380,7 @@ window.OBSAH=
    "id": "mini",
    "nazev": "Mini přípravka",
    "rocniky": "2020 a mladší",
-   "trener": "Martin Ivan",
+   "trener": "Lukáš Keštefran",
    "popis": "",
    "zima": [
     {"den": 3, "od": "17:00", "do": "18:00", "misto": "multifunkční hřiště"},
@@ -392,7 +392,18 @@ window.OBSAH=
     {"den": 2, "od": "17:00", "do": "18:30", "misto": "travnaté hřiště Postřižín"},
     {"den": 4, "od": "17:00", "do": "18:30", "misto": "travnaté hřiště Postřižín"}
    ],
-   "dalsi": "Lukáš Šlehofer\nLukáš Keštefran\nMichal Smolák",
+   "dalsi": "Michal Smolák",
+   "zpravy": "Lukáš Keštefran"
+  },
+  {
+   "id": "mladsi-c",
+   "nazev": "Mladší přípravka C",
+   "rocniky": "Od jara 2027",
+   "trener": "Martin Ivan",
+   "popis": "",
+   "zima": [],
+   "leto": [],
+   "dalsi": "Lukáš Šlehofer",
    "zpravy": "Martin Ivan"
   },
   {

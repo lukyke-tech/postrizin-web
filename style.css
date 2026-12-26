@@ -125,3 +125,4 @@ nav.on .nl{order:-1}
 /* dokud app.js neposklada stranku, ukaze se jen uvod, aby obsah neposkakoval; kdyby skript selhal, za 4 s se ukaze vse */
 header{min-height:77px}body:not(.ok) main>*+*,body:not(.ok) footer{visibility:hidden;animation:ukaz 0s 4s forwards}@keyframes ukaz{to{visibility:visible}}
 .usp li>div{flex:1;min-width:0}.usp .lnk{margin-top:4px}.tf{flex:none;width:clamp(92px,28%,150px)}.tf img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.lid small{display:block;font-weight:400;font-size:15px;color:var(--mut)}
