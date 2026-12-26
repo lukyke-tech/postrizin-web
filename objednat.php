@@ -16,6 +16,7 @@ try {
     ignore_user_abort(true); $n = es_prijmi($o, $rezim === 'ostry'); echo json_encode(['ok' => true, 'klic' => $n['klic']]);
     /* rodic necekej na postovni server */
     if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+    if (!empty($n['nova'])) st_akce('objednavka');
     if (!empty($n['nova'])) try { es_potvrd($n, $o, $rezim === 'ostry', es_web() . "/objednavka.html#{$n['klic']}"); } catch (Throwable $e) { error_log('objednavka: ' . $e->getMessage()); }
 } catch (Throwable $e) {
     if (!$e instanceof Chyba) error_log('objednavka: ' . $e->getMessage());

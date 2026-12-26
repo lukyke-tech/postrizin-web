@@ -42,7 +42,7 @@ if($('novs')){const n=RAD([...AK.map(x=>({...x,h:'a-'+x.id})),...CL.map(x=>({...
 if(!n.length||Date.now()-new Date(n[0].datum)>90*864e5)$('aktuality').hidden=true;
 $('novs').innerHTML=n.map(x=>`<a class="nov" href="napsali.html#${X(x.h)}"><img src="${IM(x.obrazek)}" alt="" loading="lazy"><p class="mut">${X(DT(x))}</p><h3>${X(x.nadpis)}</h3></a>`).join('')}
 document.querySelectorAll('.prt').forEach(e=>e.innerHTML=O.partneri.filter(x=>!x.skryte).map(x=>{let u=OK(x.odkaz);if(/^https?:/i.test(u)&&!/utm_/.test(u)){try{const y=new URL(u);[['source','skpostrizin.cz'],['medium','referral'],['campaign','partneri']].forEach(([k,v])=>y.searchParams.set('utm_'+k,v));u=y.href}catch{}}
-return`<${x.odkaz?`a href="${X(u)}"${VEN(u)}`:'div'} class="card"><img class="${X(x.styl)}" src="${IM(x.logo)}" alt="" loading="lazy"><b>${X(x.nazev)}</b></${x.odkaz?'a':'div'}>`}).join(''));
+return`<${x.odkaz?`a href="${X(u)}"${VEN(u)} data-par="${X(x.nazev)}"`:'div'} class="card"><img class="${X(x.styl)}" src="${IM(x.logo)}" alt="" loading="lazy"><b>${X(x.nazev)}</b></${x.odkaz?'a':'div'}>`}).join(''));
 /* e-shop: otevrene objednavky, pod nimi ty, ktere se teprve otevrou */
 /* e-shop: vyber zbozi a objednavka. Cenu i dostupnost vzdy znovu overi server (objednat.php). */
 const kc=n=>n.toLocaleString('cs-CZ')+' Kč',CENA=(k,b)=>b?(k?kc(k)+' a '+KUS(b)+' bez ceny':'Cenu upřesníme'):kc(k),KUS=n=>n+(n==1?' kus':n<5?' kusy':' kusů'),VR=z=>RD(z.velikosti).map(v=>{const[a,...b]=v.split('|').map(q=>q.trim());return[a,b.join(' ')]}).filter(v=>v[0]);
@@ -128,5 +128,8 @@ if(location.hash.length>1&&!['/tabulky.html'].some(p=>location.pathname.endsWith
 /* odkazy mimo webu do noveho okna */
 const von=()=>document.querySelectorAll('a[href^="http"]:not([target])').forEach(a=>{a.target='_blank';a.rel='noopener'});von();addEventListener('hashchange',von);
 if(/[?&]nahled=1/.test(location.search)&&window.NAHLED)document.body.insertAdjacentHTML('beforeend','<div class="nahl">Náhled. Na webu to zatím není, uložte změnu v administraci.</div>');
+/* navstevnost bez cookies: posle se jen stranka a jmeno webu, odkud clovek prisel */
+if(/^https?:$/.test(location.protocol)&&!/github\.io$/.test(location.hostname)&&!window.NAHLED&&!navigator.webdriver){const s=location.pathname.split('/').pop(),poc=d=>fetch('pocitadlo.php',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-Formular':'1'},body:JSON.stringify(d)}).catch(()=>{});let o='';try{o=new URL(document.referrer).hostname;if(o==location.hostname)o=''}catch{}
+poc({s,o});const kl=e=>{const a=e.button<2&&e.target.closest?.('a[data-par]');if(a)poc({s,p:a.dataset.par})};document.addEventListener('click',kl,true);document.addEventListener('auxclick',kl,true)}
 /* obsah je hotovy, muze se ukazat naraz (style.css) */
 document.body.classList.add('ok');

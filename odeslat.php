@@ -11,7 +11,7 @@ try {
     /* pole, ktere clovek nevidi; roboti ho vyplni a dostanou stejnou odpoved */
     if (($d['web'] ?? '') !== '') $ven(200, ['ok' => true, 'rezim' => $rezim]);
     $z = zprava_over($d); brzda('form|' . ($_SERVER['REMOTE_ADDR'] ?? ''), 6, true); brzda('form', 60, true);
-    ignore_user_abort(true); @set_time_limit(90); zprava_prijmi($z); $ven(200, ['ok' => true, 'rezim' => $rezim]);
+    ignore_user_abort(true); @set_time_limit(90); zprava_prijmi($z); st_akce($z['typ'] === 'prihlaska' ? 'prihlaska' : 'zprava'); $ven(200, ['ok' => true, 'rezim' => $rezim]);
 } catch (Throwable $e) {
     if (!$e instanceof Chyba) error_log('formular: ' . $e->getMessage());
     $ven($e instanceof Chyba ? 400 : 500, ['ok' => false, 'chyba' => $e instanceof Chyba ? $e->getMessage() : 'Odeslání se nepovedlo. Zkuste to prosím znovu, nebo nám zavolejte.']);
