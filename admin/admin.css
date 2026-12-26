@@ -22,3 +22,4 @@ input:not([type=checkbox]):not([type=file]),select,textarea{font:inherit;width:1
 .upoz{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#fff3c4}.zpr p{margin:4px 0 0}.zpr .txt{white-space:pre-wrap;overflow-wrap:anywhere}.zpr p.zl{color:#a32020}.cesty{display:grid;gap:10px}.cesta{display:grid;grid-template-columns:250px minmax(0,1fr) auto;gap:10px;align-items:center}.cesta label{display:flex;gap:8px;align-items:center;white-space:nowrap}@media(max-width:760px){.cesta{grid-template-columns:1fr;gap:4px;padding-bottom:10px;border-bottom:1px solid var(--line)}}
 .zpr a{color:#1f5a33}.zpr+.mut{margin-top:12px}
 .obsah>.mut+.upoz{margin-top:14px}
+.stav{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:600;background:#fdf0d2;color:#6b4a00}.stav.ok{background:#e6f3e3;color:#1f5a1a}

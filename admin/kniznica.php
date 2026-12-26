@@ -187,7 +187,11 @@ function ja(): ?array {
     if (!$u || empty($u['hash']) || !empty($u['vypnuty']) || ($u['rada'] ?? 0) !== ($_SESSION['rada'] ?? -1)) return null;
     return ['login' => (string)$l, 'jmeno' => $u['jmeno'], 'spravce' => !empty($u['spravce']), 'web' => smi($u, 'web'), 'zpravy' => smi($u, 'zpravy')];
 }
-function prihlas(string $l, array $u): void { session_regenerate_id(true); $_SESSION['kdo'] = $l; $_SESSION['rada'] = $u['rada'] ?? 0; $_SESSION['csrf'] = bin2hex(random_bytes(24)); }
+function prihlas(string $l, array $u): void { session_regenerate_id(true); $_SESSION['kdo'] = $l; $_SESSION['rada'] = $u['rada'] ?? 0; $_SESSION['csrf'] = bin2hex(random_bytes(24)); byl_tu($l); }
+/* kdy byl kdo naposledy ve sprave; zapisuje se nejvys jednou za hodinu a nesmi zastavit praci */
+function byl_tu(string $l): void {
+    try { if (time() - (ucty()[$l]['posledni'] ?? 0) >= 3600) zamek(function () use ($l) { $a = ucty(); if (isset($a[$l])) { $a[$l]['posledni'] = time(); zapis('ucty.json', $a); } }); } catch (Throwable) {}
+}
 /* fotky, ktere jsou ted nekde na webu, se nesmi smazat */
 function fotka_pouzita(string $f): bool { return str_contains((string)json_encode(obsah()['sekce'], JSON_UNESCAPED_SLASHES), "foto.php?f=$f"); }
 require __DIR__ . '/facr.php';

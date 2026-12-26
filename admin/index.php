@@ -23,6 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         /* odkaz do e-mailu se nesmi skladat z cizi adresy */
         $odkaz = function (string $t) use ($doma, $host): string { if (!$doma && !preg_match('/^((www|dev)\.)?skpostrizin\.cz$/Di', $host)) throw new Chyba('Otevřete správu webu na adrese klubu.'); return ($doma ? 'http' : 'https') . "://$host/admin/#pozvanka=$t"; };
         if (!$ja && !in_array($akce, $verejne, true)) { http_response_code(401); throw new Chyba('Přihlaste se prosím znovu.'); }
+        if ($ja) byl_tu($ja['login']);
         if (in_array($akce, ['ucty', 'pozvat', 'smazatucet', 'role', 'facrklic', 'posta', 'postauloz', 'postatest'], true) && !$ja['spravce']) { http_response_code(403); throw new Chyba('Tohle může jen správce.'); }
         /* vse, co neni vyjmenovane, patri k uprave webu */
         $zpr = in_array($akce, ['zpravy', 'zpravasmaz', 'zpravaznovu'], true);
@@ -108,7 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 prihlas($ja['login'], $u); $out['csrf'] = $_SESSION['csrf']; break;
             case 'ucty':
                 $out['role'] = ROLE;
-                foreach (ucty() as $l => $u) $out['ucty'][] = ['login' => (string)$l, 'jmeno' => $u['jmeno'], 'email' => $u['email'] ?? '', 'spravce' => !empty($u['spravce']), 'role' => role_uctu($u), 'stav' => !empty($u['vypnuty']) ? 'Vypnutý' : (!empty($u['pozvanka']) ? ($u['pozvankaDo'] > time() ? 'Čeká na nastavení hesla' : 'Odkaz vypršel') : 'Aktivní')]; break;
+                foreach (ucty() as $l => $u) $out['ucty'][] = ['login' => (string)$l, 'jmeno' => $u['jmeno'], 'email' => $u['email'] ?? '', 'spravce' => !empty($u['spravce']), 'role' => role_uctu($u), 'stav' => !empty($u['vypnuty']) ? 'Vypnutý' : (empty($u['hash']) ? (($u['pozvankaDo'] ?? 0) > time() ? 'Pozvánka čeká, platí do ' . date('j. n. H:i', $u['pozvankaDo']) : 'Pozvánka vypršela, pošlete nový odkaz') : 'Přijato, ' . (empty($u['posledni']) ? 'heslo má nastavené' : 'naposledy ve správě ' . date('j. n. Y H:i', $u['posledni']))), 'prijato' => !empty($u['hash']) && empty($u['vypnuty'])]; break;
             case 'pozvat':
                 $l = kontrola_loginu($s('login')); $t = bin2hex(random_bytes(24)); $novy = ($d['novy'] ?? false) === true; $jm = $novy ? kontrola_mena($s('jmeno')) : ''; $spr = ($d['spravce'] ?? false) === true; $role = $novy ? kontrola_roli($d['role'] ?? null, $spr) : [];
                 $url = $odkaz($t); $u = zamek(function () use ($l, $t, $novy, $jm, $spr, $role, $s) {
