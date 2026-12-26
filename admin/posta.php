@@ -64,7 +64,8 @@ function mail_telo(array $m): string {
     $a = 'a' . bin2hex(random_bytes(12)); $b = 'b' . bin2hex(random_bytes(12)); $c = fn($t) => chunk_split(base64_encode($t), 76, "\r\n");
     $cast = fn($typ, $t, $dalsi = '') => "Content-Type: $typ\r\nContent-Transfer-Encoding: base64\r\n$dalsi\r\n" . $c($t);
     return "Content-Type: multipart/related; boundary=\"$a\"\r\n\r\n--$a\r\nContent-Type: multipart/alternative; boundary=\"$b\"\r\n\r\n--$b\r\n" . $cast('text/plain; charset=UTF-8', $m['text'])
-        . "--$b\r\n" . $cast('text/html; charset=UTF-8', $m['html']) . "--$b--\r\n--$a\r\n" . $cast('image/png; name="znak.png"', (string)file_get_contents(KOREN . '/logo-mail.png'), "Content-ID: <znak>\r\nContent-Disposition: inline; filename=\"znak.png\"\r\n") . "--$a--\r\n";
+        . "--$b\r\n" . $cast('text/html; charset=UTF-8', $m['html']) . "--$b--\r\n--$a\r\n" . $cast('image/png; name="znak.png"', (string)file_get_contents(KOREN . '/logo-mail.png'), "Content-ID: <znak>\r\nContent-Disposition: inline; filename=\"znak.png\"\r\n")
+        . (isset($m['qr']) ? "--$a\r\n" . $cast('image/png; name="qr-platba.png"', $m['qr'], "Content-ID: <qr>\r\nContent-Disposition: inline; filename=\"qr-platba.png\"\r\n") : '') . "--$a--\r\n";
 }
 /* text z administrace bez znacek pro web */
 function mail_radky(string $t): array {
