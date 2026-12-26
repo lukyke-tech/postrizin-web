@@ -207,7 +207,7 @@ window.OBSAH=
    "poznamka": "Hrály tři naše týmy, bez pořadí.",
    "zapasy": "",
    "odkaz": "",
-   "obrazek": "",
+   "obrazek": "turnaj-kralupy-mini.webp",
    "skryte": false
   },
   {
@@ -272,7 +272,7 @@ window.OBSAH=
    "poznamka": "Hrálo 18 týmů.",
    "zapasy": "",
    "odkaz": "",
-   "obrazek": "",
+   "obrazek": "turnaj-melnik-hala.webp",
    "skryte": false
   },
   {
