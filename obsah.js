@@ -170,6 +170,7 @@ window.OBSAH=
    "odkaz": "https://www.naseturnaje.cz/TournamentView?Tournament=aMP57uVMZGbrsuaG&View=2",
    "obrazek": "turnaj-vanoce-melnik.webp",
    "obrazek2": "turnaj-vanoce-melnik-2.webp",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -184,6 +185,7 @@ window.OBSAH=
    "odkaz": "",
    "obrazek": "turnaj-neratovice-mini.webp",
    "obrazek2": "turnaj-neratovice-mini-2.webp",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -198,6 +200,7 @@ window.OBSAH=
    "odkaz": "https://www.naseturnaje.cz/TournamentView?Tournament=rX6HJIT7Xq3i39Cr&View=2",
    "obrazek": "turnaj-domaci-podzim.webp",
    "obrazek2": "turnaj-domaci-podzim-2.webp",
+   "obrazek3": "turnaj-domaci-podzim-3.webp",
    "skryte": false
   },
   {
@@ -211,7 +214,8 @@ window.OBSAH=
    "zapasy": "",
    "odkaz": "",
    "obrazek": "turnaj-kralupy-mini.webp",
-   "obrazek2": "",
+   "obrazek2": "turnaj-kralupy-mini-2.webp",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -226,6 +230,7 @@ window.OBSAH=
    "odkaz": "https://www.naseturnaje.cz/TournamentView?Tournament=pi0CWx8JbDBi4Ekr&View=2",
    "obrazek": "turnaj-psovka-zari.webp",
    "obrazek2": "",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -240,6 +245,7 @@ window.OBSAH=
    "odkaz": "",
    "obrazek": "turnaj-domaci-srpen.webp",
    "obrazek2": "",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -254,6 +260,7 @@ window.OBSAH=
    "odkaz": "",
    "obrazek": "",
    "obrazek2": "",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -268,6 +275,7 @@ window.OBSAH=
    "odkaz": "",
    "obrazek": "",
    "obrazek2": "",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -282,6 +290,7 @@ window.OBSAH=
    "odkaz": "",
    "obrazek": "turnaj-melnik-hala.webp",
    "obrazek2": "",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -296,6 +305,7 @@ window.OBSAH=
    "odkaz": "",
    "obrazek": "",
    "obrazek2": "",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -310,6 +320,7 @@ window.OBSAH=
    "odkaz": "",
    "obrazek": "turnaj-odolena-voda.webp",
    "obrazek2": "",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -324,6 +335,7 @@ window.OBSAH=
    "odkaz": "",
    "obrazek": "turnaj-neratovice-prosinec.webp",
    "obrazek2": "",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -338,6 +350,7 @@ window.OBSAH=
    "odkaz": "",
    "obrazek": "turnaj-neratovice-u8-28.webp",
    "obrazek2": "",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -352,6 +365,7 @@ window.OBSAH=
    "odkaz": "",
    "obrazek": "turnaj-neratovice-u8-21.webp",
    "obrazek2": "",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -366,6 +380,7 @@ window.OBSAH=
    "odkaz": "https://tournifyapp.com/live/cupkarlstejn/standings",
    "obrazek": "turnaj-karlstejn.webp",
    "obrazek2": "",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -380,6 +395,7 @@ window.OBSAH=
    "odkaz": "",
    "obrazek": "",
    "obrazek2": "",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -394,6 +410,7 @@ window.OBSAH=
    "odkaz": "",
    "obrazek": "turnaj-kralupy.webp",
    "obrazek2": "",
+   "obrazek3": "",
    "skryte": false
   },
   {
@@ -408,6 +425,7 @@ window.OBSAH=
    "odkaz": "",
    "obrazek": "",
    "obrazek2": "",
+   "obrazek3": "",
    "skryte": false
   }
  ],
