@@ -483,7 +483,8 @@ window.OBSAH=
  "nohejbal": {
   "text": "Hrajeme pro radost a žízeň! Trefíte se do balonu? Přidat se k nám můžete kdykoli.",
   "turnaje": "Pořádáme dva turnaje ročně: 8. 5. a 28. 9. (svatováclavský).",
-  "vede": "",
+  "vede": "Roman Tuček",
+  "obrazek": "nohejbal.webp",
   "leto": [
    {
     "den": 2,
