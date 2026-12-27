@@ -6,7 +6,7 @@ $klic = fn(string $k): string => is_string($_GET[$k] ?? null) ? $_GET[$k] : '';
 $tym = $tymy[$klic('id')] ?? ''; $vysledky = $tymy[$klic('oddil')] ?? '';
 $kam = match (basename($_SERVER['SCRIPT_NAME'], '.php')) {
     'oddil' => $klic('id') === 'nohejbal' ? 'nohejbal.html' : ($tym === 'muzi' ? 'muzi.html' : ($tym ? "tym-$tym.html" : '#tymy')),
-    'vysledky' => 'tabulky.html' . ($vysledky ? "#$vysledky" : ''),
+    'vysledky' => $vysledky === 'mini' ? 'tym-mini.html' : 'tabulky.html' . ($vysledky ? "#$vysledky" : ''),
     'o-klubu' => 'o-klubu.html',
     'treninky' => '#tymy',
     'clenske-prispevky' => 'prispevky.html',
