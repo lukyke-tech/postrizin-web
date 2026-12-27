@@ -19,6 +19,7 @@ try {
     if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
     if (!empty($n['nova'])) st_akce('objednavka');
     if (!empty($n['nova'])) try { es_potvrd($n, $o, $rezim === 'ostry', es_web() . "/objednavka.html#{$n['klic']}"); } catch (Throwable $e) { error_log('objednavka: ' . $e->getMessage()); }
+    if (!empty($n['nova'])) try { es_upozorni($n, $o, $rezim === 'ostry'); } catch (Throwable $e) { error_log('objednavka: ' . $e->getMessage()); }
 } catch (Throwable $e) {
     if (!$e instanceof Chyba) error_log('objednavka: ' . $e->getMessage());
     $ven($e instanceof Chyba ? 400 : 500, ['ok' => false, 'chyba' => $e instanceof Chyba ? $e->getMessage() : 'Objednávku se nepovedlo uložit. Zkuste to prosím znovu, nebo nám zavolejte.']);
