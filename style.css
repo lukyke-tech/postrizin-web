@@ -153,3 +153,5 @@ footer .w .aut{grid-column:1/-1;border-top:1px solid #ffffff33;padding-top:16px;
 .ph p{text-wrap:balance}.prt .card{white-space:normal}.tys h2 a{display:inline-flex;align-items:center;min-height:44px}#msg.e{margin:6px 0 0}
 @media(min-width:761px){.nb>#prihlaska{position:sticky;top:92px}}
 @media(max-width:360px){.tb th,.tb td{padding-inline:3px;font-size:14px}.usp li{gap:10px}.um{width:36px;height:36px;font-size:17px}.tf{width:64px}}
+/* pruh na dev a v nahledech, na hlavni adrese se neukaze */
+.zkus{margin:0;padding:9px 16px;background:#ffd84d;color:#16201a;text-align:center;font-size:15px;line-height:1.4}.zkus a{color:inherit;font-weight:700;text-decoration:underline}
