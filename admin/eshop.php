@@ -196,7 +196,7 @@ function es_ceny(array $d, string $kdo): int {
     });
 }
 
-/* --- e-maily o objednavce: odchazeji jen z administrace, vzdy az po kontrole prijemcu --- */
+/* --- e-maily o objednavce: z administrace pri ulozeni nebo hromadne; Platba prijata odejde sama, kdyz platba presne sedi (platby.php) --- */
 const ES_MAILY = [
     'platba' => ['Platba', 'vaše objednávka je připravená k zaplacení. Stačí naskenovat QR kód v aplikaci banky.'],
     'prijato' => ['Platba přijata', 'děkujeme, vaše platba dorazila.'],

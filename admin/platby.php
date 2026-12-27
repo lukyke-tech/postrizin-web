@@ -36,19 +36,21 @@ function fio_radky(string $t): array {
 function fio_kc(int $hal): string { return number_format($hal / 100, $hal % 100 ? 2 : 0, ',', "\u{a0}") . "\u{a0}Kč"; }
 /* Kazda platba se zapise jednou. Zaplaceno se oznaci, jen kdyz soucet sedi presne; ostatni rozhodne clovek. */
 function fio_sparuj(array $radky): int {
-    $n = 0;
+    $n = 0; $hotove = [];
     foreach ($radky as $p) {
         $vs = preg_match('/^\d{6,9}$/D', $p['vs']) ? $p['vs'] : (preg_match('/\bESHOP (\d{6,9})\b/i', $p['zprava'], $m) ? $m[1] : ''); if ($vs === '') continue;
-        $n += estrans(esdb(), function () use ($p, $vs): int {
+        $n += estrans(esdb(), function () use ($p, $vs, &$hotove): int {
             $o = esql('SELECT * FROM objednavky WHERE cislo = ? AND ostra = 1', [(int)$vs])->fetch();
             if (!$o || $p['den'] < date('Y-m-d', $o['cas']) || esql('INSERT OR IGNORE INTO platby (otisk, objednavka, den, castka) VALUES (?, ?, ?, ?)', [$p['otisk'], $o['id'], $p['den'], $p['castka']])->rowCount() !== 1) return 0;
             $s = es_celkem(esql('SELECT ks, cena FROM polozky WHERE objednavka = ?', [$o['id']])->fetchAll()); $je = (int)esql('SELECT SUM(castka) FROM platby WHERE objednavka = ?', [$o['id']])->fetchColumn();
             $sedi = !$s['bezCeny'] && $je === $s['celkem'] * 100 && $o['stav'] !== 'storno';
             es_udalost($o['id'], 'Banka', 'Platba ' . fio_kc($p['castka']) . ' z ' . date('j. n. Y', strtotime($p['den'])) . ($sedi ? '' : ($o['stav'] === 'storno' ? ', objednávka je stornovaná' : ', nesedí s cenou objednávky')));
-            if ($sedi && !$o['zaplaceno']) { esql('UPDATE objednavky SET zaplaceno = 1 WHERE id = ?', [$o['id']]); es_udalost($o['id'], 'Banka', 'Označeno jako zaplacené'); }
+            if ($sedi && !$o['zaplaceno']) { esql('UPDATE objednavky SET zaplaceno = 1 WHERE id = ?', [$o['id']]); es_udalost($o['id'], 'Banka', 'Označeno jako zaplacené'); $hotove[] = $o['id']; }
             return 1;
         });
     }
+    /* presne zaplacene hned dostane e-mail; chyba posty kontrolu plateb nezastavi a je v historii objednavky */
+    foreach ($hotove as $id) try { es_hromadne(['ids' => [$id], 'co' => 'prijato', 'nanecisto' => false], 'Web', es_web()); } catch (Throwable $e) { error_log('eshop, platba prijata: ' . $e->getMessage()); }
     return $n;
 }
 function fio_zkontroluj(bool $hned = false): int {
