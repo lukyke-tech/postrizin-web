@@ -738,7 +738,7 @@ window.OBSAH=
   },
   {
    "id": "p3",
-   "nazev": "Tifik, GPS obojek pro psa",
+   "nazev": "Tifik, chytrý obojek pro psy",
    "odkaz": "https://www.tifik.com/cs/",
    "logo": "tifik.svg",
    "styl": "siroke",
