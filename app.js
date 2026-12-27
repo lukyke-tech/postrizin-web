@@ -32,7 +32,7 @@ document.querySelectorAll('[data-t]').forEach(e=>{const v=O.texty[e.dataset.t];i
 document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k,v=K[k];if(!v)return;e.textContent=v;if(k=='telefon')e.href=TEL(v);if(k=='email')e.href='mailto:'+v;if(k=='ucet')e.href='https://ib.fio.cz/ib/transparent?a='+v.split('/')[0].replace(/\D/g,'')});
 const INI=j=>X(j.split(/\s+/).filter(Boolean).map(x=>x[0]).slice(0,2).join('').toUpperCase());
 if($('stz'))$('stz').textContent=K.seftrener.split(/\s+/).map(x=>x[0]).join('').slice(0,2);
-if($('trl'))$('trl').innerHTML=O.tymy.map(t=>`<section class="card"><h2><a href="${t.id=='muzi'?'muzi':'tym-'+t.id}.html">${X(t.nazev)}</a></h2><ul class="lid">${[t.trener,...RD(t.dalsi)].map((j,n)=>`<li><div class="pf" aria-hidden="true">${INI(j)}</div><b>${X(j)}<small>${n?'Asistent trenéra':'Hlavní trenér'}</small></b></li>`).join('')}</ul></section>`).join('');
+if($('trl'))$('trl').innerHTML=O.tymy.map(t=>`<section class="card"><h2><a href="${t.id=='muzi'?'muzi':'tym-'+t.id}.html">${X(t.nazev)}</a></h2><ul class="lid">${[t.trener,...RD(t.dalsi)].map((r,n)=>{const[,j,f]=/^([^,]*),?\s*(.*)$/.exec(r);return`<li><div class="pf" aria-hidden="true">${INI(j)}</div><b>${X(j)}<small>${n?'Asistent trenéra':'Hlavní trenér'}${f?', '+X(f):''}</small></b></li>`}).join('')}</ul></section>`).join('');
 if($('faq'))$('faq').innerHTML=O.otazky.filter(x=>!x.skryte).map(x=>`<details><summary>${X(x.otazka)}<i class="ti ti-plus" aria-hidden="true"></i></summary><div>${F(x.odpoved)}</div></details>`).join('');
 /* souteze: mladez podle administrace, muzi jsou v ni posledni; stare vysledky si server obnovi na pozadi */
 if(window.OBNOV)addEventListener('load',()=>fetch('vysledky-obnov.php',{method:'POST'}).catch(()=>{}));

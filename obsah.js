@@ -600,7 +600,7 @@ window.OBSAH=
      "misto": "travnaté hřiště Postřižín"
     }
    ],
-   "dalsi": "Petr Bulla\nJaromír Kobylka\nPavel Neuman",
+   "dalsi": "Petr Bulla\nJaromír Kobylka\nPavel Neuman, trenér brankářů",
    "zpravy": "Adam Kroupa"
   },
   {
@@ -649,7 +649,7 @@ window.OBSAH=
      "misto": "travnaté hřiště Postřižín"
     }
    ],
-   "dalsi": "Petr Bulla\nJaromír Kobylka\nPavel Neuman",
+   "dalsi": "Petr Bulla\nJaromír Kobylka\nPavel Neuman, trenér brankářů",
    "zpravy": "Adam Kroupa"
   },
   {
