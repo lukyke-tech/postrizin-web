@@ -1974,7 +1974,7 @@ window.OBSAH=
    ],
    "dodani": "",
    "platba": "qr",
-   "poznamka": "",
+   "poznamka": "Čepici dostanete od trenéra na tréninku. Až bude připravená, dáme vám vědět e-mailem.",
    "treneri": false,
    "skryte": false
   },
