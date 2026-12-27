@@ -116,6 +116,19 @@ function es_potvrd(array $n, array $o, bool $ostra, string $odkaz): void {
         es_udalost($n['id'], 'Web', $ostre ? 'Potvrzení odesláno e-mailem' : 'Potvrzení odesláno na zkušební adresu');
     } catch (Throwable $e) { error_log('objednavka, potvrzeni: ' . $e->getMessage()); es_udalost($n['id'], 'Web', 'Potvrzení e-mailem se nepovedlo odeslat'); }
 }
+/* upozorneni tomu, kdo objednavky vyrizuje (Posta a prijemci); objednavka plati, i kdyz neodejde */
+function es_upozorni(array $n, array $o, bool $ostra): void {
+    $c = posta(); $ostre = $ostra && $c['ostry'] === true; $cil = posta_cil('eshop', $c); $s = es_celkem($o['polozky']); $nad = "Nová objednávka č. {$n['cislo']}"; $web = es_web() . '/admin/';
+    $rad = array_map(fn($p) => "{$p['ks']} × {$p['nazev']}, {$p['varianta']}", $o['polozky']); $celkem = $s['bezCeny'] ? 'cenu upřesníme' : es_kc($s['celkem']);
+    $u = ['Jméno' => $o['jmeno'], 'Tým' => $o['tym'], 'Hráč' => $o['hrac'], 'E-mail' => $o['email'], 'Telefon' => $o['telefon'], 'Celkem' => $celkem, 'Vzkaz' => $o['vzkaz']]; $u = array_filter($u, fn($x) => $x !== '');
+    try {
+        smtp_posli($c, [['komu' => posta_komu($cil, $ostre, $c), 'predmet' => ($ostre ? '' : '[TEST] ') . $nad, 'odpoved' => $ostre ? $o['email'] : $c['test'],
+            'text' => ($ostre ? '' : "ZKUŠEBNÍ PROVOZ\nV ostrém provozu by šlo: " . implode(', ', $cil) . "\n\n") . "$nad\n- " . implode("\n- ", $rad) . "\n\n" . implode("\n", array_map(fn($a, $b) => "$a: $b", array_keys($u), $u)) . "\n\nObjednávky najdete ve správě webu:\n$web",
+            'html' => mail_obal($nad, '<ul style="margin:0 0 14px;padding-left:20px">' . implode('', array_map(fn($x) => '<li>' . mail_e($x) . '</li>', $rad)) . '</ul><table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+                . implode('', array_map(fn($a, $b) => '<tr><td style="padding:9px 14px 9px 0;border-bottom:1px solid #d9e6d6;color:#536158;width:84px;vertical-align:top">' . $a . '</td><td style="padding:9px 0;border-bottom:1px solid #d9e6d6">' . mail_e($b) . '</td></tr>', array_keys($u), $u))
+                . '</table><p style="margin:22px 0 0"><a href="' . mail_e($web) . '" style="display:inline-block;background:#2e7322;color:#ffffff;text-decoration:none;font-weight:bold;border-radius:10px;padding:13px 24px">Otevřít správu</a></p>', $ostre, $cil)]]);
+    } catch (Throwable $e) { error_log('objednavka, upozorneni: ' . $e->getMessage()); es_udalost($n['id'], 'Web', 'Upozornění správci se nepovedlo odeslat'); }
+}
 /* co vidi rodic pres soukromy odkaz; kontakty ani interni poznamka tu nejsou */
 function es_verejna(string $klic): array {
     $o = preg_match('/^[a-f0-9]{32}$/D', $klic) ? esql('SELECT * FROM objednavky WHERE klic = ?', [$klic])->fetch() : false;
