@@ -16,8 +16,6 @@ try {
     } catch (Throwable $e) { error_log('facr: ' . $e->getMessage()); }
     if ($r = posta_rezim()) echo "window.FORM='$r';";
     if (isset($s['kola']) || isset($s['zbozi'])) $s = es_pro($s + ['kola' => vychozi()['kola'], 'zbozi' => vychozi()['zbozi']], $trener || $n);
-    /* vypnuty e-shop: zbozi ani ceny se verejne neposilaji */
-    if (empty(($s['eshop'] ?? vychozi()['eshop'])['zapnuto']) && !$trener && !$n) $s['zbozi'] = $s['kola'] = [];
     if (!empty($s['nohejbal']['skryte'])) $s['nohejbal'] = ['skryte' => true];
     foreach ($s as &$x) if (array_is_list($x)) $x = array_values(array_filter($x, fn($p) => empty($p['skryte'])));
     unset($x);

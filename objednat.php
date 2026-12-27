@@ -9,7 +9,6 @@ try {
     if (!is_array($d)) throw new Chyba('Objednávku se nepovedlo přečíst. Obnovte stránku.');
     if (isset($d['klic'])) $ven(200, ['ok' => true, 'objednavka' => es_verejna(is_string($d['klic']) ? $d['klic'] : '')]);
     $rezim = posta_rezim(); if ($rezim === '') throw new Chyba('Objednávky zatím nejsou zapnuté.');
-    if (empty(obsah()['sekce']['eshop']['zapnuto'])) throw new Chyba('E-shop teď není otevřený.');
     if (($d['web'] ?? '') !== '') throw new Chyba('Objednávku se nepovedlo odeslat. Zavolejte nám prosím.');
     if (is_string($d['pokus'] ?? null) && ($x = es_znovu($d['pokus']))) $ven(200, ['ok' => true, 'klic' => $x['klic']]);
     $tr = false; if (isset($_COOKIE['skp_admin'])) { sezeni(); $tr = !empty(ja()['trener']); session_write_close(); }
