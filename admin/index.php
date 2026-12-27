@@ -31,6 +31,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $esh = in_array($akce, ['objednavky', 'objzmen', 'objsmaz', 'objnova', 'objceny', 'objhrom', 'objexcel', 'objplatby', 'objzalohy', 'objzaloha', 'objobnov'], true);
         if ($esh && !$ja['eshop']) { http_response_code(403); throw new Chyba('K objednávkám nemáte přístup.'); }
         if (!$zpr && !$esh && !in_array($akce, [...$verejne, 'odhlasit', 'heslo', 'mujemail', 'ucty', 'pozvat', 'smazatucet', 'role', 'posta', 'postauloz', 'postatest'], true) && !$ja['web']) { http_response_code(403); throw new Chyba('K úpravám webu nemáte přístup.'); }
+        /* na klubovy e-mail chodi zpravy a na ucet platby, proto je smi zmenit jen spravce */
+        $jenSpravce = function (string $sekce, $data) use ($ja): void {
+            if ($sekce !== 'kontakt' || $ja['spravce']) return; $n = zkontroluj('kontakt', $data); $t = obsah()['sekce']['kontakt'];
+            if ($n['email'] !== $t['email'] || $n['ucet'] !== $t['ucet']) { http_response_code(403); throw new Chyba('E-mail klubu a číslo účtu může změnit jen správce.'); }
+        };
         $out = [];
         switch ($akce) {
             case 'prihlasit':
@@ -70,13 +75,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             case 'mujemail':
                 brzda('zmena|' . $ja['login'], 5, false);
                 if (!password_verify($s('heslo'), ucty()[$ja['login']]['hash'])) { brzda('zmena|' . $ja['login'], 5, true); throw new Chyba('Současné heslo nesedí.'); }
-                zamek(function () use ($ja, $s) { $a = ucty(); $e = kontrola_mailu_uctu($s('email'), $ja['login'], $a); if ($e === '') throw new Chyba('Vyplňte e-mail.'); $a[$ja['login']]['email'] = $e; unset($a[$ja['login']]['obnova'], $a[$ja['login']]['obnovaDo']); zapis('ucty.json', $a); }); break;
+                zamek(function () use ($ja, $s) { $a = ucty(); $e = kontrola_mailu_uctu($s('email'), $ja['login'], $a); if ($e === '') throw new Chyba('Vyplňte e-mail.'); $a[$ja['login']]['email'] = $e; unset($a[$ja['login']]['obnova'], $a[$ja['login']]['obnovaDo'], $a[$ja['login']]['pozvanka'], $a[$ja['login']]['pozvankaDo']); zapis('ucty.json', $a); }); break;
             case 'odhlasit': $_SESSION = []; session_destroy(); break;
             case 'data':
                 $f = []; foreach (glob(data_slozka() . '/foto/*') as $x) $f[filemtime($x) . basename($x)] = 'foto.php?f=' . basename($x); krsort($f);
                 $k = array_map('basename', glob(KOREN . '/kresba-*.svg'));
                 $out = obsah() + ['schema' => schema(), 'kresby' => $k, 'fotky' => array_slice(array_values($f), 0, 60)]; break;
             case 'ulozit':
+                $jenSpravce($s('sekce'), $d['data'] ?? null);
                 $out['verze'] = uloz($s('sekce'), $d['data'] ?? null, is_int($d['verze'] ?? null) ? $d['verze'] : -1, $ja['jmeno'], trim(preg_replace('/\p{C}/u', '', $s('co')) ?? '')); break;
             case 'historie':
                 $h = glob(data_slozka() . '/historie/*.json'); rsort($h); $sch = schema();
@@ -84,6 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             case 'vratit':
                 if (!preg_match('/^\d{8}-\d{6}-\d{6}$/D', $s('id'))) throw new Chyba('Neplatná verze.');
                 $z = cti('historie/' . $s('id') . '.json', []); if (!$z) throw new Chyba('Tato verze už není uložená.');
+                $jenSpravce($z['sekce'], $z['pred']);
                 $out['verze'] = uloz($z['sekce'], $z['pred'], is_int($d['verze'] ?? null) ? $d['verze'] : -1, $ja['jmeno'], 'Vrácení změny z ' . date('j. n. H:i', strtotime($z['cas']))); break;
             case 'nahled':
                 $_SESSION['nahled'] = ['sekce' => $s('sekce'), 'data' => zkontroluj($s('sekce'), $d['data'] ?? null)]; break;
@@ -119,7 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 brzda('zmena|' . $ja['login'], 5, false);
                 if (!password_verify($s('stare'), ucty()[$ja['login']]['hash'])) { brzda('zmena|' . $ja['login'], 5, true); throw new Chyba('Současné heslo nesedí.'); }
                 $hash = kontrola_hesla($s('nove'));
-                $u = zamek(function () use ($ja, $hash) { $a = ucty(); $a[$ja['login']]['hash'] = $hash; $a[$ja['login']]['rada']++; unset($a[$ja['login']]['obnova'], $a[$ja['login']]['obnovaDo']); zapis('ucty.json', $a); return $a[$ja['login']]; });
+                $u = zamek(function () use ($ja, $hash) { $a = ucty(); $a[$ja['login']]['hash'] = $hash; $a[$ja['login']]['rada']++; unset($a[$ja['login']]['obnova'], $a[$ja['login']]['obnovaDo'], $a[$ja['login']]['pozvanka'], $a[$ja['login']]['pozvankaDo']); zapis('ucty.json', $a); return $a[$ja['login']]; });
                 prihlas($ja['login'], $u); $out['csrf'] = $_SESSION['csrf']; break;
             case 'ucty':
                 $out['role'] = ROLE;
@@ -136,7 +143,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             case 'role':
                 $l = $s('login'); if ($l === $ja['login']) throw new Chyba('Vlastní přístup si změnit nemůžete. Požádejte druhého správce.');
                 $spr = ($d['spravce'] ?? false) === true; $role = kontrola_roli($d['role'] ?? null, $spr);
-                zamek(function () use ($l, $spr, $role, $s) { $a = ucty(); if (!isset($a[$l])) throw new Chyba('Účet neexistuje.'); $e = kontrola_mailu_uctu($s('email'), $l, $a); if ($e !== ($a[$l]['email'] ?? '')) unset($a[$l]['obnova'], $a[$l]['obnovaDo']); $a[$l]['email'] = $e; $a[$l]['spravce'] = $spr; $a[$l]['role'] = $role; zapis('ucty.json', $a); }); break;
+                zamek(function () use ($l, $spr, $role, $s) { $a = ucty(); if (!isset($a[$l])) throw new Chyba('Účet neexistuje.'); $e = kontrola_mailu_uctu($s('email'), $l, $a); if ($e !== ($a[$l]['email'] ?? '')) unset($a[$l]['obnova'], $a[$l]['obnovaDo'], $a[$l]['pozvanka'], $a[$l]['pozvankaDo']); $a[$l]['email'] = $e; $a[$l]['spravce'] = $spr; $a[$l]['role'] = $role; zapis('ucty.json', $a); }); break;
             case 'smazatucet': /* v historii zmen zustane jmeno, ucet zmizi uplne */
                 $l = $s('login'); if ($l === $ja['login']) throw new Chyba('Vlastní účet si smazat nemůžete.');
                 zamek(function () use ($l) { $a = ucty(); if (!isset($a[$l])) throw new Chyba('Účet neexistuje.'); unset($a[$l]); zapis('ucty.json', $a); }); break;

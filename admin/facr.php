@@ -41,7 +41,10 @@ function facr_stahni(bool $hned = false): array {
                 usleep(150000);
             }
             if ($chyb) throw new Chyba("Část výsledků se nestáhla ($chyb). Zkusíme to znovu.");
-            $d = ['cas' => time(), 'pokus' => time(), 'chyba' => '', 'souteze' => $nove];
+            /* v lete ma nova sezona jeste prazdne souteze; do prvniho vysledku nechame na webu tu minulou */
+            $stary = $d['rok'] ?? $rok; $hralo = (bool)array_filter($nove, fn($l) => (bool)array_filter($l['zapasy'], fn($z) => $z['gd'] !== null));
+            if ($d['souteze'] && (!$nove || ($rok > $stary && !$hralo))) { $nove = $d['souteze']; $rok = $stary; }
+            $d = ['cas' => time(), 'pokus' => time(), 'chyba' => '', 'rok' => $rok, 'souteze' => $nove];
         } catch (Chyba $e) { $d['chyba'] = $e->getMessage(); if ($nove ?? []) $d['souteze'] = $nove; }
         zapis('facr.json', $d); return $d;
     } finally { flock($z, LOCK_UN); fclose($z); }
@@ -92,9 +95,10 @@ function facr_soutez(array $s, array $d): ?array {
 /* doplni nase vysledky a oficialni tabulku; rucne vlozene zapasy souperu zustavaji */
 function facr_dopln(array $souteze, array $d): array {
     if (!$d['souteze']) return $souteze;
+    $r = $d['rok'] ?? (int)date('Y', $d['cas']) - ((int)date('n', $d['cas']) < 7 ? 1 : 0);
     foreach ($souteze as &$s) {
         if (!$l = facr_soutez($s, $d)) continue;
-        $nas = $s['jmeno']; $Z = $s['zapasy']; $znama = [];
+        $nas = $s['jmeno']; $Z = array_values(array_filter($s['zapasy'], fn($z) => $z['datum'] >= "$r-07-01")); /* zapasy z minulych sezon sem nepatri */ $znama = [];
         foreach ($Z as $z) foreach (['domaci', 'hoste'] as $k) if ($z[$k] !== $nas) $znama[$z[$k]] = 1;
         $pouzite = []; $G = [];
         foreach ($l['zapasy'] as $g) if (facr_nas($g['domaci']) || facr_nas($g['hoste'])) { $doma = facr_nas($g['domaci']); $G[] = ['doma' => $doma, 'souper' => $g[$doma ? 'hoste' : 'domaci']] + $g; }
@@ -120,7 +124,7 @@ function facr_dopln(array $souteze, array $d): array {
         $s['zapasy'] = $Z;
         if ($l['tabulka']) {
             $n = array_column($s['tabulka'], 'tym'); $s['tabulka'] = array_map(fn($t) => ['tym' => facr_nas($t['tym']) ? $nas : facr_nazev($t['tym'], $n)] + $t, $l['tabulka']);
-            $r = (int)date('Y', $d['cas']) - ((int)date('n', $d['cas']) < 7 ? 1 : 0); $s['cast'] = "Sezona $r/" . ($r + 1); if ($d['cas']) $s['stav'] = date('Y-m-d', $d['cas']);
+            $s['cast'] = "Sezona $r/" . ($r + 1); if ($d['cas']) $s['stav'] = date('Y-m-d', $d['cas']);
         }
     }
     return $souteze;

@@ -33,3 +33,5 @@ input:not([type=checkbox]):not([type=file]),select,textarea{font:inherit;width:1
 .graf{position:relative}.graf svg{display:block;width:100%;height:auto}.graf text{font-size:13px;fill:var(--mut)}.graf .mr{stroke:var(--line)}.graf .sl{fill:var(--g)}.graf .sl.akt{fill:var(--ink)}.graf .pl{fill:transparent}.tip{position:absolute;top:0;display:grid;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;pointer-events:none;white-space:nowrap}.tip[hidden]{display:none}.tip span{opacity:.85}
 @media(max-width:760px){.stg{grid-template-columns:minmax(0,1fr)}.dls{grid-template-columns:1fr 1fr}}
 .stav.poz{background:#fff1c2;color:#5c4300}.zal{list-style:none;margin:0;padding:0}.zal li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+
+.zkus{margin:0;padding:8px 16px;background:#ffd84d;color:#16201a;font-weight:700;text-align:center}

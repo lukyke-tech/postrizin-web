@@ -156,10 +156,10 @@ function zprava_odesli(string $id, bool $potvrdit): void {
         . ($z['text'] !== '' ? mail_ramecek('Zpráva', '<p style="margin:6px 0 0">' . mail_e($z['text']) . '</p>') : '') . '<p style="margin:20px 0 0;font-size:14px;color:#536158">Přišlo z webu ' . $kdy . '. ' . $odp . '</p>';
     $m = [['komu' => $komu, 'predmet' => $pr . $z['nazev'], 'text' => $t, 'html' => mail_obal($z['nazev'], $h, $ostre, $cil), 'odpoved' => $z['email']]];
     if ($potvrdit && $z['email'] !== '') try {
-        brzda('potvrzeni|' . strtolower($z['email']), 2, true);
+        brzda('potvrzeni|' . strtolower($z['email']), 2, true); brzda('potvrzeni', 100, true, true);
         /* jmeno ani text od odesilatele tu nejsou, aby pres nas nikdo neposilal cizim lidem vlastni vzkazy */
         $p = $z['typ'] === 'prihlaska'; $nad = $p ? 'Přihláška dorazila' : 'Zpráva dorazila'; $uvod = $p ? 'děkujeme, vaše přihláška k nám dorazila. Brzy se vám ozveme.' : 'děkujeme, vaše zpráva k nám dorazila. Brzy se vám ozveme.';
-        $dal = $p && $z['tym'] !== 'muzi' ? mail_radky($o['texty']['dal']) : []; $volej = "Kdyby to spěchalo, zavolejte na {$k['telefon']}.";
+        $dal = $p && !in_array($z['tym'], ['muzi', 'jiny'], true) ? mail_radky($o['texty']['dal']) : []; $volej = "Kdyby to spěchalo, zavolejte na {$k['telefon']}.";
         $m[] = ['komu' => posta_komu([$z['email']], $ostre, $c), 'predmet' => $pr . $nad . ', SK Postřižín', 'odpoved' => $ostre ? $k['email'] : $c['test'],
             'text' => $hl([$z['email']]) . "Dobrý den,\n\n$uvod\n\n" . ($dal ? "Co bude dál:\n- " . implode("\n- ", $dal) . "\n\n" : '') . "$volej\n\nSportovní zdar,\nSK Postřižín",
             'html' => mail_obal($nad, '<p style="margin:0 0 12px">Dobrý den,</p><p style="margin:0">' . $uvod . '</p>' . ($dal ? mail_ramecek('Co bude dál', '<ul style="margin:8px 0 0;padding-left:20px">' . implode('', array_map(fn($r) => '<li style="margin:4px 0">' . mail_e($r) . '</li>', $dal)) . '</ul>') : '') . '<p style="margin:20px 0 0">' . mail_e($volej) . '</p><p style="margin:16px 0 0">Sportovní zdar,<br>SK Postřižín</p>', $ostre, [$z['email']])];
@@ -168,9 +168,24 @@ function zprava_odesli(string $id, bool $potvrdit): void {
     if ($chyba === '' && isset($m[1])) try { smtp_posli($c, [$m[1]]); } catch (Chyba $e) { error_log('potvrzeni: ' . $e->getMessage()); }
     zamek(function () use ($f, $chyba, $komu) { $z = cti($f, []); if ($z) zapis($f, ['stav' => $chyba === '' ? 'odeslano' : 'chyba', 'chyba' => $chyba, 'komu' => $chyba === '' ? $komu : []] + $z); });
 }
-function zpravy_vse(): array { $o = []; foreach (glob(data_slozka() . '/zpravy/*.json') as $x) $o[] = cti('zpravy/' . basename($x), []); usort($o, fn($a, $b) => strcmp($b['id'], $a['id'])); return $o; }
+function zpravy_vse(): array { $o = []; foreach (glob(data_slozka() . '/zpravy/*.json') ?: [] as $x) try { if ($z = cti('zpravy/' . basename($x), [])) $o[] = $z; } catch (Chyba $e) { error_log('zpravy: ' . $e->getMessage()); } usort($o, fn($a, $b) => strcmp($b['id'], $a['id'])); return $o; }
 /* kazda zprava se 6 mesicu po prijeti smaze, jak slibujeme na strance o osobnich udajich */
 function zpravy_uklid(): void { foreach (zpravy_vse() as $z) if ($z['cas'] < strtotime('-6 months')) @unlink(data_slozka() . '/' . zprava_soubor($z['id'])); }
+/* vola pocitadlo navstev: uklid starych zprav a novy pokus o e-mail, ktery neodesel (nejvys jednou za hodinu, tri dny) */
+function posta_udrzba(): void {
+    try { zpravy_uklid(); } catch (Throwable $e) { error_log('zpravy, uklid: ' . $e->getMessage()); }
+    try {
+        $c = posta(); if (!posta_je($c) || $c['ostry'] !== true) return;
+        $id = zamek(function () {
+            foreach (array_reverse(zpravy_vse()) as $z) {
+                if ($z['stav'] === 'odeslano' || $z['ostry'] !== true || time() - $z['cas'] > 3 * 86400 || time() - max($z['cas'], $z['pokus'] ?? 0) < 3600) continue;
+                zapis(zprava_soubor($z['id']), ['pokus' => time()] + $z); return $z['id'];
+            }
+            return null;
+        });
+        if ($id !== null) { @set_time_limit(90); zprava_odesli($id, true); }
+    } catch (Throwable $e) { error_log('zpravy, novy pokus: ' . $e->getMessage()); }
+}
 /* cislo v menu: jen zpravy, u kterych e-mail neodesel */
 function zpravy_nove(): int { return count(array_filter(zpravy_vse(), fn($z) => $z['stav'] !== 'odeslano')); }
 function zpravy_ven(): array {

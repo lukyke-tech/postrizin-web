@@ -79,8 +79,8 @@ function zal_over(string $f): void {
     if (!$ok) throw new Chyba('Záloha je poškozená nebo ze starší verze webu.');
 }
 function zal_denni(): void {
-    $s = zal_slozka(); $f = $s . '/' . date('Y-m-d') . '.sqlite'; if (is_file($f) || !esql('SELECT COUNT(*) FROM objednavky')->fetchColumn()) return;
-    zal_kopie($f); /* stare se mazou, az kdyz je nova v poradku */
+    $s = zal_slozka(); $f = $s . '/' . date('Y-m-d') . '.sqlite'; 
+    if (!is_file($f) && esql('SELECT COUNT(*) FROM objednavky')->fetchColumn()) zal_kopie($f); /* kdyz se nova nepovede, stare zustanou */
     foreach (glob("$s/*.sqlite") ?: [] as $x) if (substr(basename($x), 0, 10) < date('Y-m-d', strtotime('-' . ZAL_DNI . ' days'))) @unlink($x);
 }
 function zal_seznam(): array {

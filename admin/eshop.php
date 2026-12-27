@@ -8,7 +8,7 @@ function esdb(): PDO {
     if (!extension_loaded('pdo_sqlite')) throw new Chyba('Na serveru chybí databáze SQLite.');
     $f = data_slozka() . '/eshop.sqlite';
     $x = new PDO("sqlite:$f", null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_TIMEOUT => 8]);
-    @chmod($f, 0600); $x->exec('PRAGMA foreign_keys = ON');
+    @chmod($f, 0600); $x->exec('PRAGMA foreign_keys = ON'); $x->exec('PRAGMA secure_delete = ON');
     if ((int)$x->query('PRAGMA user_version')->fetchColumn() < 1) estrans($x, function () use ($x) {
         /* AUTOINCREMENT: cislo smazane objednavky uz nikdo nedostane, je to variabilni symbol */
         $x->exec('CREATE TABLE IF NOT EXISTS objednavky (id INTEGER PRIMARY KEY AUTOINCREMENT, cislo INTEGER UNIQUE, klic TEXT NOT NULL UNIQUE, pokus TEXT NOT NULL UNIQUE, cas INTEGER NOT NULL, ostra INTEGER NOT NULL, kolo TEXT NOT NULL, kolo_nazev TEXT NOT NULL, platba TEXT NOT NULL, dodani TEXT NOT NULL, jmeno TEXT NOT NULL, email TEXT NOT NULL, telefon TEXT NOT NULL, hrac TEXT NOT NULL, tym TEXT NOT NULL, vzkaz TEXT NOT NULL, stav TEXT NOT NULL, zaplaceno INTEGER NOT NULL DEFAULT 0, poznamka TEXT NOT NULL DEFAULT \'\')');
