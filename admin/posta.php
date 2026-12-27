@@ -2,10 +2,11 @@
 /* Zpravy z formularu: ulozi se do web-data/zpravy a odeslou e-mailem.
    Dokud neni zapnuty ostry provoz, jde uplne vse jen na zkusebni adresu. Rozhoduje se o tom jen v posta_komu(). */
 const CESTY = [ /* nazev v administraci, kopie klubu */
-    'prihlaska-mini' => ['Přihláška: mini', false], 'prihlaska' => ['Přihláška: starší, jiný ročník a neví', false], 'prihlaska-mladsi' => ['Přihláška: mladší přípravka', false], 'prihlaska-muzi' => ['Přihláška: muži', true],
+    'prihlaska-mini' => ['Přihláška: mini', false], 'prihlaska' => ['Přihláška: starší a neví', false], 'prihlaska-mladsi' => ['Přihláška: mladší přípravka', false], 'prihlaska-muzi' => ['Přihláška: muži', true],
     'trener-mini' => ['Napsat trenérovi: mini', true], 'trener-mladsi-b' => ['Napsat trenérovi: mladší B', true], 'trener-mladsi-c' => ['Napsat trenérovi: mladší C', true], 'trener-mladsi-a' => ['Napsat trenérovi: mladší A', true], 'trener-starsi' => ['Napsat trenérovi: starší', true], 'trener-muzi' => ['Napsat trenérovi: muži', true], 'trener-nohejbal' => ['Zpráva pro nohejbal', true],
     'klub' => ['Zpráva klubu a zájem o kemp', false], 'partner' => ['Zájem o partnerství', false],
 ];
+/* 'jiny' uz ve formulari neni, zustava kvuli starsim zpravam */
 const TYMY_PRIHLASKY = ['nevim' => 'Neví, chce poradit', 'mini' => 'Mini přípravka', 'mladsi' => 'Mladší přípravka', 'starsi' => 'Starší přípravka', 'jiny' => 'Jiný ročník, chce poradit', 'muzi' => 'Muži'];
 function posta(): array { return cti('posta.json', []) + ['ostry' => false, 'test' => '', 'host' => 'smtp.gmail.com', 'port' => 465, 'jmeno' => '', 'heslo' => '', 'komu' => []]; }
 function posta_je(array $c): bool { return $c['heslo'] !== '' && $c['test'] !== ''; }
@@ -159,7 +160,7 @@ function zprava_odesli(string $id, bool $potvrdit): void {
         brzda('potvrzeni|' . strtolower($z['email']), 2, true); brzda('potvrzeni', 100, true, true);
         /* jmeno ani text od odesilatele tu nejsou, aby pres nas nikdo neposilal cizim lidem vlastni vzkazy */
         $p = $z['typ'] === 'prihlaska'; $nad = $p ? 'Přihláška dorazila' : 'Zpráva dorazila'; $uvod = $p ? 'děkujeme, vaše přihláška k nám dorazila. Brzy se vám ozveme.' : 'děkujeme, vaše zpráva k nám dorazila. Brzy se vám ozveme.';
-        $dal = $p && !in_array($z['tym'], ['muzi', 'jiny'], true) ? mail_radky($o['texty']['dal']) : []; $volej = "Kdyby to spěchalo, zavolejte na {$k['telefon']}.";
+        $dal = $p && !in_array($z['tym'], ['muzi', 'jiny', 'nevim'], true) ? mail_radky($o['texty']['dal']) : []; $volej = "Kdyby to spěchalo, zavolejte na {$k['telefon']}.";
         $m[] = ['komu' => posta_komu([$z['email']], $ostre, $c), 'predmet' => $pr . $nad . ', SK Postřižín', 'odpoved' => $ostre ? $k['email'] : $c['test'],
             'text' => $hl([$z['email']]) . "Dobrý den,\n\n$uvod\n\n" . ($dal ? "Co bude dál:\n- " . implode("\n- ", $dal) . "\n\n" : '') . "$volej\n\nSportovní zdar,\nSK Postřižín",
             'html' => mail_obal($nad, '<p style="margin:0 0 12px">Dobrý den,</p><p style="margin:0">' . $uvod . '</p>' . ($dal ? mail_ramecek('Co bude dál', '<ul style="margin:8px 0 0;padding-left:20px">' . implode('', array_map(fn($r) => '<li style="margin:4px 0">' . mail_e($r) . '</li>', $dal)) . '</ul>') : '') . '<p style="margin:20px 0 0">' . mail_e($volej) . '</p><p style="margin:16px 0 0">Sportovní zdar,<br>SK Postřižín</p>', $ostre, [$z['email']])];
