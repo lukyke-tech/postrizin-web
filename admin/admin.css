@@ -34,4 +34,4 @@ input:not([type=checkbox]):not([type=file]),select,textarea{font:inherit;width:1
 @media(max-width:760px){.stg{grid-template-columns:minmax(0,1fr)}.dls{grid-template-columns:1fr 1fr}}
 .stav.poz{background:#fff1c2;color:#5c4300}.zal{list-style:none;margin:0;padding:0}.zal li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 
-.zkus{margin:0;padding:8px 16px;background:#ffd84d;color:#16201a;font-weight:700;text-align:center}
+.zkus{margin:0;padding:8px 16px;background:#ffd84d;color:#16201a;font-weight:700;text-align:center}.zkus a{color:inherit}

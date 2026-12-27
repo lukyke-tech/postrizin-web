@@ -14,6 +14,8 @@ let n=0;
 const radek=(popis,vstup,pomoc)=>{const id='f'+ ++n;vstup.id=id;if(pomoc)vstup.setAttribute('aria-describedby',id+'p');return el('div',{class:'pole'},el('label',{for:id},popis),vstup,pomoc&&el('p',{class:'mut',id:id+'p'},pomoc))};
 const heslo=(auto='new-password')=>el('input',{type:'password',autocomplete:auto,required:true,...(auto=='new-password'?{minlength:'10'}:{})});
 
+/* pruh na dev, vidi ho uz prihlasovaci stranka */
+if(!/^(www\.)?skpostrizin\.cz$/.test(location.hostname))app.before(el('p',{class:'zkus'},'ZKUŠEBNÍ SPRÁVA. Změny se na skutečném webu neukážou. ',el('a',{href:'https://www.skpostrizin.cz/admin/'},'Otevřít správu skutečného webu')));
 /* prihlaseni */
 const brana=(nadpis,popis,pole,text,odesli)=>{const b=el('button',{class:'btn'},text);app.replaceChildren(el('main',{class:'brana'},el('img',{src:'../logo.svg',alt:''}),el('h1',{},nadpis),popis&&el('p',{class:'mut'},popis),el('form',{onsubmit:zkus(odesli,b)},pole,b)));app.querySelector('input')?.focus()};
 const stejna=(a,b)=>{if(a.value!==b.value)throw Error('Hesla se neshodují.')};
@@ -33,7 +35,7 @@ const jdi=x=>{if(!smim())return;zmeneno=false;sekce=x;kostra()};
 const ES=['eshop','zbozi','kola'];
 const kostra=()=>{const m=[...(Z.ja.zpravy?[['zpravy','Přijaté zprávy'+(Z.nove?` (${Z.nove})`:'')]]:[]),...(Z.ja.eshop?[['objednavky','E-shop: objednávky'+(Z.objNove?` (${Z.objNove})`:'')]]:[]),/* e-shop drzi pohromade */...Object.entries(S.schema).map(([k,v])=>[k,v.nazev]).sort((a,b)=>ES.includes(b[0])-ES.includes(a[0]))].concat([...(Z.ja.web?[['statistiky','Statistiky'],['fotky','Nahrané fotky'],['historie','Historie změn']]:[]),...(Z.ja.spravce?[['posta','Pošta a příjemci'],['ucty','Přístupy']]:[]),['heslo','Můj účet'],...(Z.ja.web||Z.ja.eshop?[['napoveda','Nápověda']]:[])]);
 const obsah=el('main',{class:'obsah',id:'obsah',tabindex:'-1'});
-app.replaceChildren(...(/^(www\.)?skpostrizin\.cz$/.test(location.hostname)?[]:[el('p',{class:'zkus'},'ZKUŠEBNÍ WEB. Změny se na www.skpostrizin.cz neukážou.')]),el('header',{},el('img',{src:'../logo.svg',alt:''}),el('b',{},'Správa webu'),el('a',{href:'../index.html',target:'_blank',rel:'noopener'},'Otevřít web'),el('span',{class:'mut'},Z.ja.jmeno),el('button',{class:'lnk',onclick:zkus(async()=>{if(!smim())return;zmeneno=false;await post('odhlasit');location.reload()})},'Odhlásit')),
+app.replaceChildren(el('header',{},el('img',{src:'../logo.svg',alt:''}),el('b',{},'Správa webu'),el('a',{href:'../index.html',target:'_blank',rel:'noopener'},'Otevřít web'),el('span',{class:'mut'},Z.ja.jmeno),el('button',{class:'lnk',onclick:zkus(async()=>{if(!smim())return;zmeneno=false;await post('odhlasit');location.reload()})},'Odhlásit')),
 el('div',{class:'dve'},el('nav',{'aria-label':'Části webu'},m.map(([k,t])=>el('button',{'aria-current':k==sekce?'page':null,onclick:()=>jdi(k)},t))),obsah));
 ({historie,ucty,zpravy,objednavky,statistiky,posta,fotky,napoveda,heslo:mojeHeslo})[sekce]?.(obsah)??((S.schema[sekce]?.seznam?seznam:jeden)(obsah));scrollTo(0,0)};
 
