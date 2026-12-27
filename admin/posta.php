@@ -130,7 +130,7 @@ function zprava_over(array $d): array {
     if ($z['telefon'] !== '' && !preg_match('~^\+?[\d ()/.-]{6,24}$~D', $z['telefon'])) throw new Chyba('Zkontrolujte prosím telefon.');
     if ($z['email'] !== '' && !je_email($z['email'])) throw new Chyba('Zkontrolujte prosím e-mail.');
     $tymy = array_column(obsah()['sekce']['tymy'], 'nazev', 'id') + ['nohejbal' => 'Nohejbal'];
-    if ($z['typ'] === 'prihlaska' && isset(TYMY_PRIHLASKY[$z['tym']])) { $z['cesta'] = in_array($z['tym'], ['mini', 'mladsi', 'muzi'], true) ? 'prihlaska-' . $z['tym'] : 'prihlaska'; $z['nazev'] = 'Přihláška: ' . TYMY_PRIHLASKY[$z['tym']]; $z['text'] = ''; }
+    if ($z['typ'] === 'prihlaska' && isset(TYMY_PRIHLASKY[$z['tym']])) { $z['cesta'] = in_array($z['tym'], ['mini', 'mladsi', 'muzi'], true) ? 'prihlaska-' . $z['tym'] : 'prihlaska'; $z['nazev'] = 'Přihláška: ' . TYMY_PRIHLASKY[$z['tym']]; }
     elseif ($z['typ'] === 'trener' && isset(CESTY['trener-' . $z['tym']], $tymy[$z['tym']])) { $z['cesta'] = 'trener-' . $z['tym']; $z['nazev'] = $z['tym'] === 'nohejbal' ? 'Zpráva pro nohejbal' : 'Zpráva trenérovi: ' . $tymy[$z['tym']]; }
     elseif (in_array($z['typ'], ['klub', 'kemp', 'partner'], true)) { $z['cesta'] = $z['typ'] === 'partner' ? 'partner' : 'klub'; $z['nazev'] = ['klub' => 'Zpráva klubu', 'kemp' => 'Zájem o kemp', 'partner' => 'Zájem o partnerství'][$z['typ']]; }
     else throw new Chyba('Formulář se nepovedlo přečíst. Obnovte stránku.');
