@@ -130,7 +130,7 @@ window.OBSAH=
    "text": "Klub získal 50 000 Kč z programu ČSOB a FAČR. Deník píše také o tom, že mladší přípravka A přezimuje na prvním místě okresního přeboru.",
    "obrazek": "kresba-branky.svg",
    "odkaz": "https://melnicky.denik.cz/fotbal/nove-branky-i-treninkove-plochy-dva-kluby-z-melnicka-ziskaly-padesat-tisic/",
-   "uvod": true,
+   "uvod": false,
    "skryte": false
   },
   {

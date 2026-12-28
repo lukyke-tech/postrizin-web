@@ -7,7 +7,7 @@ try {
     $trener = false; $n = null;
     if (isset($_COOKIE['skp_admin'])) {
         header('Cache-Control: no-store'); sezeni(); $ja = ja(); $trener = !empty($ja['trener']); $n = ($_GET['nahled'] ?? '') === '1' && !empty($ja['web']) ? ($_SESSION['nahled'] ?? null) : null; session_write_close();
-        if ($n) { $s[$n['sekce']] = $n['data']; echo 'window.NAHLED=1;'; }
+        if ($n) { $s[$n['sekce']] = $n['data']; $s = ($n['dalsi'] ?? []) + $s; echo 'window.NAHLED=1;'; }
     }
     try {
         $f = facr_data();
