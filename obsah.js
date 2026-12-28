@@ -3,6 +3,19 @@ window.OBSAH=
 {
  "aktuality": [
   {
+   "id": "202612278",
+   "nadpis": "Klubové zimní čepice",
+   "datum": "2026-12-27",
+   "datumText": "",
+   "stitek": "E-shop",
+   "text": "Zelená nebo černá, se znakem klubu, za 450 Kč. Objednat ji můžete v našem e-shopu do 31. ledna.",
+   "obrazek": "kresba-cepice.svg",
+   "odkaz": "eshop.html",
+   "odkazText": "Do e-shopu",
+   "uvod": true,
+   "skryte": false
+  },
+  {
    "id": "202612200",
    "nadpis": "Čtyři halové turnaje, čtyři vítězství",
    "datum": "2026-12-20",
