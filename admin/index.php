@@ -83,7 +83,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $out = obsah() + ['schema' => schema(), 'kresby' => $k, 'fotky' => array_slice(array_values($f), 0, 60)]; break;
             case 'ulozit':
                 $jenSpravce($s('sekce'), $d['data'] ?? null);
-                $out['verze'] = uloz($s('sekce'), $d['data'] ?? null, is_int($d['verze'] ?? null) ? $d['verze'] : -1, $ja['jmeno'], trim(preg_replace('/\p{C}/u', '', $s('co')) ?? '')); break;
+                $out['verze'] = uloz($s('sekce'), $d['data'] ?? null, is_int($d['verze'] ?? null) ? $d['verze'] : -1, $ja['jmeno'], trim(preg_replace('/\p{C}/u', '', $s('co')) ?? ''));
+                if (in_array($s('sekce'), ['aktuality', 'clanky'], true)) $out['sekce'] = array_intersect_key(obsah()['sekce'], ['aktuality' => 1, 'clanky' => 1]); break;
             case 'historie':
                 $h = glob(data_slozka() . '/historie/*.json'); rsort($h); $sch = schema();
                 foreach (array_slice($h, 0, 60) as $x) { $z = cti('historie/' . basename($x), []); $out['zmeny'][] = ['id' => basename($x, '.json'), 'cas' => date('j. n. Y H:i', strtotime($z['cas'])), 'kdo' => $z['kdo'], 'sekce' => $sch[$z['sekce']]['nazev'] ?? $z['sekce'], 'co' => $z['co']]; } break;
@@ -93,7 +94,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $jenSpravce($z['sekce'], $z['pred']);
                 $out['verze'] = uloz($z['sekce'], $z['pred'], is_int($d['verze'] ?? null) ? $d['verze'] : -1, $ja['jmeno'], 'Vrácení změny z ' . date('j. n. H:i', strtotime($z['cas']))); break;
             case 'nahled':
-                $_SESSION['nahled'] = ['sekce' => $s('sekce'), 'data' => zkontroluj($s('sekce'), $d['data'] ?? null)]; break;
+                $k = $s('sekce'); $x = zkontroluj($k, $d['data'] ?? null); $u = cti('obsah.json', ['sekce' => []])['sekce'];
+                $u = uvod_srovnej(['_pred' => $u[$k] ?? vychozi()[$k]] + $u, $k, $x); unset($u['_pred']);
+                $_SESSION['nahled'] = ['sekce' => $k, 'data' => $u[$k]] + (in_array($k, ['aktuality', 'clanky'], true) ? ['dalsi' => array_intersect_key($u, ['aktuality' => 1, 'clanky' => 1])] : []); break;
             case 'zaloha':
                 $out['zaloha'] = ['cas' => date('c'), 'sekce' => obsah()['sekce']]; break;
             case 'smazatfoto':

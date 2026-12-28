@@ -47,7 +47,7 @@ function obsah(): array { $u = cti('obsah.json', ['verze' => 0, 'sekce' => []]);
 /* co se da upravovat; ze stejneho popisu se kresli i formulare */
 function schema(): array {
     $obr = ['obrazek', 'Obrázek', 'obrazek', 200, true];
-    $uvod = ['uvod', 'Ukázat na úvodní stránce', 'ano', 0, false, 'Na úvodu jsou vždy tři nejnovější označené zprávy.'];
+    $uvod = ['uvod', 'Ukázat na úvodní stránce', 'ano', 0, false, 'Na úvodu jsou tři zprávy. Nová se tam dostane sama a nejstarší vypadne. Tady to můžete změnit.'];
     $skr = ['skryte', 'Skrýt na webu', 'ano', 0, false];
     $dt = ['datumText', 'Datum slovy', 'text', 40, false, 'Jen když nestačí den, třeba „Podzim 2026“.'];
     $tr = ['max' => 14, 'odDo' => true, 'tlacitko' => 'Přidat trénink', 'styl' => 'tren', 'nove' => ['den' => 2, 'od' => '17:00', 'do' => '18:00', 'misto' => ''], 'pole' => [['den', 'Den', 'den', 0, true], ['od', 'Od', 'cas', 5, true], ['do', 'Do', 'cas', 5, true], ['misto', 'Místo', 'text', 80, true]]];
@@ -125,6 +125,19 @@ function zkontroluj(string $s, $data): array {
     if (!empty($sch['pevne']) && array_keys($ids) !== array_column(vychozi()[$s], 'id')) throw new Chyba('Týmy se tu nedají přidávat ani mazat.');
     return $out;
 }
+/* na uvodu jsou tri zpravy z aktualit a clanku: nova nebo prave zaskrtnuta tam zustane, zbytek jsou nejnovejsi; kdyz nejaka ubude, doplni se dalsi nejnovejsi */
+function uvod_srovnej(array $u, string $s, array $data): array {
+    $u[$s] = $data; if (!in_array($s, ['aktuality', 'clanky'], true)) return $u;
+    $v = vychozi(); $pred = array_column($u['_pred'] ?? $v[$s], null, 'id'); unset($u['_pred']); $dnes = date('Y-m-d'); $z = [];
+    foreach (['aktuality', 'clanky'] as $k) foreach ($u[$k] ?? $v[$k] as $i => $x) if (empty($x['skryte']) && $x['datum'] <= $dnes) {
+        $p = $k === $s ? $pred[$x['id']] ?? null : $x; $je = !empty($x['uvod']); $bylo = !empty($p['uvod']);
+        $z[] = ['k' => $k, 'i' => $i, 'je' => $je, 'd' => $x['datum'], 'r' => $je && !$bylo ? 0 : ($je ? 1 : ($bylo ? 3 : 2))];
+    }
+    /* poradi: prave zaskrtnute, zaskrtnute, ostatni; prave odskrtnute az nakonec */
+    usort($z, fn($a, $b) => [$a['r'], $b['d']] <=> [$b['r'], $a['d']]);
+    foreach ($z as $n => $x) if (($je = $n < 3 && $x['r'] < 3) !== $x['je']) { $u[$x['k']] ??= $v[$x['k']]; $u[$x['k']][$x['i']]['uvod'] = $je; }
+    return $u;
+}
 function uloz(string $s, $data, int $verze, string $kdo, string $co): int {
     $data = zkontroluj($s, $data);
     return zamek(function () use ($s, $data, $verze, $kdo, $co) {
@@ -133,7 +146,7 @@ function uloz(string $s, $data, int $verze, string $kdo, string $co): int {
         $pred = $u['sekce'][$s] ?? vychozi()[$s];
         $id = (new DateTime())->format('Ymd-His-u');
         zapis("historie/$id.json", ['cas' => date('c'), 'kdo' => $kdo, 'sekce' => $s, 'co' => mb_substr($co, 0, 120), 'pred' => $pred]);
-        $u['sekce'][$s] = $data; $u['verze']++;
+        $u['sekce'] = uvod_srovnej(['_pred' => $pred] + $u['sekce'], $s, $data); unset($u['sekce']['_pred']); $u['verze']++;
         zapis('obsah.json', $u);
         $h = glob(data_slozka() . '/historie/*.json'); sort($h);
         foreach (array_slice($h, 0, max(0, count($h) - 200)) as $f) unlink($f);
