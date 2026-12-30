@@ -223,3 +223,4 @@ require __DIR__ . '/qr.php';
 require __DIR__ . '/eshop.php';
 require __DIR__ . '/platby.php';
 require __DIR__ . '/statistiky.php';
+require __DIR__ . '/stranky.php';
