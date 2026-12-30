@@ -1892,9 +1892,17 @@ window.OBSAH=
    "skryte": false
   },
   {
+   "id": "registrace",
+   "otazka": "Musí být dítě registrované ve FAČR?",
+   "odpoved": "Na první tréninky ne. Když u nás zůstane, zaregistrujete ho jako člena a my potom jako hráče. [Jak na registraci](registrace.html)",
+   "skupina": "clenstvi",
+   "uvod": false,
+   "skryte": false
+  },
+  {
    "id": "obcanstvi",
-   "otazka": "Dítě nemá české občanství, může hrát?",
-   "odpoved": "Ano. S první registrací vám pomůžeme. Máme zkušenosti s dětmi ze Slovenska, z Vietnamu a z Egypta. [Napište nám](o-klubu.html#zprava)",
+   "otazka": "Dítě nemá české občanství. Pomůžete nám s registrací?",
+   "odpoved": "Ano. Registrace ve fotbalové asociaci má u cizinců jeden krok navíc a tím vás provedeme. Máme zkušenosti s rodinami ze Slovenska, z Vietnamu a z Egypta. [Jak na registraci](registrace.html#cizinci)",
    "skupina": "clenstvi",
    "uvod": false,
    "skryte": false
@@ -2166,7 +2174,7 @@ window.OBSAH=
  "texty": {
   "sebou": "Oblečení podle počasí\nŠtulpny a chrániče\nPití\n**Multifunkční hřiště:** turfy nebo čisté tenisky\n**Hala:** sálovky nebo čisté boty se světlou podrážkou\n**Tráva:** kopačky",
   "dal": "Ozve se vám trenér vašeho týmu.\nDítě si vyzkouší dva tréninky zdarma. Můžete zůstat a dívat se.\nPotom vám pošleme odkaz na registraci do [klubového systému KIS](kis.html).\n[Příspěvek](prispevky.html) je {částka} za půl roku. Kdo začne v průběhu, platí poměrnou část.",
-  "zapasy": "**Nominace:** počet míst na turnaji je omezený, děti proto vybírá trenér.\n**Nováčci:** snažíme se dát prostor i jim, když pravidelně chodí na tréninky.\n**Registrace ve FAČR:** rodič zaregistruje dítě jako člena, klub ho potom zaregistruje jako hráče.\n**Přestup z jiného klubu nebo ze zahraničí:** s registrací vám pomůžeme. Máme zkušenosti s hráči z různých zemí, například ze Slovenska, Egypta a Vietnamu.",
+  "zapasy": "**Nominace:** počet míst na turnaji je omezený, děti proto vybírá trenér.\n**Nováčci:** snažíme se dát prostor i jim, když pravidelně chodí na tréninky.\n**Registrace ve FAČR:** rodič zaregistruje dítě jako člena, klub ho potom zaregistruje jako hráče. [Jak na registraci](registrace.html)\n**Přestup z jiného klubu nebo ze zahraničí:** s registrací vám pomůžeme. Máme zkušenosti s hráči z různých zemí, například ze Slovenska, Egypta a Vietnamu.",
   "kdo": "Jsme parta lidí nadšených pro sport, hlavně pro fotbal. Máme bezmála sto členů a nejvíc se věnujeme dětem.\nStaráme se o hřiště a kabiny, které máme pronajaté od obce Postřižín. Pořádáme také příměstský tábor, stanování na hřišti a další akce pro obec.",
   "znak": "Zelená a bílá jsou klubové barvy. Uprostřed je vrch Špičák, dominanta obce, a na jeho vrcholu fotbalový míč.",
   "historie": "První republika | V Postřižíně se začíná hrát fotbal.\n2015 | Klub přijímá nový znak.\n2016 | Všechen sport v areálu spojuje jeden klub. Odtud heslo „Jedna obec, jeden klub“.\nProsinec 2016 | Otevírá Hospůdka SK Postřižín.\nPoslední roky | Větší a opravené kabiny, terasa, nové střídačky a automatická závlaha hřiště.",
