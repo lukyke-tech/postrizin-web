@@ -1740,39 +1740,163 @@ window.OBSAH=
  ],
  "otazky": [
   {
+   "id": "vek",
+   "otazka": "Od kolika let děti berete?",
+   "odpoved": "Nejmenší děti chodí do [Mini přípravky](tym-mini.html). Když je vaše dítě úplně malé, [napište nám](o-klubu.html#zprava) a poradíme vám.",
+   "skupina": "poprve",
+   "uvod": true,
+   "skryte": false
+  },
+  {
    "id": "q0",
    "otazka": "Co si vzít na první trénink?",
    "odpoved": "Sportovní oblečení, štulpny, chrániče a pití. [Jaké boty kam](nabor.html#sebou)",
+   "skupina": "poprve",
+   "uvod": true,
    "skryte": false
   },
   {
-   "id": "q1",
-   "otazka": "Kolik to stojí?",
-   "odpoved": "První dva tréninky nic. Potom {částka} za půl roku, [na výzvu z KIS](prispevky.html). Turnaje ani zápasy už nedoplácíte.",
+   "id": "kopacky",
+   "otazka": "Musí mít dítě hned kopačky?",
+   "odpoved": "Nemusí. Na první tréninky stačí tenisky, do haly čisté se světlou podrážkou.",
+   "skupina": "poprve",
+   "uvod": false,
    "skryte": false
   },
   {
-   "id": "q2",
-   "otazka": "Kdy začne dítě hrát turnaje?",
-   "odpoved": "Na turnaje trenér děti nominuje, počet míst je omezený. Prostor dáváme i nováčkům, kteří pravidelně trénují. [Víc o zápasech](nabor.html#zapasy)",
+   "id": "zacatek",
+   "otazka": "Vadí, když dítě fotbal nikdy nehrálo?",
+   "odpoved": "Nevadí. Trenéři s tím počítají.",
+   "skupina": "poprve",
+   "uvod": false,
+   "skryte": false
+  },
+  {
+   "id": "holky",
+   "otazka": "Berete i holky?",
+   "odpoved": "Ano, holky i kluky.",
+   "skupina": "poprve",
+   "uvod": false,
+   "skryte": false
+  },
+  {
+   "id": "okoli",
+   "otazka": "Nejsme z Postřižína, můžeme přijít?",
+   "odpoved": "Ano, přijímáme děti z Postřižína i okolí. [Jak daleko to k nám máte](nabor.html)",
+   "skupina": "poprve",
+   "uvod": false,
+   "skryte": false
+  },
+  {
+   "id": "behem",
+   "otazka": "Můžeme začít i během roku?",
+   "odpoved": "Ano. Kdo začne v průběhu půlroku, platí jen poměrnou část.",
+   "skupina": "poprve",
+   "uvod": false,
    "skryte": false
   },
   {
    "id": "q3",
    "otazka": "Můžu na tréninku zůstat?",
    "odpoved": "Ano, klidně zůstaňte a dívejte se.",
+   "skupina": "poprve",
+   "uvod": false,
+   "skryte": false
+  },
+  {
+   "id": "q1",
+   "otazka": "Kolik to stojí?",
+   "odpoved": "První dva tréninky nic. Potom {částka} za půl roku, [na výzvu z KIS](prispevky.html). Turnaje ani zápasy už nedoplácíte.",
+   "skupina": "penize",
+   "uvod": true,
+   "skryte": false
+  },
+  {
+   "id": "pojistovna",
+   "otazka": "Přispěje nám zdravotní pojišťovna?",
+   "odpoved": "Často ano. Třeba VZP dává dětem v roce 2027 až 2 000 Kč. [Jak na to](prispevky.html#pojistovna)",
+   "skupina": "penize",
+   "uvod": false,
    "skryte": false
   },
   {
    "id": "q4",
    "otazka": "Kde se trénuje?",
    "odpoved": "Na [hřišti v Postřižíně](o-klubu.html#mapa), v zimě také v hale ZŠ Odolena Voda.",
+   "skupina": "treninky",
+   "uvod": false,
    "skryte": false
   },
   {
    "id": "q5",
    "otazka": "Kde zaparkovat?",
    "odpoved": "V ulici K Moklině, o víkendu také v Kozomínské u školky. [Mapa](o-klubu.html#parkovani)",
+   "skupina": "treninky",
+   "uvod": false,
+   "skryte": false
+  },
+  {
+   "id": "nemoc",
+   "otazka": "Co když je dítě nemocné?",
+   "odpoved": "Omluvte ho z tréninku v [KIS](kis.html).",
+   "skupina": "treninky",
+   "uvod": false,
+   "skryte": false
+  },
+  {
+   "id": "dest",
+   "otazka": "Trénuje se i v dešti?",
+   "odpoved": "V mírném dešti ano. Když trénink zrušíme, dáme vám včas vědět v [KIS](kis.html).",
+   "skupina": "treninky",
+   "uvod": false,
+   "skryte": false
+  },
+  {
+   "id": "q2",
+   "otazka": "Kdy začne dítě hrát turnaje?",
+   "odpoved": "Na turnaje trenér děti nominuje, počet míst je omezený. Prostor dáváme i nováčkům, kteří pravidelně trénují. [Víc o zápasech](nabor.html#zapasy)",
+   "skupina": "treninky",
+   "uvod": false,
+   "skryte": false
+  },
+  {
+   "id": "vikendy",
+   "otazka": "Hrají se zápasy o víkendu?",
+   "odpoved": "Ano, ligové zápasy se hrají o víkendech a turnaje většinou také.",
+   "skupina": "treninky",
+   "uvod": false,
+   "skryte": false
+  },
+  {
+   "id": "dresy",
+   "otazka": "Musíme kupovat dres na zápasy?",
+   "odpoved": "Nemusíte. Dresy jsou klubové a děti je dostanou přímo na zápase nebo turnaji.",
+   "skupina": "treninky",
+   "uvod": false,
+   "skryte": false
+  },
+  {
+   "id": "sport",
+   "otazka": "Může dítě dělat i jiný sport?",
+   "odpoved": "Ano, může.",
+   "skupina": "treninky",
+   "uvod": false,
+   "skryte": false
+  },
+  {
+   "id": "prohlidka",
+   "otazka": "Potřebuje dítě lékařskou prohlídku?",
+   "odpoved": "Na první tréninky ne, klidně přijďte bez ní. Doplníte ji až potom, když se dítěti u nás zalíbí. Stačí prohlídka u dětského lékaře, sportovní lékař není potřeba. Součástí bývá klidové EKG. Když ho váš lékař nedělá, [rádi vám poradíme](o-klubu.html#zprava), kam na něj zajít. Do KIS pak nahrajete čestné prohlášení, vzor tam najdete, nebo potvrzení od lékaře. Prohlídka platí jeden rok, EKG se obvykle opakovat nemusí.",
+   "skupina": "clenstvi",
+   "uvod": false,
+   "skryte": false
+  },
+  {
+   "id": "prestup",
+   "otazka": "Přecházíme z jiného klubu, jak na to?",
+   "odpoved": "S registrací vám pomůžeme, i když přicházíte ze zahraničí. [Napište nám](o-klubu.html#zprava)",
+   "skupina": "clenstvi",
+   "uvod": false,
    "skryte": false
   }
  ],
