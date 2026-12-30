@@ -1892,9 +1892,9 @@ window.OBSAH=
    "skryte": false
   },
   {
-   "id": "prestup",
-   "otazka": "Přecházíme z jiného klubu, jak na to?",
-   "odpoved": "S registrací vám pomůžeme, i když přicházíte ze zahraničí. [Napište nám](o-klubu.html#zprava)",
+   "id": "obcanstvi",
+   "otazka": "Dítě nemá české občanství, může hrát?",
+   "odpoved": "Ano. S první registrací vám pomůžeme. Máme zkušenosti s dětmi ze Slovenska, z Vietnamu a z Egypta. [Napište nám](o-klubu.html#zprava)",
    "skupina": "clenstvi",
    "uvod": false,
    "skryte": false
