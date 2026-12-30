@@ -83,7 +83,7 @@ function sx_paticka(array $o): string {
     $k = $o['kontakt']; $a = fn($h, $t) => "<li><a href=\"$h\">" . sx($t) . '</a></li>';
     return '<div class="w"><div><h3>Sportovní klub Postřižín, spolek</h3>' . sx($k['hriste']) . '<br>IČO 61389463<br><a href="mailto:' . sx($k['email']) . '">' . sx($k['email']) . '</a><br><a href="' . sx_tel($k['telefon']) . '">' . sx($k['telefon']) . '</a></div><div><h3>Týmy</h3><ul>'
         . implode('', array_map(fn($t) => $a(sx_strana($t), $t['nazev']), $o['tymy'])) . (empty($o['nohejbal']['skryte']) ? $a('nohejbal.html', 'Nohejbal') : '') . '</ul></div><div><h3>Klub</h3><ul>'
-        . $a('nabor.html', 'Nábor dětí') . $a('tabulky.html', 'Výsledky a tabulky') . $a('kemp.html', 'Letní kemp') . $a('prispevky.html', 'Příspěvky') . $a('otazky.html', 'Časté otázky') . $a('kis.html', 'Jak funguje KIS') . $a('o-klubu.html', 'O klubu') . $a('treneri.html', 'Trenéři') . $a('napsali.html', 'Aktuality') . $a('partneri.html', 'Partneři') . $a('eshop.html', 'E-shop') . $a('soukromi.html', 'Ochrana osobních údajů') . '</ul></div></div>';
+        . $a('nabor.html', 'Nábor dětí') . $a('tabulky.html', 'Výsledky a tabulky') . $a('kemp.html', 'Letní kemp') . $a('prispevky.html', 'Příspěvky') . $a('otazky.html', 'Časté otázky') . $a('kis.html', 'Jak funguje KIS') . $a('registrace.html', 'Registrace ve FAČR') . $a('o-klubu.html', 'O klubu') . $a('treneri.html', 'Trenéři') . $a('napsali.html', 'Aktuality') . $a('partneri.html', 'Partneři') . $a('eshop.html', 'E-shop') . $a('soukromi.html', 'Ochrana osobních údajů') . '</ul></div></div>';
 }
 /* popis klubu nebo tymu pro vyhledavace (schema.org) */
 function sx_schema(array $o, string $f): string {
