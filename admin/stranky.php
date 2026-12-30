@@ -5,6 +5,8 @@
    Spousti se po ulozeni v administraci, po novych vysledcich a pri prvni navsteve po nasazeni nebo po pulnoci. */
 declare(strict_types=1);
 if (count(get_included_files()) < 2) { http_response_code(404); exit; }
+/* skupiny castych otazek, stejne jsou v app.js */
+const SX_OTAZKY = ['poprve' => 'Než přijdete poprvé', 'penize' => 'Peníze', 'treninky' => 'Tréninky a zápasy', 'clenstvi' => 'Členství v klubu'];
 const SX_WEB = 'https://www.skpostrizin.cz/';
 
 /* co smi ven: spolecne pro obsah.php a hotove stranky */
@@ -81,7 +83,7 @@ function sx_paticka(array $o): string {
     $k = $o['kontakt']; $a = fn($h, $t) => "<li><a href=\"$h\">" . sx($t) . '</a></li>';
     return '<div class="w"><div><h3>Sportovní klub Postřižín, spolek</h3>' . sx($k['hriste']) . '<br>IČO 61389463<br><a href="mailto:' . sx($k['email']) . '">' . sx($k['email']) . '</a><br><a href="' . sx_tel($k['telefon']) . '">' . sx($k['telefon']) . '</a></div><div><h3>Týmy</h3><ul>'
         . implode('', array_map(fn($t) => $a(sx_strana($t), $t['nazev']), $o['tymy'])) . (empty($o['nohejbal']['skryte']) ? $a('nohejbal.html', 'Nohejbal') : '') . '</ul></div><div><h3>Klub</h3><ul>'
-        . $a('nabor.html', 'Nábor dětí') . $a('tabulky.html', 'Výsledky a tabulky') . $a('kemp.html', 'Letní kemp') . $a('prispevky.html', 'Příspěvky') . $a('kis.html', 'Jak funguje KIS') . $a('o-klubu.html', 'O klubu') . $a('treneri.html', 'Trenéři') . $a('napsali.html', 'Aktuality') . $a('partneri.html', 'Partneři') . $a('eshop.html', 'E-shop') . $a('soukromi.html', 'Ochrana osobních údajů') . '</ul></div></div>';
+        . $a('nabor.html', 'Nábor dětí') . $a('tabulky.html', 'Výsledky a tabulky') . $a('kemp.html', 'Letní kemp') . $a('prispevky.html', 'Příspěvky') . $a('otazky.html', 'Časté otázky') . $a('kis.html', 'Jak funguje KIS') . $a('o-klubu.html', 'O klubu') . $a('treneri.html', 'Trenéři') . $a('napsali.html', 'Aktuality') . $a('partneri.html', 'Partneři') . $a('eshop.html', 'E-shop') . $a('soukromi.html', 'Ochrana osobních údajů') . '</ul></div></div>';
 }
 /* popis klubu nebo tymu pro vyhledavace (schema.org) */
 function sx_schema(array $o, string $f): string {
@@ -91,7 +93,7 @@ function sx_schema(array $o, string $f): string {
     if (preg_match('/^(.+),\s*(\d{3} ?\d{2})\s+(.+)$/Du', $k['hriste'], $m)) $klub['address'] = ['@type' => 'PostalAddress', 'streetAddress' => $m[1], 'postalCode' => $m[2], 'addressLocality' => $m[3], 'addressCountry' => 'CZ'];
     $g = in_array($f, ['index.html', 'o-klubu.html', 'nabor.html'], true) ? [$klub] : [];
     foreach ($o['tymy'] as $t) if (sx_strana($t) === $f) $g[] = ['@type' => 'SportsTeam', 'name' => 'SK Postřižín, ' . $t['nazev'], 'sport' => 'Fotbal', 'url' => SX_WEB . $f, 'coach' => ['@type' => 'Person', 'name' => $t['trener']], 'parentOrganization' => ['@type' => 'SportsClub', '@id' => $id, 'name' => 'SK Postřižín', 'url' => SX_WEB]];
-    if ($f === 'index.html') $g[] = ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($q) => ['@type' => 'Question', 'name' => $q['otazka'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => trim(html_entity_decode(strip_tags(sx_text($q['odpoved'], $o)), ENT_QUOTES, 'UTF-8'))]], array_values(array_filter($o['otazky'], fn($q) => empty($q['skryte']))))];
+    if ($f === 'otazky.html') $g[] = ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($q) => ['@type' => 'Question', 'name' => $q['otazka'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => trim(html_entity_decode(strip_tags(sx_text($q['odpoved'], $o)), ENT_QUOTES, 'UTF-8'))]], array_values(array_filter($o['otazky'], fn($q) => empty($q['skryte']))))];
     return $g ? '<script type="application/ld+json">' . json_encode(['@context' => 'https://schema.org', '@graph' => $g], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_THROW_ON_ERROR) . '</script>' : '';
 }
 
@@ -127,7 +129,10 @@ function stranka_sloz(string $h, string $f, array $o): string {
     $n = array_slice(sx_rada(array_filter([...array_map(fn($x) => $x + ['h' => 'a-' . $x['id']], $ak), ...array_map(fn($x) => $x + ['h' => 'noviny'], $cl)], fn($x) => !empty($x['uvod']))), 0, 3);
     $v[$id('novs')] = implode('', array_map(fn($x) => '<a class="nov" href="napsali.html#' . sx($x['h']) . '"><p class="mut">' . sx_datum($x) . '</p><h3>' . sx($x['nadpis']) . '</h3></a>', $n));
     $v[$id('pz')] = implode('', array_map(function ($s) use ($mu) { $m = sx_nase($s)[0] ?? null; return $m ? '<li><span>' . sx($mu[$s['tym']]['nazev'] ?? '') . '<small>' . sx($m['domaci']) . ' – ' . sx($m['hoste']) . ', ' . sx_den($m['datum']) . "</small></span> <strong>{$m['gd']} : {$m['gh']}</strong></li>" : ''; }, $o['souteze']));
-    $v[$id('faq')] = implode('', array_map(fn($x) => '<details><summary>' . sx($x['otazka']) . '</summary><div>' . sx_text($x['odpoved'], $o) . '</div></details>', $o['otazky']));
+    $ot = array_values(array_filter($o['otazky'], fn($q) => empty($q['skryte']))); $otu = array_filter($ot, fn($q) => !empty($q['uvod']));
+    $oth = fn($l) => implode('', array_map(fn($x) => '<details id="o-' . sx($x['id']) . '"><summary>' . sx($x['otazka']) . '</summary><div>' . sx_text($x['odpoved'], $o) . '</div></details>', $l));
+    $v[$id('faq')] = $oth($otu ?: array_slice($ot, 0, 3)); $v[$id('ots')] = '';
+    foreach (SX_OTAZKY as $sk => $n) if ($l = array_filter($ot, fn($q) => (isset(SX_OTAZKY[$q['skupina'] ?? '']) ? $q['skupina'] : 'poprve') === $sk)) $v[$id('ots')] .= "<section class=\"ot\" id=\"$sk\"><h2>$n</h2><div>" . $oth($l) . '</div></section>';
     $v['div class="prt"'] = implode('', array_map(fn($x) => ($x['odkaz'] ? '<a href="' . sx_url($x['odkaz']) . '"' : '<div') . ' class="card"><b>' . sx($x['nazev']) . '</b></' . ($x['odkaz'] ? 'a>' : 'div>'), $o['partneri']));
     $v[$id('trl')] = implode('', array_map(fn($t) => '<section class="card"><h2><a href="' . sx_strana($t) . '">' . sx($t['nazev']) . '</a></h2><ul class="lid">' . implode('', array_map(fn($r, $i) => '<li><b>' . sx(trim(explode(',', $r, 2)[0])) . '<small>' . ($i ? 'Asistent trenéra' : 'Hlavní trenér') . (isset(explode(',', $r, 2)[1]) ? ', ' . sx(trim(explode(',', $r, 2)[1])) : '') . '</small></b></li>', $l = [$t['trener'], ...sx_radky($t['dalsi'] ?? '')], array_keys($l))) . '</ul></section>', $o['tymy']));
     $v[$id('akt')] = implode('', array_map(fn($x) => '<li id="a-' . sx($x['id']) . '"><p class="mut"><b>' . sx_datum($x) . '</b><br>' . sx($x['stitek']) . '</p><div><h3>' . sx($x['nadpis']) . '</h3><p>' . sx($x['text']) . '</p>' . ($x['odkaz'] ? '<a class="lnk" href="' . sx_url($x['odkaz']) . '">' . sx($x['odkazText'] ?: 'Více') . '</a>' : '') . '</div></li>', $ak));
