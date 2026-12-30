@@ -146,6 +146,12 @@ function stranka_sloz(string $h, string $f, array $o): string {
         $kdy = implode('', array_map(fn($t) => ($r = sx_rozvrh($t)) ? '<h3><a href="' . sx_strana($t) . '">' . sx($t['nazev']) . '</a></h3>' . $r : '', $ty));
         foreach (['W' => $w, 'K' => $kdy] as $z => $t) $h = preg_replace_callback("~<!--$z-->.*?<!--/$z-->~s", fn() => "<!--$z-->$t<!--/$z-->", $h) ?? throw new Chyba('Stránku se nepovedlo složit.');
     }
+    /* titulek a popis stranky tymu do vyhledavacu; rocniky a trener podle administrace */
+    foreach ($o['tymy'] as $t) if ($t['id'] !== 'muzi' && sx_strana($t) === $f) {
+        $cis = preg_match('/^\d/', $t['rocniky']); $n = $t['nazev'] . ($cis ? ', ročníky ' . $t['rocniky'] : '') . ', SK Postřižín';
+        $p = ($cis ? "Fotbal pro ročníky {$t['rocniky']}" : "{$t['rocniky']}: fotbal pro děti") . " z Postřižína, Kozomína, Úžic, Máslovic, Vodochod a Hoštic. Trénuje {$t['trener']}. První dva tréninky zdarma.";
+        foreach (['~(<title>)[^<]*()~' => $n, '~(property="og:title" content=")[^"]*(")~' => $n, '~((?:name="description"|property="og:description") content=")[^"]*(")~' => $p] as $r => $x) $h = preg_replace_callback($r, fn($m) => $m[1] . sx($x) . $m[2], $h) ?? throw new Chyba('Stránku se nepovedlo složit.');
+    }
     $hl = sx_schema($o, $f);
     /* zkusebni web nesmi do vyhledavacu ani bez JavaScriptu */
     if (str_contains((string)realpath(KOREN), '/dev.') && !str_contains($h, 'name="robots"')) $hl .= '<meta name="robots" content="noindex">';
