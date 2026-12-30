@@ -10,14 +10,9 @@ try {
         if ($n) { $s[$n['sekce']] = $n['data']; $s = ($n['dalsi'] ?? []) + $s; echo 'window.NAHLED=1;'; }
     }
     try {
-        $f = facr_data();
-        if ($f['souteze']) $s['souteze'] = facr_dopln($s['souteze'] ?? vychozi()['souteze'], $f);
         if (facr_stare()) echo 'window.OBNOV=1;';
     } catch (Throwable $e) { error_log('facr: ' . $e->getMessage()); }
     if ($r = posta_rezim()) echo "window.FORM='$r';";
-    if (isset($s['kola']) || isset($s['zbozi'])) $s = es_pro($s + ['kola' => vychozi()['kola'], 'zbozi' => vychozi()['zbozi']], $trener || $n);
-    if (!empty($s['nohejbal']['skryte'])) $s['nohejbal'] = ['skryte' => true];
-    foreach ($s as &$x) if (array_is_list($x)) $x = array_values(array_filter($x, fn($p) => empty($p['skryte'])));
-    unset($x);
+    $s = verejne($s, $trener || $n);
     if ($s) echo 'Object.assign(window.OBSAH,' . json_encode($s, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_THROW_ON_ERROR) . ');';
 } catch (Throwable $e) { error_log('obsah: ' . $e->getMessage()); echo '/* plati vychozi obsah */'; }
