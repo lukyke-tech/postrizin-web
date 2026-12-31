@@ -22,6 +22,11 @@ function st_pridej(string $den, string $typ, string $klic = ''): void {
 }
 /* prihlaska, zprava nebo objednavka; chyba pocitadla nikdy nesmi zastavit formular */
 function st_akce(string $co): void { try { estrans(stdb(), fn() => st_pridej(date('Y-m-d'), 'akce', $co)); } catch (Throwable $e) { error_log('statistiky: ' . $e->getMessage()); } }
+/* QR kody na plakatech: nabor.html?z=<kod>. Kody jsou vytistene, nikdy je nemenit ani nemazat, jen pridavat. */
+const ST_MISTA = ['postrizin' => 'Postřižín', 'maslovice' => 'Máslovice', 'vodochody' => 'Vodochody a Hoštice', 'uzice' => 'Úžice', 'kozomin' => 'Kozomín', 'skolky' => 'školky'];
+function st_misto($z): string { return is_string($z) ? (ST_MISTA[$z] ?? '') : ''; }
+/* prihlaska odeslana ze stranky otevrene pres QR kod */
+function st_plakat($z): void { $m = st_misto($z); if ($m === '') return; try { estrans(stdb(), fn() => st_pridej(date('Y-m-d'), 'plakat', $m)); } catch (Throwable $e) { error_log('statistiky: ' . $e->getMessage()); } }
 /* odkud clovek prisel: jen jmeno webu, nikdy cela adresa */
 function st_odkud(string $h): string {
     $h = preg_replace('/^(www|m|l|lm|amp)\./', '', strtolower($h)); if ($h === '' || !preg_match('/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,24}$/D', $h) || strlen($h) > 60) return 'Přímo nebo z aplikace';
@@ -33,7 +38,7 @@ function st_zapis(array $d, string $ip, string $ua): void {
     $str = $d['s'] ?? ''; if ($str === '') $str = 'index.html';
     if (!is_string($str) || !preg_match('/^[a-z0-9-]{1,40}\.html$/D', $str) || !is_file(KOREN . "/$str")) return;
     $par = is_string($d['p'] ?? null) ? $d['p'] : ''; if ($par !== '' && !in_array($par, array_column(obsah()['sekce']['partneri'], 'nazev'), true)) return;
-    $odk = st_odkud(is_string($d['o'] ?? null) ? $d['o'] : ''); $mob = (bool)preg_match('/Mobi|Android|iPhone|iPad/i', $ua); $den = date('Y-m-d');
+    $mis = st_misto($d['z'] ?? null); $odk = $mis !== '' ? "Plakát, $mis" : st_odkud(is_string($d['o'] ?? null) ? $d['o'] : ''); $mob = (bool)preg_match('/Mobi|Android|iPhone|iPad/i', $ua); $den = date('Y-m-d');
     estrans(stdb(), function () use ($str, $par, $odk, $mob, $den, $ip, $ua) {
         $k = st_sql('SELECT klic FROM klice WHERE den = ?', [$den])->fetchColumn();
         if (!$k) { $k = bin2hex(random_bytes(32)); st_sql('DELETE FROM klice'); st_sql('DELETE FROM dnes'); st_sql('INSERT INTO klice (den, klic) VALUES (?, ?)', [$den, $k]); }
@@ -61,5 +66,5 @@ function st_ven($dni): array {
     for ($i = $dni - 1; $i >= 0; $i--) { $x = date('Y-m-d', strtotime("-$i days")); $graf[] = [$x, (int)($n[$x] ?? 0), (int)($z[$x] ?? 0)]; }
     $prvni = st_sql('SELECT MIN(den) FROM dny')->fetchColumn();
     return ['dni' => $dni, 'odKdy' => $prvni ?: '', 'graf' => $graf, 'navstevy' => $jen($sou('navsteva', $od, $zit)), 'predtim' => $prvni && $prvni <= $pred ? $jen($sou('navsteva', $pred, $od)) : null, 'zobrazeni' => $jen($sou('strana', $od, $zit)),
-        'strany' => array_map(fn($r) => [st_nazev($r[0]), $r[1]], $sou('strana', $od, $zit)), 'odkud' => $sou('odkud', $od, $zit), 'partneri' => $sou('partner', $od, $zit), 'zarizeni' => $sou('zarizeni', $od, $zit), 'akce' => (object)array_column($sou('akce', $od, $zit), 1, 0)];
+        'strany' => array_map(fn($r) => [st_nazev($r[0]), $r[1]], $sou('strana', $od, $zit)), 'odkud' => $sou('odkud', $od, $zit), 'partneri' => $sou('partner', $od, $zit), 'plakaty' => $sou('plakat', $od, $zit), 'zarizeni' => $sou('zarizeni', $od, $zit), 'akce' => (object)array_column($sou('akce', $od, $zit), 1, 0)];
 }
